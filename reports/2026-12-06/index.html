@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f8f3">
+<title>2026-12-06｜WBench-Long · IPE · Next-WAM · Yunhe</title><meta name="description" content="长期世界一致性、可迁移动作和科研改进，都需要能排除捷径的验证接口。">
+<link rel="canonical" href="https://he609.github.io/ai-daily-briefing/reports/2026-12-06/"><meta property="og:type" content="article"><meta property="og:title" content="2026-12-06｜WBench-Long · IPE · Next-WAM"><meta property="og:description" content="长期世界一致性、可迁移动作和科研改进，都需要能排除捷径的验证接口。"><meta property="og:url" content="https://he609.github.io/ai-daily-briefing/reports/2026-12-06/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="alternate" type="application/atom+xml" title="Yunhe 科研日报" href="../../feed.xml">
+<link rel="stylesheet" href="../../assets/site.css?v=9f1bc03d04"><script defer src="../../assets/site.js?v=9f1bc03d04"></script></head>
+<body data-root="../../"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../" aria-label="Yunhe 科研日报首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h10v20H5zM17 6h10v20H17z"/><path d="M9 11h2m-2 5h2m10-5h2m-2 5h2"/></svg><span>Yunhe <span class="brand-divider">/</span> 科研日报<small>RESEARCH, DAY BY DAY</small></span></a>
+<nav aria-label="主导航"><a href="../../latest/">最新一期</a><a href="../../#archive">历史归档</a><a href="../../map/">研究地图</a><a class="github-nav" href="https://github.com/HE609/ai-daily-briefing" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main" class="wrap reader"><a class="breadcrumb" href="../../#archive">← 返回日报归档</a><header class="article-header"><p class="eyebrow">空间智能与通用 AI <span> / </span> RESEARCH DAILY</p><h1>WBench-Long · IPE · Next-WAM</h1><p class="article-deck">长期世界一致性、可迁移动作和科研改进，都需要能排除捷径的验证接口。</p><div class="article-meta"><time datetime="2026-12-06">2026 / 12 / 06</time><span>约 22 分钟阅读</span><div class="tags"><span class="tag">空间智能</span><span class="tag">世界模型</span><span class="tag">Agent</span></div></div></header>
+<div class="reader-layout"><aside class="toc"><details open><summary>本期目录 <span aria-hidden="true">⌄</span></summary><nav aria-label="本期目录"><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%B2%BE%E8%AF%BB%E9%A1%BA%E5%BA%8F">今日精读顺序</a><a class="toc-level-2" href="#%E9%87%8D%E7%82%B9%E8%AE%BA%E6%96%87-%E6%A8%A1%E5%9E%8B-%E9%A1%B9%E7%9B%AE">重点论文 / 模型 / 项目</a><a class="toc-level-2" href="#1-wbench-long%E4%BB%8E%E4%B8%80%E5%88%86%E9%92%9F%E5%88%B0%E4%B8%80%E5%B0%8F%E6%97%B6%E5%88%86%E5%BC%80%E6%A3%80%E6%9F%A5%E6%8E%A7%E5%88%B6%E5%92%8C%E7%A9%BA%E9%97%B4%E8%AE%B0%E5%BF%86p0">1. WBench-Long：从一分钟到一小时，分开检查控制和空间记忆｜P0</a><a class="toc-level-2" href="#2-ipe%E8%9E%8D%E5%90%88%E5%A4%96%E8%A7%82%E5%85%88%E9%AA%8C%E4%B8%8E%E8%BF%90%E5%8A%A8%E8%AF%81%E6%8D%AE%E7%9B%B4%E6%8E%A5%E4%BB%8E%E8%A7%86%E9%A2%91%E5%8F%8D%E6%BC%94%E7%89%A9%E6%80%A7p0">2. IPE：融合外观先验与运动证据，直接从视频反演物性｜P0</a><a class="toc-level-2" href="#3-tinkercube%E8%AE%A9%E7%A9%BA%E9%97%B4%E6%8E%A8%E7%90%86%E7%9B%AE%E6%A0%87%E8%A7%86%E8%A7%92%E5%87%A0%E4%BD%95%E4%B8%8E%E6%96%B0%E8%A7%86%E5%9B%BE%E7%94%9F%E6%88%90%E7%9B%B8%E4%BA%92%E7%BA%A6%E6%9D%9Fp1">3. TinkerCube：让空间推理、目标视角几何与新视图生成相互约束｜P1</a><a class="toc-level-2" href="#4-next-wam%E6%9C%AA%E6%9D%A5%E5%9B%BE%E5%83%8F%E5%8F%AA%E7%9B%91%E7%9D%A3%E8%AE%AD%E7%BB%83%E5%8A%A8%E4%BD%9C%E6%8E%A8%E7%90%86%E4%B8%8D%E5%BF%85%E7%AD%89%E5%BE%85%E6%83%B3%E8%B1%A1%E7%94%9F%E6%88%90p0">4. Next-WAM：未来图像只监督训练，动作推理不必等待想象生成｜P0</a><a class="toc-level-2" href="#5-decodable-not-transferable%E6%BD%9C%E5%8A%A8%E4%BD%9C%E8%83%BD%E8%AF%BB%E5%87%BA%E4%B8%8D%E4%BB%A3%E8%A1%A8%E8%83%BD%E8%B7%A8%E7%8E%AF%E5%A2%83%E5%A4%8D%E7%94%A8p0">5. Decodable, Not Transferable：潜动作能读出，不代表能跨环境复用｜P0</a><a class="toc-level-2" href="#6-cosmos-%E8%92%B8%E9%A6%8F%E6%8A%80%E6%9C%AF%E6%9B%B4%E6%96%B0%E5%9B%9B%E6%AD%A5%E7%94%9F%E6%88%90%E6%B5%81%E5%BC%8F%E7%BC%93%E5%AD%98%E4%B8%8E%E9%95%BF%E6%9C%9F%E7%A8%B3%E5%AE%9A%E6%80%A7%E7%9A%84%E5%AE%9E%E7%8E%B0%E8%AF%81%E6%8D%AEp0">6. Cosmos 蒸馏技术更新：四步生成、流式缓存与长期稳定性的实现证据｜P0</a><a class="toc-level-2" href="#7-fantasticml%E4%BB%A5%E7%A0%94%E7%A9%B6%E9%97%AE%E9%A2%98%E5%92%8C%E5%A4%8D%E7%8E%B0%E5%9F%BA%E7%BA%BF%E8%AF%84%E4%BB%B7%E7%A7%91%E7%A0%94-agentp0">7. FantasticML：以研究问题和复现基线评价科研 Agent｜P0</a><a class="toc-level-2" href="#8-harnesstax%E5%90%8C%E4%B8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E8%BF%90%E8%A1%8C%E6%88%90%E6%9C%AC%E5%8F%AF%E8%83%BD%E4%B8%BB%E8%A6%81%E8%8A%B1%E5%9C%A8%E6%89%A7%E8%A1%8C%E6%A1%86%E6%9E%B6%E4%B8%8Ap1">8. HarnessTax：同一模型的运行成本，可能主要花在执行框架上｜P1</a><a class="toc-level-2" href="#spatial-intelligence-frontier-%E6%89%AB%E6%8F%8F">Spatial Intelligence / Frontier 扫描</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E5%9C%B0%E5%9B%BE">今日研究地图</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E6%9C%BA%E4%BC%9A%E4%B8%8E%E8%BD%BB%E9%87%8F%E9%AA%8C%E8%AF%81">今日研究机会与轻量验证</a><a class="toc-level-2" href="#%E8%AF%81%E6%8D%AE%E7%8A%B6%E6%80%81%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0%E6%80%A7">证据状态与可复现性</a></nav></details><div class="reader-actions"><button type="button" id="copy-link">复制本期链接 ↗</button><a href="../../raw/2026-12-06.md" download>下载 Markdown ↓</a></div></aside><div class="article-column"><div class="original-title">空间智能与通用 AI 科研晨报 <span>｜</span> 2026-12-06</div><article class="prose"><p>本期检索窗口为 <strong>2026-12-03 09:00—2026-12-06 09:00（Asia/Shanghai）</strong>，与 12 月 5 日成稿去重。周末可见的 arXiv 最新公告仍是 <strong>12 月 4 日</strong>；本期不重复展开 Molmo 3、SimSure、RobotZero 等上一期重点，而选出八项此前未展开的窗口内工作。Next-WAM 上期已经进入候选池，本期首次详读；WBench-Long、IPE、TinkerCube、潜动作迁移审计和 HarnessTax 在上一期留存候选中未检到，属于 <strong>Retrieval Failure 的回补</strong>，不能解释成此前主动筛除。FantasticML 依据 <strong>12 月 5 日 BAIR 官方发布</strong>入选，论文首发仍记为 12 月 2 日；Cosmos 依据 <strong>12 月 4 日官方技术更新</strong>入选，不把旧模型重新算作首次发布。</p>
+<p>今天最重要的判断是：<strong>长期世界一致性、可迁移动作和科研改进，都需要能排除捷径的验证接口。</strong> 长视频看起来稳定，可能只是转回相似画面；潜动作可被解码，可能只记住了游戏身份；Agent 超过某篇论文，也可能尚未超过同一问题的强基线。与此同时，物性反演、几何与语言联合建模，以及把世界预测作为训练监督的 WAM，给出了更具体的实现路径。</p>
+<h2 id="今日精读顺序">今日精读顺序</h2>
+<p><strong>今天我建议的精读顺序是：WBench-Long → IPE → Next-WAM → FantasticML → Cosmos 蒸馏技术更新。</strong></p>
+<ul>
+<li><strong>WBench-Long</strong>：先建立判断“长时世界”是否真的可控制、可回访的尺度，尤其读指标失效案例。</li>
+<li><strong>IPE</strong>：看外观与运动如何提供互补物性证据，以及不确定性错误怎样破坏融合。</li>
+<li><strong>Next-WAM</strong>：理解预测未来可以只服务训练，推理时是否需要生成未来是另一项设计选择。</li>
+<li><strong>FantasticML</strong>：学习如何以研究问题、复现基线和隔离验收评价科研 Agent。</li>
+<li><strong>Cosmos 技术更新</strong>：最后读蒸馏和流式推理中的失败诊断，把模型目标与运行时实现联系起来。</li>
+</ul>
+<p>P0/P1 表示本期阅读优先级。除潜动作审计的作者标注 NeurIPS 2026 Workshop 接收外，其余入选论文本轮未确认同行评审接收；官方博客也不等同于同行评审。本文性能数字均来自作者或官方，本轮没有训练、GPU 推理、仿真／真机复跑或付费 API 测评。</p>
+<h2 id="重点论文-模型-项目">重点论文 / 模型 / 项目</h2>
+<h2 id="1-wbench-long从一分钟到一小时分开检查控制和空间记忆p0">1. WBench-Long：从一分钟到一小时，分开检查控制和空间记忆｜P0</h2>
+<p><strong>作者与发布。</strong> Kaining Ying、Hengrui Hu、Siyu Ren、Fengjiao Chen、Xuezhi Cao、Henghui Ding，复旦大学／美团 LongCat；<strong>12 月 3 日 10:08 UTC 预印本，4 日公告</strong>。<a href="https://arxiv.org/abs/2612.05396" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://meituan-longcat.github.io/WBench/long/" target="_blank" rel="noopener noreferrer">项目</a>。它针对“能连续生成很久”被当成“持续执行命令并记住地点”的问题，覆盖 120 个场景、七个时长档位、840 场会话；全量每模型对应 278 小时的命令视频。</p>
+<p>这是一套评价协议，没有基础模型训练损失。各模型接收等时长反向动作脚本；用短窗相机估计减少全局位姿漂移，记录原生时长上限及重启。回访先验证确实离开过、画面没有坍塌，再用 DreamSim 判断相似；Closed 进一步检查测得的位姿闭合，Revisit Excess 则减去偏离目标视角的误通过率。相对 WBench、WorldRoamBench 和短程视频评价，新增价值是把<strong>长时生成、命令跟随和回访</strong>分别验收。<a href="https://arxiv.org/html/2612.05396v1" target="_blank" rel="noopener noreferrer">协议与指标</a>。</p>
+<p><strong>作者结果及重要反例。</strong> 17 个开放权重模型中，九个能连续生成一小时，其中六个后段旋转误差显著上升；最强模型的回访通过率由间隔两分钟内的 <strong>82.52%</strong> 降至超过十分钟的 <strong>19.39%</strong>。但该通过率仍不等于世界状态正确：移动半数箱子的控制实验仍有 <strong>63.2%</strong> 的配对通过，而人工不认为是同一视图；Geometry 指标与人工的配对一致率只有 <strong>59.48%</strong>。因此，论文既揭示模型弱点，也暴露了自身指标的边界。</p>
+<p><strong>非常值得精读附录中的指标验证。</strong> <a href="https://github.com/meituan-longcat/WBench" target="_blank" rel="noopener noreferrer">MIT 代码</a>与<a href="https://huggingface.co/datasets/meituan-longcat/WBench-Long" target="_blank" rel="noopener noreferrer">数据</a>可见；本轮文件树核到 840 个正式会话 JSON，另有 120 个 L0 校准会话，不能把它们相加冒充论文规模。模型权重沿用各自许可，作者全部运行约需 21,800 H800 GPU 小时。轻量路线先选两个场景的 1／3／10 分钟脚本，加上静止、漏走路、反向速度翻倍、局部物体替换四种控制，测自动指标是否区分“画面相似”和“真实回访”；不必复跑 17 个模型。</p>
+<h2 id="2-ipe融合外观先验与运动证据直接从视频反演物性p0">2. IPE：融合外观先验与运动证据，直接从视频反演物性｜P0</h2>
+<p><strong>作者与发布。</strong> Nuo Chen、Bangya Liu、Jian Zhang、Guandao Yang、Wuyang Chen、Atlas Wang、Leonidas Guibas、Gordon Wetzstein、Zhiwen Fan，TAMU、UT Austin、SFU、Stanford 等联合团队；<strong>12 月 3 日 18:53 UTC 预印本</strong>。<a href="https://arxiv.org/abs/2612.06280" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://inverse-physics-engine.github.io/" target="_blank" rel="noopener noreferrer">官方项目</a>。它研究外观相同但密度不同、接触面隐藏或软硬不同的对象，能否通过实际运动恢复像素对齐的密度、摩擦与刚度，而不必逐场景拟合仿真器。</p>
+<p>外观分支由 Qwen3-VL／SAM 2.1 预测属性均值和材料不确定性，使用异方差高斯负对数似然及材料分类监督；运动分支从 Wan 2.1 1.3B 适配，以<strong>相同首帧、只改变一项物性</strong>的反事实仿真组学习运动证据。两者在共享 VAE 潜空间按精度加权相乘；反事实中期训练仍使用视频生成目标，随后学习属性图与方差。无有效交互时应扩大运动不确定性，让结果退回外观先验。这比 NeRF2Physics／PhysGS 的静态外观推断多了动态可辨识性，但输出尚不是已经通过下游接触验证的数字孪生。<a href="https://arxiv.org/html/2612.06280v1" target="_blank" rel="noopener noreferrer">方法及训练目标</a>。</p>
+<p><strong>作者结果。</strong> 在 IPE-Real 上，密度 Pearson r 为 <strong>0.884</strong>，所列 GPT-6 Astra 为 0.403；摩擦 r 为 <strong>0.599 对 0.450</strong>。然而摩擦绝对对数误差 ALDE 是 <strong>0.154 对 0.131</strong>，Astra 更低，不能笼统写“所有指标领先”。仿真摩擦中，融合的排序表现还不如单独运动分支，原因是跨域外观先验过度自信。静态训练物性主要来自材料查表，并非逐像素实测；摩擦又是接触表面对的属性，不能当作对象独立常数。VLM 主表只输入八帧且用 low reasoning，附录另测更高思考预算，比较协议应一起阅读。</p>
+<p><strong>值得精读反事实数据和方差校准。</strong> <a href="https://github.com/phai-lab/IPE" target="_blank" rel="noopener noreferrer">Apache-2.0 代码</a>含训练／评价入口；<a href="https://huggingface.co/nnuochen/IPE" target="_blank" rel="noopener noreferrer">权重</a>实际文件可见，专属文件合计约 <strong>3.81 GB</strong>，还需 Wan、Qwen3-VL、SAM 底座。仓库说明外观阶段仅权重就约 36 GB 显存；“前馈”不等于低显存。IPE-Sim／IPE-Real 的完整数据仍是论文承诺，本轮未核到完整下载。轻量验证可用同一容器不同隐藏配重、同一滑块不同底垫各十对短视频，比较静帧／运动／融合的排序、绝对误差与置信区间；先做配对可辨识性，无需重训全部分支。</p>
+<h2 id="3-tinkercube让空间推理目标视角几何与新视图生成相互约束p1">3. TinkerCube：让空间推理、目标视角几何与新视图生成相互约束｜P1</h2>
+<p><strong>作者与发布。</strong> Zijian Zhang、Wenqing Tian、Lihua Zhang、Qiang Liu、Liang Wang，中科院自动化所／国科大／字节跳动联合团队；<strong>12 月 3 日 16:27 UTC 预印本</strong>。<a href="https://arxiv.org/abs/2612.06016" target="_blank" rel="noopener noreferrer">论文</a>。它把 Spatial Intelligence 作为独立目标：语言推理应获得明确三维证据，语言描述的运动应转换成相机与几何，生成结果则应服从已有场景结构。</p>
+<p>模型以 Mixture-of-Transformer-Experts 联结理解与生成专家，接入多视角几何通路。GAR 把外观、相机与空间 token 送入语言推理；LCG 根据参考图和运动／内容描述预测目标相机、深度及点图；RGG 将<strong>仅由参考视图构建</strong>的点云渲染到目标相机，用覆盖编码区分可观察区域与需要补全的区域。三阶段目标依次为答案交叉熵，相机／深度／点图／重投影约束，以及潜空间 flow matching。相对 BAGEL 加几何提示或单独运行 VGGT，它尝试建立可复用的几何中间接口。<a href="https://arxiv.org/html/2612.06016v1" target="_blank" rel="noopener noreferrer">完整方法</a>。</p>
+<p><strong>作者结果。</strong> SPAR 为 <strong>65.6%</strong>、ViewSpatial Overall 为 <strong>56.2%</strong>；DL3DV 新视图 PSNR 为 <strong>16.218</strong>，RealEstate10K 为 <strong>19.419</strong>。相对表中 BAGEL 的 12.488／14.378 有明显提升，但与专门 NVS 方法的领先差距小得多；对比也没有覆盖当下所有新空间模型。第一阶段约 1,102 万条指令，后续约 8.87 万条多视角样本，因此不能把收益都归给一个几何模块。场景补全、尺度与遮挡误差仍会传播，更没有展示动力学或机器人闭环成功。</p>
+<p><strong>值得读接口与分阶段消融。</strong> 本轮没有确认可下载的系统代码、检查点或整理后的训练集，公开底座不等于整套可复现。轻量替代实验可固定 VGGT 类几何和小型 VLM，在 30 组多视图上比较纯 RGB、深度提示、显式相机＋点图；再向相机尺度和遮挡区域注入误差，测推理与重投影误差是否同步恶化。该实验验证几何证据的作用，不冒充复现 TinkerCube 的成绩。</p>
+<h2 id="4-next-wam未来图像只监督训练动作推理不必等待想象生成p0">4. Next-WAM：未来图像只监督训练，动作推理不必等待想象生成｜P0</h2>
+<p><strong>作者与发布。</strong> Dongming Wu、Xilin He、Yijia Fan、Hangjian Ye、Xiangyu Yue 等，CUHK MMLab／CPII、复旦、NovaXBot、港科大（广州）等；<strong>12 月 3 日 15:56 UTC 预印本</strong>。<a href="https://arxiv.org/abs/2612.05971" target="_blank" rel="noopener noreferrer">论文</a>。这项工作上期只列为候选，本期首次展开，并无新版本首发的含义。它研究如何在同一系统内理解指令、产生子任务、预测视觉结果和输出连续动作，又避免让动作实时性受未来视频生成拖累。</p>
+<p>理解、生成、动作三个专家使用独立参数和结构化联合注意力。关键约束是：<strong>动作 token 看不到未来图像 token</strong>；世界预测通过训练中的共享交互改善表征，而不是推理时先生成未来再读动作。图像与动作专家使用 conditional flow matching，理解专家学习子任务及 Reason／Act 控制 token；子任务可以跨多次动作调用保留。相对联合去噪视频和动作的 WAM，它给出另一种耦合位置；因此不能将其成绩当作“在线想象必然提高控制”的证据。<a href="https://arxiv.org/html/2612.05971v1" target="_blank" rel="noopener noreferrer">方法与消融</a>。</p>
+<p><strong>作者结果。</strong> LIBERO 每任务 50 次，平均成功率 <strong>98.4%</strong>；直接测 LIBERO-Plus 为 <strong>72.5%</strong>，相对所列 Fast-WAM 的 51.5% 提高 <strong>21.0 个百分点</strong>。关闭未来图像损失后 LIBERO 为 <strong>96.4%</strong>；更密集的未来帧监督反而为 97.2%。真机只覆盖条件抓取与补货两类、五种设置，每种十次，仍是小规模验证。默认使用八张 H100；“无额外具身预训练”仍继承 Lance-3B 的通用预训练。20 步推理经多项执行优化从 1965.98 ms 降至 201.64 ms，降低到十步后为 168.29 ms，不能把全部提速归给架构。</p>
+<p><strong>值得精读 attention mask 和固定推理路径的消融。</strong> 作者称代码／检查点将公开，本轮未确认可用工件，完整真机数据也未核到。轻量路线固定一个小策略和训练预算，比较未来预测辅助损失开／关、未来 token 可见／不可见三组；同时记录成功率、相机扰动鲁棒性和端到端延迟。先验证训练监督是否有效，再研究推理期想象的额外贡献，避免把两者混为同一收益。</p>
+<h2 id="5-decodable-not-transferable潜动作能读出不代表能跨环境复用p0">5. Decodable, Not Transferable：潜动作能读出，不代表能跨环境复用｜P0</h2>
+<p><strong>作者与发布。</strong> Alessio Colombo、May Lee、Elyanne Oey、Isabelle A. Kampono、Stipe Frkovic、Dheeraj Varghese、Cees G. M. Snoek，阿姆斯特丹大学；<strong>12 月 3 日 17:21 UTC 预印本，作者标注 NeurIPS 2026 PTA Workshop 接收</strong>，不等于主会接收。<a href="https://arxiv.org/abs/2612.06101" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://sland0r.github.io/decodable-not-transferable/" target="_blank" rel="noopener noreferrer">项目</a>。它检验 AdaWorld／Olaf-World 的潜动作究竟是可迁移控制接口，还是包含动作线索的视觉变化表示。</p>
+<p>作者冻结编码器，在 193 个 Retro 游戏和部分 Open Pixels2Play 数据上训练线性／MLP 动作探针，并用 SAE 检查特征结构；154 个游戏供训练，39 个游戏完全留出。相同帧组成的 null transition 是重要负对照：动作信号应消失，游戏身份却可以保留。这里优化的是探针分类与稀疏表示，不是重新训练世界模型或证明闭环策略成功。<a href="https://arxiv.org/html/2612.06101v1" target="_blank" rel="noopener noreferrer">实验协议</a>。</p>
+<p><strong>作者结果。</strong> AdaWorld 的 MLP-2 在已见／未见游戏为 <strong>71.1%／40.8%</strong>，Olaf-World 为 <strong>74.5%／41.3%</strong>；线性探针的跨游戏下降较小。通用 VideoFlexTok 的已见游戏动作解码更强，但潜宽、输入窗口、语料和目标都不同，不能据此证明通用 tokenizer 的架构更优。游戏按键并非统一物理动作，原采样还带类别相关帧间隔；固定间隔控制保留了迁移下降，却没有完全隔离视觉内容混杂。这些结论目前限于两个相关 LAM 和游戏域。</p>
+<p><strong>建议与跨本体工作对照精读。</strong> <a href="https://github.com/Sland0r/decodable-not-transferable-across-worlds" target="_blank" rel="noopener noreferrer">代码仓库</a>实际包含采集、提取、分析和逐表复现配方；不再分发原始数据、潜变量或底座权重，Retro 游戏资源也需合法自行准备。轻量实验冻结一个可用编码器，选四到六个环境，严格固定帧距与类别比例，做线性／MLP 的留一环境测试，并加入光流、游戏身份和 null pair 对照。它能检验表示契约，不能替代机器人跨本体实验。</p>
+<h2 id="6-cosmos-蒸馏技术更新四步生成流式缓存与长期稳定性的实现证据p0">6. Cosmos 蒸馏技术更新：四步生成、流式缓存与长期稳定性的实现证据｜P0</h2>
+<p><strong>作者与发布。</strong> Qianli Ma 整合撰写，NVIDIA Cosmos 团队贡献实验；博客标记 2026 年 12 月，<strong>官方论坛在 12 月 4 日 18:36 UTC 发布配套更新</strong>。<a href="https://research.nvidia.com/labs/cosmos-lab/blog/cosmos-simulation-distillation/" target="_blank" rel="noopener noreferrer">技术文章</a>｜<a href="https://forums.developer.nvidia.com/t/resources-four-step-generation-and-streaming-simulation-with-nvidia-cosmos/391153" target="_blank" rel="noopener noreferrer">有精确日期的官方公告</a>。入选依据是新增技术分析和复现实例；Cosmos 3、既有 Simulation 报告与权重不因此变成 4 日首次发布。</p>
+<p>双向生成采用 DMD：冻结教师与持续追踪学生分布的 fake-score 网络共同给学生更新方向；从纯噪声开始的循环长度 rollout，避免训练看到推理时不存在的干净信息。流式版本依次做因果 teacher forcing、离散 consistency 蒸馏、self-forcing DMD。文章还定位了一个关键推理 bug：干净历史在训练不加时间嵌入，推理却加入非零的 E(0)，错误被 KV cache 持续传播。相对 DMD2、Causal-rCM 与 Self Forcing，阅读价值在具体失败诊断及训练／运行时契约。</p>
+<p><strong>官方结果与限制。</strong> 四步图像学生对比带 CFG 的 50 步教师，模型求值次数为 <strong>4 对 100</strong>，这是 25 倍 NFE 减少，不能直接写端到端加速 25 倍。相机 30 Hz、LiDAR 10 Hz 按同一物理时钟组织 0.4 秒 chunk；长期训练用 34 个 chunk，推理只保留初始锚点和最近一个 chunk。一小时压力测试<strong>循环使用同一控制和描述</strong>，外部控制持续提供道路及交通信息，不是开放探索一小时或完整空间记忆证明。官方还承认未测输出多样性、LiDAR 学生更嘈杂，短缓存可能丢失回访细节。</p>
+<p><strong>非常值得读缓存 bug 与分桶诊断。</strong> <a href="https://github.com/NVIDIA/cosmos-framework" target="_blank" rel="noopener noreferrer">Framework</a>及<a href="https://huggingface.co/nvidia/Cosmos3-Super-Text2Image-4Step" target="_blank" rel="noopener noreferrer">四步 T2I</a>、<a href="https://huggingface.co/nvidia/Cosmos3-Super-Image2Video-4Step" target="_blank" rel="noopener noreferrer">I2V 权重</a>文件树可见，权重与 Framework 的许可均需按 OpenMDW 1.1 及相关依赖逐项遵守；不能统称 Apache。Super 包各约 129–131 GB，本轮未下载或运行，训练数据不等于全部公开。轻量验证可先在小型因果视频模型上固定权重／种子，对比历史编码不加时间嵌入与误加 E(0)，再比较两种 chunk 和缓存长度；同时报告 p95 chunk 延迟、吞吐、动作跟随、回访和多样性。</p>
+<h2 id="7-fantasticml以研究问题和复现基线评价科研-agentp0">7. FantasticML：以研究问题和复现基线评价科研 Agent｜P0</h2>
+<p><strong>作者与发布。</strong> Bohan Lyu、Hengyu Fu、Zhifei Li、Siqiao Huang、Dawn Song 等 75 位作者，UC Berkeley 牵头，联合 Stanford、Princeton、CMU、MIT 等团队；<strong>12 月 2 日论文，12 月 5 日 BAIR 官方发布</strong>。<a href="https://bair.berkeley.edu/blog/2026/12/05/fantasticml/" target="_blank" rel="noopener noreferrer">官方文章</a>｜<a href="https://arxiv.org/abs/2612.03329" target="_blank" rel="noopener noreferrer">论文</a>。它针对“超过单篇论文的报告数字”不能证明“推进该研究问题”的缺陷，提供 48 个专家参与构建的 ML 研究任务，涵盖机器人、模型训练、视觉与科学计算等七个方向。</p>
+<p>每项至少两位领域专家参与，复现中位数十个竞争方法、评价中位数四种设置。Agent 只能修改研究问题对应的代码组件，验收容器独占计分数据和设置，重新运行提交的方法；任务先经攻击测试和修补。评分使用距可达指标极限的对数差距，<strong>不是任务完成率</strong>。这是一套 benchmark 与分析方法，不是新的 Agent 训练损失；相对 FrontierCS 2 的移除贡献后重建，它把问题扩大到一条研究线的多个强基线。<a href="https://arxiv.org/html/2612.03329v1" target="_blank" rel="noopener noreferrer">评价方法与结果</a>。</p>
+<p><strong>作者结果。</strong> 45／48 个任务上至少一个 Agent 超过复现的人类 SOTA；不是同一模型赢了 45 项。Claude Fable 5.2 在 34／48 项超过基线，聚合分为 <strong>34.7</strong>，人类 SOTA 聚合分为 28.9。专家认为多数方案仍是组合已有技术，少数有新机制；这些专家参与了本工作，不能当作外部团队独立复现。部分被拒绝的任务会回退到前代模型，解读对应能力需检查 fallback。固定代码、可编辑范围和算力也限制了它对“重定义研究问题”的评价。</p>
+<p><strong>建议优先读任务构建、隔离验收和失败分析。</strong> <a href="https://github.com/imbernoulli/fantastic-ml" target="_blank" rel="noopener noreferrer">Apache-2.0 仓库</a>含 48 个 Harbor 任务及 FanML-Alchemy；容器、数据和 GPU 要求按任务不同，不能只凭仓库可见就称全部跑通。完整评估一个模型约需 <strong>3,000 H100 小时</strong>，慢参考方法的验收平均约 23 H100 小时。轻量起点是离线阅读两项任务与强基线，或跑 FanML-Alchemy：其与全评估的 r=0.92 只基于七个模型、46 个无 fallback 任务，排名问答不能代替真实研究。随后只选一个最低成本任务做冻结验收的参考／随机改动／Agent 改动三组，计入所有试验与验收成本。</p>
+<h2 id="8-harnesstax同一模型的运行成本可能主要花在执行框架上p1">8. HarnessTax：同一模型的运行成本，可能主要花在执行框架上｜P1</h2>
+<p><strong>作者与发布。</strong> Melissa Z. Pan、Shuo Yang、Negar Arabzadeh、Wei-Lin Chiang、Ion Stoica、Matei Zaharia，UC Berkeley／Arena；<strong>12 月 3 日 13:15 UTC 预印本</strong>。<a href="https://arxiv.org/abs/2612.05657" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://harnesstax.github.io/" target="_blank" rel="noopener noreferrer">项目</a>。它把模型能力和 harness 的工具、上下文、压缩及子 Agent 设计拆开，研究相同模型与任务下成功率及费用如何变化。</p>
+<p>八个模型在 Claude Code、Codex、Pi 的四类基准上比较，另有 Cursor 子集；五组受控实验逐项改变组件。研究不训练新模型，使用任务配对检验、bootstrap 区间及多重比较校正，并把费用分成固定前缀、累积上下文、输出等。相对只报成功率的 Agent 排名，以及 Freehand 的简化框架主张，它提供更直接的组件归因证据。<a href="https://arxiv.org/html/2612.05657v1" target="_blank" rel="noopener noreferrer">方法与统计边界</a>。</p>
+<p><strong>作者结果。</strong> Fable 5 在 Terminal-Bench 4.0 上，Claude Code 费用为 Pi 的 <strong>2.1 倍</strong>，未检出显著成功率差；在其定义为表现相近的 36 组比较里，费用中位数比值为 <strong>1.33 倍</strong>，最高 5.1 倍。启用 Codex 子 Agent 在 TB2 上费用增至约三倍，没有测得成功率提升。但“未显著”不证明等效，小样本对十个百分点差距的检出能力也有限；不能外推成所有任务都不需要并行。计费采用固定 token 价格，<strong>不含 sandbox 算力</strong>，也未评价真实用户体验或交互价值。</p>
+<p><strong>值得读配对统计、版本和成本分解。</strong> <a href="https://huggingface.co/datasets/melissapan/harnesstax" target="_blank" rel="noopener noreferrer">CC BY 4.0 数据卡</a>列 11,887 条总运行记录，实际可见 runs、条件、价格、验证脚本和轨迹目录；完整压缩数据约 16.6 GB，本轮未逐一验证归档。项目链接的 GitHub 代码地址本轮网页和 API 均返回 404，不能声称工具代码已核验可用。轻量验证先只读公开统计表，在固定模型／推理等级／任务上重算配对成功率和 token 成本；再用 20 个可重置本地任务分别开关工具输出截断与委派，冻结终态验收，不必重跑全部在线基准。</p>
+<h2 id="spatial-intelligence-frontier-扫描">Spatial Intelligence / Frontier 扫描</h2>
+<p><strong>本轮已扫描主要官方发布入口；确认进入重点的窗口内官方新增是 Cosmos 技术更新与 FantasticML 的 BAIR 发布。</strong> 对其余可读入口，未发现足以新增为 Top Papers 的重大研究发布；这不构成对访问受限入口的“没有更新”保证。官方首页、项目／论文、GitHub／Hugging Face 和 broader web 均已交叉核查，Spatial Intelligence 独立覆盖了持久世界、3D／4D 生成、物性反演、重建、real-to-sim 与交互仿真。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>扫描范围</th>
+<th>本轮判断</th>
+<th>证据边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World Labs、Generalist AI、Physical Intelligence</td>
+<td>可读索引未见窗口内重大新增；Atlas 与 GEN-1.5 不重复展开</td>
+<td>World Labs 使用可读域名回退；PI 直接入口 429，补查官方索引，仍有检索缺口</td>
+</tr>
+<tr>
+<td>Google DeepMind／Robotics、NVIDIA Robotics／Cosmos／GR00T</td>
+<td>Cosmos 新技术分析入选；Genie、Robotics 与 GR00T 既有发布保留原日期</td>
+<td><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener noreferrer">Gemini 4 Live 官方文章</a>实际为 12 月 2 日 17:00 UTC，早于窗口；属于此前遗漏的历史跟踪，不能写成 5 日新发布</td>
+</tr>
+<tr>
+<td>Figure、Skild AI、Field AI、1X、Meta FAIR、TRI</td>
+<td>新闻／研究入口及索引已检查，未核到可新增的窗口内重大研究证据</td>
+<td>TRI 直接 TLS／网页访问失败；Meta 可读索引较旧，不能宣称穷尽</td>
+</tr>
+<tr>
+<td>Anthropic Physical／Agent</td>
+<td><a href="https://alignment.anthropic.com/2026/hhh-robots/" target="_blank" rel="noopener noreferrer">Helpful, Honest, and Harmless Robots</a>进入候选：五款 Claude、六场景、每模型每场景百次仿真，文本与执行表现出现落差</td>
+<td>官方只标“December 2026”，首发日不能核入严格 72 小时；30／100 递刀等是定向压力测试，非现实发生率，因此本期不列作窗口内 Top</td>
+</tr>
+<tr>
+<td>Stanford、Berkeley、MIT／CSAIL、CMU、Princeton</td>
+<td>扫描大学及机器人入口，Berkeley 5 日研究发布入选</td>
+<td>Princeton 原域受限后通过新域核查；研讨会和会议日程不冒充模型发布，部分实验室主页内容稀疏</td>
+</tr>
+<tr>
+<td>中国团队及开放工件</td>
+<td>美团／复旦 WBench、CASIA／字节 TinkerCube、CUHK 等 Next-WAM 入选；补查清华 AIR、上海 AI Lab、智源、通研院、腾讯、百度、Qwen、小米入口</td>
+<td>智源、腾讯和百度部分页面为空壳，使用论文／项目与 broader web 回退，不将抓取空正文解释为没有发布</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>已检索但本期不展开的候选（Selection）：</strong> <a href="https://arxiv.org/abs/2612.06279" target="_blank" rel="noopener noreferrer">HeSIV</a>的逐粒子材料辨识、<a href="https://arxiv.org/abs/2612.06124" target="_blank" rel="noopener noreferrer">PlanSimArt</a>的关节资产规划、<a href="https://arxiv.org/abs/2612.06274" target="_blank" rel="noopener noreferrer">Clay4D</a>的陶艺交互数据，以及 LoopEngine、RoboMo、S²Mem、SIP 等。Clay4D 有八次完整塑形、165 段、2.2 小时、17 台 exo 相机及 Aria；它补上手—可变形物体的同步观察，旋转对称几何拟合不等于材料力学真值，下载与许可留待专门审计。Freehand 的首版为 12 月 1 日，Gemini 4 Live 为 2 日，NVIDIA Spatial-IQ 页面标 7 日，分别作为窗口外／未来日期线索，均不改造成今天的新论文。</p>
+<p><strong>检索审计。</strong> 四类 arXiv recent 全量页本轮解析到 6,376 条分类记录、4,913 个唯一 ID；这些包含跨日和交叉投稿，不能当成窗口内新增数量。最终 broader-web 兜底已交叉查询 Spatial Intelligence、World Model、Physical AI、Embodied／Robot Foundation Model、Real-to-Sim、3D／4D World Generation、Human-to-Robot、Agent／Self-Evolution 与机构名。检索未到的重要工作属于 Retrieval Failure；已经进入候选、因日期或展开优先级未选才是 Selection。两者分别保留，不用筛选理由遮掩访问失败。</p>
+<h2 id="今日研究地图">今日研究地图</h2>
+<p>持续地图保留 World Models／Dreamer、JEPA、DUSt3R／MASt3R／VGGT、Open X-Embodiment／DROID、DAgger／DART、Code-as-Policies、DGM 等经典参照。今日新增连接是：<strong>物理与空间证据 → 可迁移表示 → 训练和推理分工 → 长程执行 → 独立于生成过程的验收</strong>。这是跨工作的归纳，不代表某个系统已经贯通这条链。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题分类</th>
+<th>今日工作与近期趋势</th>
+<th>未解决 gap</th>
+<th>可形成论文的机会</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>持久世界与交互评价</td>
+<td>WBench-Long 扩展至小时；Cosmos 控制漂移</td>
+<td>回到相似地点不等于保存状态，控制输入本身可供应世界信息</td>
+<td>同一场景中分离地点、视角、对象身份和状态变化的长期验证</td>
+</tr>
+<tr>
+<td>物理反演与 real-to-sim</td>
+<td>IPE 前馈物性；HeSIV 逐粒子辨识进入候选</td>
+<td>可辨识性、材料先验与校准仍相互影响，视频误差不是接触真值</td>
+<td>在外观相同／交互不同的配对数据上测置信度与下游物理误差</td>
+</tr>
+<tr>
+<td>空间理解与生成</td>
+<td>TinkerCube 联合语言、点图、相机和渲染</td>
+<td>几何先验有误时，生成可能把错误“修饰”得更可信</td>
+<td>受控几何扰动下的问答、重投影与生成三方一致性</td>
+</tr>
+<tr>
+<td>WAM／VLA 与 RL</td>
+<td>Next-WAM 将未来预测放在训练端</td>
+<td>辅助监督、在线想象和动作专家容量的贡献常混杂</td>
+<td>固定动作路径与算力，检验未来监督是否改善 OOD 控制</td>
+</tr>
+<tr>
+<td>视频表示与人机／跨本体对齐</td>
+<td>潜动作审计；Clay4D 交互数据</td>
+<td>控制标签、视觉后果与可迁移物理效果尚未分离</td>
+<td>未见环境的效应对齐评价，加上相机／时间与接触负对照</td>
+</tr>
+<tr>
+<td>高效世界模型</td>
+<td>Cosmos DMD、因果缓存与时间对齐</td>
+<td>快速生成可能损失多样性、细节或动作质量</td>
+<td>同一预算下联合测延迟、分布覆盖、状态保持和动作跟随</td>
+</tr>
+<tr>
+<td>科研 Agent／自进化</td>
+<td>FantasticML 以研究问题评价改进</td>
+<td>专家判断、验收隔离、环境开放度与总成本仍是瓶颈</td>
+<td>跨任务保留收益、固定验收的连续改进与回归研究</td>
+</tr>
+<tr>
+<td>Agent 基础设施</td>
+<td>HarnessTax 分解提示、上下文、工具与委派</td>
+<td>框架版本、模型能力和任务长度改变费用收益关系</td>
+<td>等模型／等终态标准的组件因果实验与成本曲线</td>
+</tr>
+</tbody>
+</table></div>
+<p>近期趋势是评价对象从单次输出扩展到整个过程。仍未解决的核心 gap 是：<strong>哪些内部改善会稳定传递到可迁移、可验收的最终行为？</strong> 一项好看的中间指标，不能独自回答这个问题。</p>
+<h2 id="今日研究机会与轻量验证">今日研究机会与轻量验证</h2>
+<ul>
+<li><strong>先做世界状态的反例库。</strong> 两个可解析场景、四种相机脚本，分别移动对象、改变开关、交换 ID 和冻结画面；同时记录地点匹配、位姿闭合、对象状态正确率。这能验证 WBench 类指标的适用范围，CPU 渲染即可起步。</li>
+<li><strong>验证物性证据的可辨识性。</strong> 固定外观与几何，独立改变隐藏配重／接触垫，加入无交互、纯相机移动和加速播放负对照；用配对排序与区间覆盖检验 IPE 类融合，避免只测材料识别。</li>
+<li><strong>隔离未来监督和在线想象。</strong> 小型策略共用数据、训练步数和动作专家；先只开关未来损失，再单独引入生成未来，统计 OOD 成功、总训练成本和控制延迟。Next-WAM 与联合生成式 WAM 因而能在同一问题上比较。</li>
+<li><strong>测动作效果能否跨环境保留。</strong> 统一帧距、类别比例与探针容量，除按键外增加位移／接触效果标签；留一环境和留一本体分别评价。这比随机打散视频帧更接近共享动作接口的需求。</li>
+<li><strong>科研 Agent 的最小可信实验。</strong> 一个公开强基线、两种未见设置、不可由 Agent 修改的最终验收，记录所有失败试验及费用；先证明最终提交确有提升，再问迭代次数是否让它更会改进。HarnessTax 的成本分解可以直接用于这类实验。</li>
+</ul>
+<p>以上是公开工作引出的验证建议，本轮尚未执行；CPU 反例或缩小任务只能验证机制，不能替代完整模型复现。</p>
+<h2 id="证据状态与可复现性">证据状态与可复现性</h2>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>工作</th>
+<th>已核实</th>
+<th>尚未验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WBench-Long</td>
+<td>论文、MIT 代码／数据、正式 840 会话及独立 L0 校准文件</td>
+<td>17 模型完整运行、自动回访到真实状态的可靠映射</td>
+</tr>
+<tr>
+<td>IPE</td>
+<td>方法全文、Apache 代码及约 3.81 GB 专属权重文件、依赖说明</td>
+<td>完整新数据下载、实际推理、跨引擎／真实接触效果</td>
+</tr>
+<tr>
+<td>TinkerCube</td>
+<td>完整论文、训练目标、表格与分阶段消融</td>
+<td>系统代码、检查点、训练数据包与闭环交互</td>
+</tr>
+<tr>
+<td>Next-WAM</td>
+<td>完整论文、动作不可见未来 token 的 mask、H100 配方与延迟协议</td>
+<td>可运行代码／权重、真机数据与大规模独立验证</td>
+</tr>
+<tr>
+<td>潜动作迁移审计</td>
+<td>作者标注 Workshop 接收，代码和复现配方实际可见</td>
+<td>原始游戏数据／潜变量自行获取、机器人域迁移</td>
+</tr>
+<tr>
+<td>Cosmos 技术更新</td>
+<td>官方有日期公告、技术分析、Framework 和四步权重文件树</td>
+<td>全训练数据、独立运行、一小时开放探索及多样性保持</td>
+</tr>
+<tr>
+<td>FantasticML</td>
+<td>5 日官方文章、论文、48 任务仓库及 Alchemy 入口</td>
+<td>全容器实跑、跨模型相关性的更大样本、外部完整复现</td>
+</tr>
+<tr>
+<td>HarnessTax</td>
+<td>论文、数据卡及统计／轨迹文件入口，代码地址 404 已复核</td>
+<td>全归档校验、当前框架版本迁移、真实交互与完整计算成本</td>
+</tr>
+</tbody>
+</table></div>
+<p>“文件可见”“可下载”“能运行”“复现论文”“真机或真实任务成功”是不同状态。本期只对已经检查的层级作肯定陈述；专家参与、作者测量、官方演示和第三方独立验证不混用。未确认的同行评审、代码或权重状态也不会用“开源”一词补齐。</p>
+<p><strong>今天先读 WBench-Long 的指标反例和 IPE 的融合失败例，再做一个会改变对象状态的小型回访测试。</strong> 有额外时间再读 Next-WAM 的 attention mask，用最小消融区分未来监督和推理期想象。</p></article><nav class="issue-pagination" aria-label="相邻日报"><a class="older" href="../2026-12-05/"><span>← 上一期 · 2026-12-05</span><strong>Molmo 3 · SimSure · RobotZero</strong></a><span></span></nav><p class="article-end">读到这里，留一个问题给明天。<a href="../../map/">查看持续研究地图 ↗</a></p></div></div></main>
+<footer class="site-footer wrap"><div><strong>Yunhe / 科研日报</strong><p>把每天的发现，留给下一次思考。</p></div><div class="footer-right"><span>以原始来源为依据 · 证据状态见各期正文</span><a href="../../feed.xml">RSS 订阅 ↗</a></div></footer><button class="back-top" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
+</body></html>

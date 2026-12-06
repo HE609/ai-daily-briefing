@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f8f3">
+<title>2026-12-01｜InstanceRecon · CogACT2 · MemoRenderer · Yunhe</title><meta name="description" content="空间表示开始同时追求物体可分离、动态可生成和外观可记忆；机器人增益更多需要解释监督、适配与执行系统各自的贡献；Agent 评测则把最终状态、行为过程和故障归因放在一起检查。">
+<link rel="canonical" href="https://he609.github.io/ai-daily-briefing/reports/2026-12-01/"><meta property="og:type" content="article"><meta property="og:title" content="2026-12-01｜InstanceRecon · CogACT2 · MemoRenderer"><meta property="og:description" content="空间表示开始同时追求物体可分离、动态可生成和外观可记忆；机器人增益更多需要解释监督、适配与执行系统各自的贡献；Agent 评测则把最终状态、行为过程和故障归因放在一起检查。"><meta property="og:url" content="https://he609.github.io/ai-daily-briefing/reports/2026-12-01/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="alternate" type="application/atom+xml" title="Yunhe 科研日报" href="../../feed.xml">
+<link rel="stylesheet" href="../../assets/site.css?v=9f1bc03d04"><script defer src="../../assets/site.js?v=9f1bc03d04"></script></head>
+<body data-root="../../"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../" aria-label="Yunhe 科研日报首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h10v20H5zM17 6h10v20H17z"/><path d="M9 11h2m-2 5h2m10-5h2m-2 5h2"/></svg><span>Yunhe <span class="brand-divider">/</span> 科研日报<small>RESEARCH, DAY BY DAY</small></span></a>
+<nav aria-label="主导航"><a href="../../latest/">最新一期</a><a href="../../#archive">历史归档</a><a href="../../map/">研究地图</a><a class="github-nav" href="https://github.com/HE609/ai-daily-briefing" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main" class="wrap reader"><a class="breadcrumb" href="../../#archive">← 返回日报归档</a><header class="article-header"><p class="eyebrow">空间智能与通用 AI <span> / </span> RESEARCH DAILY</p><h1>InstanceRecon · CogACT2 · MemoRenderer</h1><p class="article-deck">空间表示开始同时追求物体可分离、动态可生成和外观可记忆；机器人增益更多需要解释监督、适配与执行系统各自的贡献；Agent 评测则把最终状态、行为过程和故障归因放在一起检查。</p><div class="article-meta"><time datetime="2026-12-01">2026 / 12 / 01</time><span>约 25 分钟阅读</span><div class="tags"><span class="tag">空间智能</span><span class="tag">具身智能</span><span class="tag">世界模型</span></div></div></header>
+<div class="reader-layout"><aside class="toc"><details open><summary>本期目录 <span aria-hidden="true">⌄</span></summary><nav aria-label="本期目录"><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%B2%BE%E8%AF%BB%E9%A1%BA%E5%BA%8F">今日精读顺序</a><a class="toc-level-2" href="#%E9%87%8D%E7%82%B9%E8%AE%BA%E6%96%87-%E6%A8%A1%E5%9E%8B-%E9%A1%B9%E7%9B%AE">重点论文 / 模型 / 项目</a><a class="toc-level-2" href="#1-instancerecon%E8%AE%A9%E7%A8%80%E7%96%8F%E8%A7%86%E5%9B%BE%E5%9C%BA%E6%99%AF%E4%B8%AD%E7%9A%84%E7%89%A9%E4%BD%93%E5%AE%8C%E6%95%B4%E8%80%8C%E5%8F%AF%E5%88%86%E7%A6%BBp0">1. InstanceRecon：让稀疏视图场景中的物体完整而可分离｜P0</a><a class="toc-level-2" href="#2-tesla%E4%BB%8E%E8%A7%86%E9%A2%91%E4%B8%AD%E8%BD%AC%E5%90%91%E5%8E%9F%E7%94%9F-4d-%E9%AB%98%E6%96%AF%E7%94%9F%E6%88%90p1">2. TESLA：从视频中转向原生 4D 高斯生成｜P1</a><a class="toc-level-2" href="#3-memorenderer%E7%A8%8B%E5%BA%8F%E8%AE%B0%E4%BD%8F%E4%B8%96%E7%95%8C%E8%BF%98%E9%9C%80%E8%A6%81%E8%A7%86%E8%A7%89%E8%AE%B0%E4%BD%8F%E5%A4%96%E8%A7%82p0">3. MemoRenderer：程序记住世界，还需要视觉记住外观｜P0</a><a class="toc-level-2" href="#4-cogact2%E7%B4%A7%E5%87%91-vla-%E7%9A%84%E5%85%B3%E9%94%AE%E5%8F%AF%E8%83%BD%E6%98%AF%E7%9B%91%E7%9D%A3%E4%B8%8E%E5%9D%90%E6%A0%87p0">4. CogACT2：紧凑 VLA 的关键可能是监督与坐标｜P0</a><a class="toc-level-2" href="#5-%E5%8D%95%E5%B1%82-vla-%E5%9C%A8%E7%BA%BF-rl%E5%B0%8F%E6%9B%B4%E6%96%B0%E4%BD%8D%E7%BD%AE%E4%B8%8D%E7%AD%89%E4%BA%8E%E5%B0%8F%E5%AE%8C%E6%95%B4%E7%B3%BB%E7%BB%9Fp0">5. 单层 VLA 在线 RL：小更新位置，不等于小完整系统｜P0</a><a class="toc-level-2" href="#6-rally%E7%9C%8B%E6%87%82%E7%AD%96%E7%95%A5%E4%BB%A3%E7%A0%81%E5%86%8D%E9%80%89%E6%8B%A9%E6%9C%80%E6%9C%89%E7%94%A8%E7%9A%84%E7%BB%83%E4%B9%A0p1">6. RALLY：看懂策略代码，再选择最有用的练习｜P1</a><a class="toc-level-2" href="#7-multiverse%E5%AE%8C%E6%88%90%E7%9B%AE%E6%A0%87%E8%BF%98%E8%A6%81%E6%A3%80%E6%9F%A5%E8%BF%87%E7%A8%8B%E4%B8%8E%E9%AA%8C%E6%94%B6%E5%99%A8p0">7. MultiVerse：完成目标，还要检查过程与验收器｜P0</a><a class="toc-level-2" href="#8-memrsi%E6%8A%8A%E8%AE%B0%E5%BF%86%E7%AE%A1%E7%90%86%E7%AD%96%E7%95%A5%E4%B8%8E%E8%AE%AD%E7%BB%83%E6%A1%86%E6%9E%B6%E4%B8%80%E8%B5%B7%E6%94%B9%E8%BF%9Bp1">8. MemRSI：把记忆管理策略与训练框架一起改进｜P1</a><a class="toc-level-2" href="#9-nvidia-autofa%E4%BB%8E%E5%A4%B1%E8%B4%A5%E6%A0%87%E7%AD%BE%E8%B5%B0%E5%90%91%E5%8F%AF%E9%87%8D%E8%B7%91%E7%9A%84%E5%A4%B1%E6%95%88%E6%8E%A2%E9%92%88p1">9. NVIDIA AutoFA：从失败标签走向可重跑的失效探针｜P1</a><a class="toc-level-2" href="#10-clipstral%E6%8A%8A%E8%A7%86%E9%A2%91%E5%9B%BE%E5%83%8F%E4%B8%8E%E5%A4%9A%E8%AF%AD%E8%A8%80%E6%96%87%E6%9C%AC%E6%94%BE%E8%BF%9B%E5%90%8C%E4%B8%80%E6%A3%80%E7%B4%A2%E7%A9%BA%E9%97%B4p1">10. Clipstral：把视频、图像与多语言文本放进同一检索空间｜P1</a><a class="toc-level-2" href="#11-bench-the-weights%E6%89%BE%E5%88%B0%E7%BC%BA%E9%99%B7%E4%B9%8B%E5%90%8E%E8%83%BD%E5%90%A6%E4%BF%9D%E7%95%99%E6%AD%A3%E7%A1%AE%E4%BF%AE%E5%A4%8Dp1">11. Bench the Weights：找到缺陷之后，能否保留正确修复？｜P1</a><a class="toc-level-2" href="#spatial-intelligence-frontier-%E6%89%AB%E6%8F%8F">Spatial Intelligence / Frontier 扫描</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E5%9C%B0%E5%9B%BE">今日研究地图</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E6%9C%BA%E4%BC%9A%E4%B8%8E%E8%BD%BB%E9%87%8F%E9%AA%8C%E8%AF%81">今日研究机会与轻量验证</a><a class="toc-level-2" href="#%E8%AF%81%E6%8D%AE%E7%8A%B6%E6%80%81%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0%E6%80%A7">证据状态与可复现性</a></nav></details><div class="reader-actions"><button type="button" id="copy-link">复制本期链接 ↗</button><a href="../../raw/2026-12-01.md" download>下载 Markdown ↓</a></div></aside><div class="article-column"><div class="original-title">空间智能与通用 AI 科研晨报 <span>｜</span> 2026-12-01</div><article class="prose"><p>本期窗口为 <strong>2026-11-28 09:00—2026-12-01 09:00（Asia/Shanghai）</strong>，优先最近 24 小时，回溯 72 小时。去重基线为本地可核验的 <strong>11 月 28 日成稿</strong>；29、30 日没有成稿，不补造历史期次。arXiv RO/CV/AI/LG 已更新至 <strong>11 月 30 日公告批次</strong>，本文明确区分“26/27 日提交”和“30 日公告”，不把它们写成 12 月 1 日首发。CogACT2 的部分工件早于该批次，另标此前漏检回补。</p>
+<p>今天最值得关注的变化是：<strong>空间表示开始同时追求物体可分离、动态可生成和外观可记忆；机器人增益更多需要解释监督、适配与执行系统各自的贡献；Agent 评测则把最终状态、行为过程和故障归因放在一起检查。</strong> 本期精选 11 项，包含 9 项论文/基准和 NVIDIA AutoFA、Mistral Clipstral 两项 30 日官方发布。没有新增技术证据的 LingBot、HumanCOIN、Hy3D 3.6、Xiaomi World Model 等不机械重复。P0/P1 表示阅读优先级，不表示结论已获独立验证。</p>
+<h2 id="今日精读顺序">今日精读顺序</h2>
+<p>今天我建议的精读顺序是：<strong>InstanceRecon → CogACT2 → MemoRenderer → 单层 VLA 在线 RL → MultiVerse</strong>。</p>
+<ul>
+<li><strong>InstanceRecon</strong>：先看“可观看的重建”如何变成物体完整、可分离、可编辑的场景，以及接触区域还缺什么证据。</li>
+<li><strong>CogACT2</strong>：检查相机坐标对齐和静态图像动作监督，是否比继续增加模型结构更有价值。</li>
+<li><strong>MemoRenderer</strong>：理解程序状态与视觉记忆之间的缺口，并看几何对应如何提供可审计的记忆索引。</li>
+<li><strong>单层 VLA 在线 RL</strong>：分清策略的可训练容量与整个在线 RL 系统的容量，避免把“只改一层”误读为完整系统都很轻。</li>
+<li><strong>MultiVerse</strong>：最后检查一个系统的高分来自模型、工具、用户交互，还是验收口径；这是解读其余工作的重要参照。</li>
+</ul>
+<p>若今天主要关心自进化，按 <strong>MemRSI → RALLY → AutoFA</strong> 阅读；视频表征与数据筛选则优先看 Clipstral。</p>
+<h2 id="重点论文-模型-项目">重点论文 / 模型 / 项目</h2>
+<h2 id="1-instancerecon让稀疏视图场景中的物体完整而可分离p0">1. InstanceRecon：让稀疏视图场景中的物体完整而可分离｜P0</h2>
+<p><strong>InstanceRecon: Instance-Decomposed Scene Reconstruction from Sparse Views；Katharina Schmid、Nicolas von Lützow、Jozef Hladký、Angela Dai、Matthias Nießner；慕尼黑工业大学、华为瑞士 Computing Systems Lab。</strong> 27 日 18:40 UTC 提交、30 日公告，属预印本，本轮未核实同行评审接收。研究问题是：几张有位姿的 RGB 图像能否恢复一个物体可单独移动、编辑的室内场景，而不是一整块表面？<a href="https://arxiv.org/abs/2611.37891" target="_blank" rel="noopener noreferrer">论文与作者信息</a>。</p>
+<p>其核心是共享坐标中的 <strong>N 个体积联合生成</strong>：以物体接近关系建图，用带软约束的加权图着色，把相接物体尽量分到不同体积；默认 N=4，每个体积可以装多个彼此分离的物体。模型扩展 TRELLIS.2 / GenRecon，利用逐体积 TSDF、投影图像特征和体积标识消除对象归属歧义，联合训练结构、形状、PBR 纹理阶段的 LoRA 与条件模块，最终提取完整实例网格。<a href="https://arxiv.org/html/2611.37891v1" target="_blank" rel="noopener noreferrer">方法与训练</a>。</p>
+<p>作者在 ScanNet++ 与 SceneSmith 报告较好的重建、分解结果。一个有信息量的消融是：20 个 ScanNet++ 场景、8 张输入图像下，逐体积 TSDF 加掩码增强将分解 F1@4cm 从无几何条件的 <strong>0.312 提至 0.404</strong>，但 Chamfer 距离 <strong>5.85cm</strong> 仍差于共享 TSDF 的 <strong>5.29cm</strong>。这说明可分解性与表面精度存在权衡。真实扫描仅验收可观测表面；被遮挡和接触面的完整性主要依赖合成场景评测，尚不等于真实可交互数字孪生已验证。</p>
+<p><strong>值得精读表示设计与消融。</strong> 相比逐物体生成再摆放，它把物体关系放进联合推断；相比普通整体网格，它保留对象可操作性。固定 N 不意味着整个流程对任意场景规模恒定耗时，注意力成本随 N 增加。训练结构阶段用 8 张 80GB GPU，形状/纹理用 4 张；本轮未核实可下载代码、权重和完整数据包。轻量验证可先用 10 个合成房间比较 N=2/4/5 的可分离率、掩码噪声和接触面误差，再做网格分离后的碰撞检查，无需先重训生成器。</p>
+<h2 id="2-tesla从视频中转向原生-4d-高斯生成p1">2. TESLA：从视频中转向原生 4D 高斯生成｜P1</h2>
+<p><strong>TESLA: Native 4D Gaussian Splatting Generation with Temporally Structured Latents；Weiqi Zhang、Junsheng Zhou、Juntong Fang、Kanle Shi、Shenkun Xu、Yu-Shen Liu；清华大学软件学院、快手。</strong> 27 日 12:53 UTC 提交、30 日公告；作者项目页标注 <strong>NeurIPS 2026</strong>，属于作者声明的会议接收，未另审评审材料。它从参考图像和运动文字直接生成动态物体的 4DGS，减少“先生成多视角视频、再重建”的不一致传播。<a href="https://arxiv.org/abs/2611.37387" target="_blank" rel="noopener noreferrer">论文</a>、<a href="https://weiqi-zhang.github.io/TESLA/" target="_blank" rel="noopener noreferrer">作者项目页</a>。</p>
+<p>两个时间结构化 rectified-flow 模型先生成稀疏几何随时间的变化，再补充外观 latent；带时间注意力的解码器直接预测原生 4D 高斯。训练含重建、运动和体积约束；图像与文本条件通过并行注意力共同约束身份和运动。数据为 <strong>45,000 段动画、108 万个时间帧</strong>，每帧再从多个视点渲染，数据准备约 <strong>50,000 GPU 小时</strong>，不能把这些数字相互混作样本数。<a href="https://arxiv.org/html/2611.37387v1" target="_blank" rel="noopener noreferrer">方法与实验</a>。</p>
+<p>作者在 Consistent4D 协议中报告 <strong>FVD 778.43、CLIP 25.98、单 RTX 4090 生成 9.2 秒</strong>；L4GM 为 FVD 876.25、4.5 秒。TESLA 的质量较好，但这组数字并不支持“最快”。部分比较方法需要先由 Wan2.1 生成视频，时间口径需单独核对。创新在原生连续时空表示；主要局限是对象级动画，未验证动作条件、接触响应或场景级长期物理。</p>
+<p><strong>值得读，尤其适合与 TRELLIS、L4GM、视频到 4D 路线对照。</strong> 项目页有演示和 Code 入口，本轮未核实可用实现、权重与完整数据的实际文件，故不标为可完整复现。轻量替代是对少量已知动画比较逐帧 3D、离散时序和连续 4D 表示，在未见视点、非整数时间、拓扑变化时测身份稳定性；模型资源可用后再核实 9.2 秒是否包含全部前处理。</p>
+<h2 id="3-memorenderer程序记住世界还需要视觉记住外观p0">3. MemoRenderer：程序记住世界，还需要视觉记住外观｜P0</h2>
+<p><strong>MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory；Ming Lin、Li Yin 等；北航、VAST、港大、清华、中央财经大学。</strong> 27 日提交、30 日公告，预印本，未核实同行评审接收。它解决代码世界中的特定问题：引擎保存了对象位置和状态，但生成式渲染器在重新看见同一表面时，仍可能重画出另一种纹理。<a href="https://arxiv.org/abs/2611.37359" target="_blank" rel="noopener noreferrer">论文</a>、<a href="https://dantargaryen.github.io/memorenderer-project-page/" target="_blank" rel="noopener noreferrer">作者展示</a>。</p>
+<p>法线、实例图约束当前结构，世界坐标图 WCM 与实例规范坐标图 CCM 建立跨视点和跨运动的表面对应；程序据此检索已生成历史中的 patch KV，并将完成片段合并进按实例组织、去重的记忆库。训练基于 Wan2.1-1.3B，经过双向 SFT、因果 teacher-forcing、Self Gradient Forcing 蒸馏和长记忆适配；既监督当前图像，也让相关历史编码参与学习。<a href="https://arxiv.org/html/2611.37359v1" target="_blank" rel="noopener noreferrer">机制与实验</a>。</p>
+<p>CodeMemBench 包含 <strong>27 个静态场景、16 段动态序列</strong>，静态长序列 401 帧、动态 960 帧。作者报告记忆 PSNR <strong>22.7539</strong>，无检索为 <strong>19.9162</strong>，稀疏注意力为 <strong>20.5991</strong>；这些记忆指标比较当前画面和同一次生成的历史，证明的是自洽性，不是现实纹理真值。各记忆策略使用各自训练权重，所以它也不是只换检索器的零训练实验。结果均为作者评测。</p>
+<p><strong>优先精读，因其把记忆检索条件明确化。</strong> 相比纯学习路由或快权重，它用几何对应决定“该记起哪块表面”；但依赖引擎提供可靠坐标和对象 ID，跨真实重建误差、非刚体与身份切换仍待检验。训练 SFT 用 32 GPU，蒸馏/适配用 8 GPU；<a href="https://github.com/DanTargaryen/MemoRenderer" target="_blank" rel="noopener noreferrer">官方仓库</a>明确写着 <strong>Code release pending</strong>，权重和完整训练/基准包未核实开放。轻量实验先在 Blender 的少量往返轨迹中记录对应 patch，分别注入坐标噪声、ID 交换和真实状态变化，测错误记忆复用率；这只能验证索引机制，不能冒充渲染模型复现。</p>
+<h2 id="4-cogact2紧凑-vla-的关键可能是监督与坐标p0">4. CogACT2：紧凑 VLA 的关键可能是监督与坐标｜P0</h2>
+<p><strong>CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation；Yaobo Liang、Lin Luo、Chengtang Yao 等，微软牵头合作团队。</strong> 27 日 18:59 UTC 提交、30 日公告，预印本；<a href="https://github.com/microsoft/cogact2" target="_blank" rel="noopener noreferrer">官方仓库</a>另记 <strong>26 日已发布核心代码、微调模型和评测流程</strong>。因此它既是本批次论文，也包含此前未进入候选池的工件 <strong>Retrieval Failure 回补</strong>，不是全部资源今天首次发布。<a href="https://arxiv.org/abs/2611.37948" target="_blank" rel="noopener noreferrer">论文</a>。</p>
+<p>模型总计 <strong>2.4B</strong>，延续 CogACT / π0 式 VLM 加动作 transformer。它恢复、校准异构演示的外参，将动作统一到相机坐标；ImageAct 则利用静态图像几何、指令和机器人模型合成运动目标，补充机器人及人类第一视角数据。训练以 flow matching 学动作，辅以目标框监督、语言 dropout 和推理时 CFG；机器人、ImageAct、人类数据采样比为 <strong>15:3:1</strong>。静态几何目标提供的是运动监督，不能当作真实接触成功的记录。<a href="https://arxiv.org/html/2611.37948v1" target="_blank" rel="noopener noreferrer">训练与完整结果</a>。</p>
+<p>作者报告 LIBERO / Plus / Pro 为 <strong>99.4% / 94.6% / 63.2%</strong>；RoboTwin clean→random 为 <strong>74.0%</strong>，混合训练的两种测试平均为 <strong>95.3%</strong>，两者口径不同。RoboDojo 成功率为 <strong>26.53%</strong>、进度分 <strong>32.24</strong>，低于表内 VPP2 的 32.26% / 39.26，不能写成所有基准全面领先。另有三类真机平台实验，但不应从这些结果推断开放世界普适成功。</p>
+<p><strong>很值得精读坐标校准和 ImageAct 消融。</strong> 其价值是为“简单模型能走多远”提供有竞争力的对照；预训练仍约需 <strong>32 张 B200、6 天</strong>。MIT 许可核心仓库可读，HF 官方集合及任务检查点入口可见；本轮未读通实际权重文件清单。预训练模型/微调代码列为 12 月计划，ImageAct 代码与数据仍待发布，公开训练源也不等于完整处理后语料已交付。轻量验证先固定现有小策略和演示量，只比较相机空间、机器人空间及受控标定误差；再检查 ImageAct 对接近、碰触、抓取三阶段收益是否不同。</p>
+<h2 id="5-单层-vla-在线-rl小更新位置不等于小完整系统p0">5. 单层 VLA 在线 RL：小更新位置，不等于小完整系统｜P0</h2>
+<p><strong>Reinforcement Learning for VLAs Requires Updating Only a Single Layer；Yueru Jia、Perry Dong、Dorsa Sadigh、Chelsea Finn、Shanghang Zhang；北京大学、斯坦福。</strong> 27 日 16:48 UTC 提交、30 日公告，预印本，未核实会议接收。它问的是：在交互数据分布持续变化的在线 RL 中，预训练 VLA 到底需要多少可训练参数？<a href="https://arxiv.org/abs/2611.37735" target="_blank" rel="noopener noreferrer">论文及摘要</a>。</p>
+<p>作者在 EXPO-FT 中逐层限制 π0.5 的原始参数更新，保留完整前向网络；VLA 用回放动作的 flow-matching 目标学习，<strong>edit policy、critic 及其图像编码器也按框架继续更新</strong>。较深动作专家层，例如 L14，表现较好；更新还会改变下游冻结层的注意力分配。因此“只改一层”指 VLA 的可训练子集，不是整个训练系统只有一层，也不是剪枝后只运行一层。<a href="https://arxiv.org/pdf/2611.37735" target="_blank" rel="noopener noreferrer">完整论文</a>。</p>
+<p>作者在 5 个 LIBERO-90 任务和 MolmoAct2、GR00T-N1.6 的扩展中观察到相近趋势；三项真实精密操作中，单层与 full FT 均为<strong>每任务 30/30</strong>，初始 SFT 三任务平均 <strong>53.33%</strong>。真机训练包含人工介入和任务演示；论文还区分 VLA-alone 与带辅助 RL 模块的执行，不能把完整系统的成绩全部归给独立 VLA。小任务集和有限试次限制了泛化结论。</p>
+<p><strong>值得深入读，适合做低成本机制实验。</strong> 相比 LoRA/SFT，它研究在线分布变化下原始层的适配容量；与 RL Token 路线也有不同的可训练接口。本轮未核实该研究的独立代码、检查点和训练轨迹公开。轻量验证可从 1—2 个任务、3 个种子开始，比较 full FT、单层、参数量匹配 LoRA、冻结 VLA；同时配平环境步数和辅助网络，并分别报告 VLA-alone / 完整系统的成功、显存、更新时间、总 GPU 秒和人工介入量。</p>
+<h2 id="6-rally看懂策略代码再选择最有用的练习p1">6. RALLY：看懂策略代码，再选择最有用的练习｜P1</h2>
+<p><strong>Structuring Robotic Harnesses Through Adversarial and Collaborative Play；Hanjun Yoo、Kelvin Li、Kian Hosseinkhani、Kaito Suzuki、Youngwoon Lee、Ke Li、Trevor Darrell、Roei Herzig；UC Berkeley、Simon Fraser、首尔大学。</strong> 27 日提交、30 日公告，预印本，未核实同行评审接收。问题是：在原始场景里修好的代码策略，为什么换摄像机或换一个相关任务就失效？<a href="https://arxiv.org/abs/2611.37676" target="_blank" rel="noopener noreferrer">论文</a>。</p>
+<p>RALLY 把代码策略 Bob 与出题者 Alice 组成双人过程。对抗 Alice 阅读 Bob 代码，生成保持任务目标的环境扰动；协作 Alice 选择相关练习，让同一策略覆盖更多任务。训练目标是通过可执行反馈修订程序，不是更新基础模型权重。其关键对照包括随机场景、只看轨迹的 Alice，以及既有课程学习方法，用来检验“读策略决策”是否有额外价值。<a href="https://arxiv.org/html/2611.37676v1" target="_blank" rel="noopener noreferrer">方法与结果</a>。</p>
+<p>作者报告对 ASPIRE / RHO / GaP 的鲁棒性分别提升 <strong>19.9 / 15.0 / 13.7 个百分点</strong>；跨相关任务平均成功率 <strong>11.7%→62.8%</strong>。一个 12 任务消融中，full Alice 提高 14.8 点，轨迹版提高 2.5 点，随机场景下降 0.3 点。另报告仿真修订策略在四项新真机任务达到 <strong>92.5%</strong>；这属于作者小规模系统验证，不能外推任意机器人零样本迁移。较强模型的成本比较是指定 API 配置下的结果，不含完整机器人实验总成本。</p>
+<p><strong>推荐读代码可读性、课程选择与总预算三个因素。</strong> 它与自动课程、自对弈、程序修复相连，但改进发生在程序层，不能直接称为模型权重自进化。作者项目入口本轮访问受限，未核实完整代码、数据和评测包；无新增基础模型权重发布证据。轻量验证可在 5 个仿真任务中配平提案数、执行数与 API token，对照随机、轨迹、读代码三种出题方式，最终只在未用于修订的扰动上验收。</p>
+<h2 id="7-multiverse完成目标还要检查过程与验收器p0">7. MultiVerse：完成目标，还要检查过程与验收器｜P0</h2>
+<p><strong>MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses；Sohee Yang、Selcuk Gun、Nora Kassner 等；Google DeepMind、Google、UCL、MLCommons 等。</strong> 27 日提交、30 日公告，预印本，未核实同行评审接收。它面向跨服务委托，要求 Agent 既完成目标，也遵守行为指令，并在缺少用户持有的信息时主动澄清。<a href="https://arxiv.org/abs/2611.37957" target="_blank" rel="noopener noreferrer">论文</a>。</p>
+<p>系统模拟 <strong>35 个服务、809 个工具</strong>，每题有确定性初始数据库；结合最终状态断言、数据库变更、最终答复和指令检查，所有适用验收器均通过才算成功。12 模型 × 5 harness × 396 验证任务 × 3 次，共 <strong>71,280 次计分尝试</strong>。服务实现的 33K 单元测试和 88% 语句覆盖率，是作者报告的基础设施质量证据，不是本轮重跑结果。<a href="https://arxiv.org/html/2611.37957v1" target="_blank" rel="noopener noreferrer">协议与审计</a>。</p>
+<p>作者报告最优模型/harness 为 <strong>70.0%</strong>，开放权重模型最佳组合 <strong>52.4%</strong>；多轮情形中 <strong>29.5%</strong> 的尝试没有咨询用户就结束；在带指令的失败中，<strong>30.6%</strong> 已满足结果要求却违反过程指令。没有一个 harness 一贯最优。评审对部分判定的人类复核一致率较高，但这不等于所有验收器无错；论文也记录了修正过严断言的过程。</p>
+<p><strong>很值得精读，尤其应与 AppWorld、τ-bench、Toolathlon 对照。</strong> 创新是把服务状态、用户信息、过程约束和系统误差纳入同一协议；局限包括模拟服务、受限用户模拟，以及按实验需要修改过的 harness。本轮项目站未能读取，论文声明发布环境/工具/评测，实际代码与任务文件未逐项核验；无模型权重发布。低成本路线是选 20 题、一个固定模型和两个 harness，分别记结果成功、行为遵守、澄清、基础设施错误，遇到工具失败不要直接归咎于模型。</p>
+<h2 id="8-memrsi把记忆管理策略与训练框架一起改进p1">8. MemRSI：把记忆管理策略与训练框架一起改进｜P1</h2>
+<p><strong>MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution；Litong Liu、Tianxin Wei、Yuanchen Bei 等；Meta AI、Georgia Tech、UIUC、Stanford、NUS。</strong> 26 日提交、30 日公告，预印本；保留原提交日期，不当作窗口内首次写作。它研究固定记忆 harness 如何限制一个已变强的记忆管理器，而非单纯给 Agent 加更多历史上下文。<a href="https://arxiv.org/abs/2611.36706" target="_blank" rel="noopener noreferrer">论文</a>。</p>
+<p>系统用带来源、版本和有效操作的 Memory Bank；先 SFT，再做 State-Conditioned GRPO，让候选写入从<strong>同一历史状态</strong>出发，基于冻结回答器的后续问答质量比较。递归阶段由当前管理器诊断失败，修改记忆、反馈或优化接口；每个合法候选经过固定预算的进一步训练，只有验证效用提高才接纳。因此这不是仅反复改提示，也不是不需评测的自改进。<a href="https://arxiv.org/pdf/2611.36706" target="_blank" rel="noopener noreferrer">方法和实验</a>。</p>
+<p>作者报告三个主基准平均 judge 分 <strong>77.5</strong>，比最强受控基线高 <strong>8.6 点</strong>；仅在 Mem-Gallery 训练的策略，在七个未见设置中均优于未训练管理器，最高提升 <strong>11.3 点</strong>。这些是问答评分及迁移，不是任意长期任务成功率；主表按各基准训练的最终策略，与单源迁移实验应分开。反复使用验证集作为接纳门槛，仍需警惕开发集适应。</p>
+<p><strong>建议深入读验收门槛与配平继续训练对照。</strong> 与 MemGPT、RAG 相比，它学习“怎么写记忆”；与已有 harness 搜索/蒸馏相比，它要求修订经过后续学习产生收益。本轮未核实独立官方代码、管理器检查点和处理后数据，完整训练成本也未确认。轻量替代先用冻结小模型和 100 段合成跨会话记录，比较单改 harness、只继续训练、共同演化三路；使用新的留出人物/时间段，并报告陈旧事实、来源错误和拒答，不能只看平均 judge 分。</p>
+<h2 id="9-nvidia-autofa从失败标签走向可重跑的失效探针p1">9. NVIDIA AutoFA：从失败标签走向可重跑的失效探针｜P1</h2>
+<p><strong>AutoFA: Towards Targeted AI Improvement；Andrea Santilli、Meriem Boubdir、Alexey Gronskiy 等 NVIDIA 团队，Besmira Nushi 等参与。</strong> <strong>11 月 30 日官方文章与开源研究预览</strong>，不是已核实同行评审论文，也不是新基础模型发布。它把“分数下降”进一步分成模型、harness、任务/评分器的问题，并从轨迹中发现尚未命名的模式。<a href="https://huggingface.co/blog/nvidia/autofa" target="_blank" rel="noopener noreferrer">官方发布</a>。</p>
+<p>方法包含自上而下分类和自下而上发现：前者以证据定位主要失败及责任来源，二次复核可以撤回；后者让代码 Agent 提出模式并写可执行 detector，再按覆盖率、precision、adherence 检查。这里的优化对象是失效定义和探针，不是自动训练后的能力。官方在 <strong>4,110 条失败尝试</strong>上报告发现 <strong>31 个 Good 模式</strong>，单轮基线为 1 个；但合并四个基准的一次运行中，两者几何平均指标同为 <strong>0.75</strong>，不能声称所有条件全面胜出。</p>
+<p><strong>值得读，也适合作为研究流程工具试用。</strong> 它与静态错误分类的区别，是把解释写成能在下一检查点重新运行的检测器；但 adherence 仍依赖 LLM judge，模式相关性不是训练原因的因果证明，定向数据/RL 干预归因还在路线图中。<a href="https://github.com/NVIDIA/AutoFA" target="_blank" rel="noopener noreferrer">官方仓库</a>可读，有核心包、示例轨迹与报告；代码文件 Apache-2.0，文档/提示等遵循仓库的组合许可。它不附带新的模型权重，也不能据此认定论文里的所有分析已独立复核。</p>
+<p>轻量验证可先读随附报告，再拿 30 条合成轨迹比较人工标签、固定分类和发现式 detector；留 20 条新轨迹检查误报、漏报及解释是否一致。若仅浏览现有报告可以不调用模型；重新发现/判定需要自行配置模型访问并计入费用。本轮未安装、未运行 AutoFA，也未向模型服务上传用户轨迹。</p>
+<h2 id="10-clipstral把视频图像与多语言文本放进同一检索空间p1">10. Clipstral：把视频、图像与多语言文本放进同一检索空间｜P1</h2>
+<p><strong>Mistral Multimodal Embed，代号 Clipstral；Mistral AI 团队。</strong> <strong>11 月 30 日官方模型发布</strong>，附技术报告、推理代码和 Apache-2.0 权重声明；未核实同行评审或第三方复现。问题是以紧凑模型支持原始宽高比、视频和长文本，减少多模态资料库为不同输入维护不同编码器的需要。<a href="https://mistral.ai/news/mistral-multimodal-embed/" target="_blank" rel="noopener noreferrer">官方发布</a>。</p>
+<p>总参数 <strong>1.24B</strong>：409M 视觉塔、约 50M 时空编码器、783M 文本塔，输出共享 <strong>1,024 维</strong>向量。图像由带 2D RoPE 的 ViT 编码；视频先逐帧编码，再用 4 层、3D RoPE transformer 汇聚；文本取因果编码器末 token。训练先对齐图文，再对齐时空编码器并混合图像/视频微调，目标为跨模态对比学习。<a href="https://huggingface.co/mistralai/mistral-multimodal-embed-1B" target="_blank" rel="noopener noreferrer">官方模型卡</a>。</p>
+<p>官方在 37 个零样本基准的比较中报告：长描述检索均值 <strong>R@1 71.2</strong>，Qwen3-VL-Embedding-2B 为 <strong>69.8</strong>；XM3600 的 36 语言均值 <strong>59.7</strong>。模型在图像/视频检索中对 ≤4B 组表现强，但分类不是所有组都第一。部分总表按每个数据集挑最佳分辨率和变换；时延比较是 H200、BF16、torch.compile、448px，不能直接照搬到普通显卡。视频训练/评测用 16 帧，也不能等同完整长视频时序理解。</p>
+<p><strong>适合深入读表征与数据工程，优先级低于前三项的机制论文。</strong> 它延续 CLIP / SigLIP 双塔路线并加入轻量视频时空聚合，与生成世界模型解决的问题不同。官方模型卡可读，声明权重、分词器、处理器和自定义推理代码齐备；本轮文件清单接口访问受限，未逐文件验证或下载，训练语料完整包未确认公开。轻量验证选 200 段视频、中文/英文查询、时间反转及相似动作干扰，与固定分辨率 CLIP/SigLIP 基线比较召回、时序敏感性、显存和吞吐；检索增益不自动代表机器人控制收益。</p>
+<h2 id="11-bench-the-weights找到缺陷之后能否保留正确修复p1">11. Bench the Weights：找到缺陷之后，能否保留正确修复？｜P1</h2>
+<p><strong>Bench the Weights: Can AI Agents Debug Neural Networks?；Robin Faro、Antonio Lopardo、Andrea Miele、Aurelien Lucchi、Ilija Bogunovic；巴塞尔大学。</strong> 27 日提交、30 日公告，预印本，未核实同行评审接收。它将权重空间编程具体化成可验收的故障修复：42 个公开预训练网络、7 个领域、最大 230M 参数，每题注入 2—3 处可逆缺陷，涉及不超过 3% 权重。<a href="https://arxiv.org/abs/2611.37936" target="_blank" rel="noopener noreferrer">论文</a>。</p>
+<p>解题 Agent 只有 <strong>25 分钟、50 次 CPU 前向</strong>，不许梯度和训练，也拿不到原始干净权重；隐藏测试评分的是损失性能的恢复比例。作者报告 GPT-6.2 Astra / Codex 平均恢复 <strong>80%</strong>，每个完整种子约 30—31/42 题达到 ≥75% 恢复。它不是 80% 的任意真实网络修复成功率，也不是以一般数据效率对比训练算法。<a href="https://arxiv.org/html/2611.37936v1" target="_blank" rel="noopener noreferrer">评测与轨迹分析</a>。</p>
+<p>有研究价值的观察是：很多 Agent 已定位到缺陷，却因为单次改动尚未提高分数而撤回正确编辑；多缺陷耦合让短视打分变得危险。方法与神经网络 mutation testing、模型编辑、权重对称性研究相连，但人工注入且可逆的故障族有限，无法代表自然训练失败。论文的两个小时提升结果来自延长预算的消融，不能和 25 分钟主榜混在一起。</p>
+<p><strong>值得读基准设计和修复轨迹。</strong> <a href="https://github.com/Rhine-AI-Lab/BenchTheWeights" target="_blank" rel="noopener noreferrer">官方仓库</a>可见，论文说明先开放 harness/提示，<strong>12 月 1 日计划发布注入流程、12 月 8 日发布完整 42 题及答案/评测数据</strong>；截至本轮未确认今日计划已经完成，不能标记整套数据已开放。本轮无 Agent 修复重跑。轻量替代是在自己训练的小 MLP 上注入两处耦合置换/符号错误，固定 50 次前向，比较贪心撤回与保留可解释中间编辑；须明确这是自建机制实验，不是官方成绩复现。</p>
+<h2 id="spatial-intelligence-frontier-扫描">Spatial Intelligence / Frontier 扫描</h2>
+<p><strong>Spatial Intelligence 本轮独立覆盖了原生 4D 生成、对象可分离重建、持久外观记忆、real-to-sim 和交互仿真。</strong> TESLA、InstanceRecon、MemoRenderer 因此进入正文，与 VLA / WAM / Robot Learning 平行。Broader-web 兜底检索另交叉检查了 Physical AI、Robot/Embodied Foundation Model、3D/4D World Generation、Human-to-Robot 和 Agent/Self-Evolution；二手新闻只用来找线索，正文技术结论回到论文、作者页与官方仓库。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>扫描范围</th>
+<th>本轮判断</th>
+<th>证据边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World Labs、Generalist、Physical Intelligence</td>
+<td>未核实窗口内重大新增模型；Atlas、GEN-1.5 等保留地图追踪</td>
+<td>博客列表可读，未以旧页面的抓取日期制造首发</td>
+</tr>
+<tr>
+<td>Google DeepMind/Robotics、NVIDIA Cosmos/GR00T、Figure、Skild、Field AI、1X</td>
+<td>MultiVerse 研究论文和 NVIDIA AutoFA 已收录；未核实其余入口窗口内足以新增 Top Papers 的重大模型发布</td>
+<td>AutoFA 是研究预览；不据公司首页演示推断新权重或量产效果</td>
+</tr>
+<tr>
+<td>Meta FAIR、Anthropic、Toyota Research Institute</td>
+<td>MemRSI 论文单列；未确认其他窗口内重大相关技术新增</td>
+<td>TRI 新闻直访 403，使用可读研究/索引补查；Anthropic 页眉日期不是文章发布日期</td>
+</tr>
+<tr>
+<td>Stanford、Berkeley、MIT、CMU、Princeton</td>
+<td>CogACT2、单层 RL、RALLY 等通过论文/项目交叉进入候选</td>
+<td>综合新闻页不是论文全集；CMU 列表日期不完整，结合 arXiv 检索</td>
+</tr>
+<tr>
+<td>BAAI、清华、北大、蚂蚁灵波、腾讯/混元等中国团队</td>
+<td>TESLA、CogACT2、单层 RL 等展开；既有 LingBot/HumanCOIN 等去重</td>
+<td>BAAI 新闻页为空壳、AIR 入口受限，公开论文/作者资源补查，不声称完全覆盖</td>
+</tr>
+<tr>
+<td>GitHub / Hugging Face 与新增官方发布</td>
+<td>核实 AutoFA 仓库、CogACT2 代码、MemoRenderer pending；Clipstral 30 日发布进入正文</td>
+<td>部分 HF 文件树/API 读取失败，模型卡可读不等于逐文件下载验证</td>
+</tr>
+</tbody>
+</table></div>
+<p>扫描依据包括 <a href="https://worldlabs.ai/blog" target="_blank" rel="noopener noreferrer">World Labs</a>、<a href="https://generalistai.com/blog" target="_blank" rel="noopener noreferrer">Generalist</a>、<a href="https://www.pi.website/blog" target="_blank" rel="noopener noreferrer">PI</a>、<a href="https://deepmind.google/blog/" target="_blank" rel="noopener noreferrer">DeepMind</a>、<a href="https://blogs.nvidia.com/blog/category/robotics/" target="_blank" rel="noopener noreferrer">NVIDIA Robotics</a>、<a href="https://www.figure.ai/news" target="_blank" rel="noopener noreferrer">Figure</a>、<a href="https://www.skild.ai/" target="_blank" rel="noopener noreferrer">Skild</a>、<a href="https://www.fieldai.com/news" target="_blank" rel="noopener noreferrer">Field AI</a>、<a href="https://www.1x.tech/discover" target="_blank" rel="noopener noreferrer">1X</a>、<a href="https://ai.meta.com/blog/" target="_blank" rel="noopener noreferrer">Meta</a>、<a href="https://www.anthropic.com/research" target="_blank" rel="noopener noreferrer">Anthropic Research</a>，以及 <a href="https://ai.stanford.edu/blog/" target="_blank" rel="noopener noreferrer">Stanford</a>、<a href="https://bair.berkeley.edu/blog/" target="_blank" rel="noopener noreferrer">BAIR</a>、<a href="https://news.mit.edu/topic/robotics" target="_blank" rel="noopener noreferrer">MIT</a>、<a href="https://www.ri.cmu.edu/news/" target="_blank" rel="noopener noreferrer">CMU</a>、<a href="https://robotics.princeton.edu/news" target="_blank" rel="noopener noreferrer">Princeton</a>。访问受限入口不视为“确认没有更新”。</p>
+<p><strong>去重与遗漏账本。</strong> CogACT2 的 26 日工件此前未入候选，属于 Retrieval Failure，今天明确回补；其余本批次新候选不冒称“此前筛掉”。EponaX、ELITE、AIChipBench、Apollo World、RoboHome、Metric-VLA、Parvulus、Human-Steered Recursive Improvement、StateWeaver、MimicLite 等已进入候选或补查池，本期因原始日期、证据完整性及篇幅做 Selection，不作低质量填充。EponaX 的 25 日原稿、Hy3D 3.6 的 25 日 API 与 30 日英文新闻、ForceHarness/HumanCOIN 的晚到报道，均不自动获得新的技术首发日期。未能核实的页面或文件写成检索限制，不用“筛选”掩盖。</p>
+<h2 id="今日研究地图">今日研究地图</h2>
+<p>持续地图继续保留世界模型、JEPA/RSSM、视觉表征、人机/跨本体对齐、RL 和 Agent 等分支。今日新增连接是：<strong>对象与表面身份 → 几何/动作对齐 → 反馈适配 → 来源和状态验收</strong>。这是跨工作归纳，不代表某个系统已经贯通整条链。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题分类</th>
+<th>今日映射与趋势</th>
+<th>尚未解决的 gap</th>
+<th>可形成论文的机会</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可操作空间与生成仿真</td>
+<td>InstanceRecon 的分离对象；TESLA 的原生动态表示</td>
+<td>完整几何、可分离与真实接触/力学仍分开验收</td>
+<td>同一对象在重建、编辑、碰撞、动作回放中的误差传播</td>
+</tr>
+<tr>
+<td>持久世界与视觉记忆</td>
+<td>MemoRenderer 用表面对应索引历史</td>
+<td>外观自洽可能保留错误；真实几何与 ID 有噪声</td>
+<td>错误记忆持续时间、状态变化后正确遗忘的因果评测</td>
+</tr>
+<tr>
+<td>人机/跨本体与监督</td>
+<td>CogACT2 相机空间、ImageAct、人类运动补充</td>
+<td>几何伪动作不含接触成功，标定错误易混进学习</td>
+<td>固定数据量，分离坐标统一、静态监督和真实交互的收益</td>
+</tr>
+<tr>
+<td>在线 RL 与程序课程</td>
+<td>单层 VLA；RALLY 读取代码选练习</td>
+<td>辅助模块、预算、环境覆盖与策略容量相互混杂</td>
+<td>相同环境步数/总成本下的容量—课程联合消融</td>
+</tr>
+<tr>
+<td>Agent 与记忆自进化</td>
+<td>MemRSI 训练后接纳修订；Bench the Weights 多缺陷修复</td>
+<td>开发集适应、延迟收益和真实故障分布尚不足</td>
+<td>独立验收下保留中间修复，测后续学习而非当前评分</td>
+</tr>
+<tr>
+<td>视频表征与数据工程</td>
+<td>Clipstral 联合图文视频检索</td>
+<td>语义相似、时序理解、物理相关和策略价值不等价</td>
+<td>时间反转/细粒度动作难例检索及实际下游收益</td>
+</tr>
+<tr>
+<td>可验证基础设施</td>
+<td>MultiVerse 状态与过程检查；AutoFA 失败探针</td>
+<td>验收器自身会错，失效模式未完成干预因果证明</td>
+<td>评分器交叉审计，加定向修复的留出回归验证</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="今日研究机会与轻量验证">今日研究机会与轻量验证</h2>
+<ol>
+<li><strong>空间身份在状态改变后如何保留或失效。</strong> 选 10 个 Blender 场景，安排遮挡、搬动、换色、相似物体交换。固定相机与渲染器，分别测“应保留外观”和“应更新状态”，再注入坐标/ID 噪声。先证明评价不会奖励陈旧记忆，再谈新记忆模块。</li>
+<li><strong>几何监督究竟帮助了动作的哪一段。</strong> 用固定小策略和同一批演示，对比原坐标、相机统一、增加少量静态伪动作；将接近、接触、稳定抓取、完成分别计分。该实验检验 ImageAct 式机制，不能代替 CogACT2 全量复现。</li>
+<li><strong>单层更新与练习选择的收益能否拆开。</strong> 在少量仿真任务中交叉比较冻结/单层/LoRA 与随机/代码引导课程；所有组配平环境执行与模型调用。报告独立策略及完整辅助系统，避免把额外工具收益算成参数效率。</li>
+<li><strong>失败发现能否变成真正的修复收益。</strong> 用 AutoFA 式流程在开发集找 3 类模式，冻结 detector 后，在新任务上核对机制，再实施一种针对性修复；同时保留未针对的回归集。模式覆盖提高与最终成功提高应分别报告。</li>
+<li><strong>自进化需要延迟回报验收。</strong> 在小记忆任务或自建双缺陷网络中比较“即时分数不涨就撤回”和“保留有证据的中间状态”；最终看独立留出集及总查询/训练预算。若只做冻结模型的机制试验，明确不宣称实现了完整递归权重训练。</li>
+</ol>
+<h2 id="证据状态与可复现性">证据状态与可复现性</h2>
+<p><strong>本轮没有进行模型训练、GPU 推理、付费 API 评测、仿真或真机实验，也未下载大型权重/全量数据。所有性能数字均来自作者或官方，未发现可据以替代复现的独立完整验证。</strong> 同行评审、开放资源、可运行和实际任务成功四件事分别标记；本轮接受 TESLA 项目页的 NeurIPS 接收标注作为作者声明，其余不自动认定已接收。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>工作</th>
+<th>已核实的公开证据</th>
+<th>尚未验证的可复现环节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>InstanceRecon / TESLA</td>
+<td>完整方法、实验、作者资源页或入口</td>
+<td>可用实现、检查点、完整处理后数据及物理任务收益</td>
+</tr>
+<tr>
+<td>MemoRenderer</td>
+<td>论文、演示、官方仓库明确 code pending</td>
+<td>生成器权重、CodeMemBench 发布包和真实噪声鲁棒性</td>
+</tr>
+<tr>
+<td>CogACT2</td>
+<td>MIT 核心代码、评测说明、官方 HF 检查点入口</td>
+<td>权重文件可取性；预训练/微调代码与 ImageAct 完整发布</td>
+</tr>
+<tr>
+<td>单层 VLA / RALLY</td>
+<td>论文中的仿真和真机协议、作者结果</td>
+<td>独立实现/轨迹包、配平总成本、外部复跑</td>
+</tr>
+<tr>
+<td>MultiVerse / MemRSI</td>
+<td>论文协议、验收设计及作者实验</td>
+<td>本轮未核实完整任务环境、训练代码/检查点与数据清单</td>
+</tr>
+<tr>
+<td>AutoFA</td>
+<td>官方研究预览仓库、核心包与随附示例说明</td>
+<td>新轨迹重跑、人工失效复核、干预是否真正改善模型</td>
+</tr>
+<tr>
+<td>Clipstral</td>
+<td>官方 30 日发布、Apache-2.0 模型卡、代码/权重声明</td>
+<td>文件树/下载验证、完整训练数据、下游物理任务收益</td>
+</tr>
+<tr>
+<td>Bench the Weights</td>
+<td>论文、官方仓库、分阶段发布日期说明</td>
+<td>1 日注入流程是否落地；8 日完整 42 题发布与独立运行</td>
+</tr>
+</tbody>
+</table></div>
+<p>arXiv 四类公告、主要公司/高校官方页、GH/HF 与 broader-web 均已检索；部分官方入口和工件文件树不可读，已逐处披露，不能把“未检出”扩大成全网不存在。经典工作作为问题参照保留在地图；只有版本、资源或独立证据真正变化时，才重新占用重点条目。</p>
+<p><strong>今天先读 InstanceRecon 和 CogACT2，再对照 MemoRenderer 的记忆指标定义。第一项动手验证建议做 10 场景的“搬动/换色/交换 ID”检查：确认系统在应该记住时保持一致、应该更新时不执着于旧状态。</strong></p></article><nav class="issue-pagination" aria-label="相邻日报"><a class="older" href="../2026-11-28/"><span>← 上一期 · 2026-11-28</span><strong>LingBot-Map 2.0 / LingBot-Navi · ActRosetta · AgenTAP</strong></a><a class="newer" href="../2026-12-02/"><span>下一期 → · 2026-12-02</span><strong>WorldOlympiad 2.0 · Scaffold3D · LoopCA</strong></a></nav><p class="article-end">读到这里，留一个问题给明天。<a href="../../map/">查看持续研究地图 ↗</a></p></div></div></main>
+<footer class="site-footer wrap"><div><strong>Yunhe / 科研日报</strong><p>把每天的发现，留给下一次思考。</p></div><div class="footer-right"><span>以原始来源为依据 · 证据状态见各期正文</span><a href="../../feed.xml">RSS 订阅 ↗</a></div></footer><button class="back-top" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
+</body></html>

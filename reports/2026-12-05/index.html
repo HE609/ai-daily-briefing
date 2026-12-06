@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f8f3">
+<title>2026-12-05｜Molmo 3 · SimSure · RobotZero · Yunhe</title><meta name="description" content="空间能力正在获得更具体的监督与验收接口，而 Agent 的提升需要拆开“会完成任务”“会改进系统”和“改进得更省”三件事。">
+<link rel="canonical" href="https://he609.github.io/ai-daily-briefing/reports/2026-12-05/"><meta property="og:type" content="article"><meta property="og:title" content="2026-12-05｜Molmo 3 · SimSure · RobotZero"><meta property="og:description" content="空间能力正在获得更具体的监督与验收接口，而 Agent 的提升需要拆开“会完成任务”“会改进系统”和“改进得更省”三件事。"><meta property="og:url" content="https://he609.github.io/ai-daily-briefing/reports/2026-12-05/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="alternate" type="application/atom+xml" title="Yunhe 科研日报" href="../../feed.xml">
+<link rel="stylesheet" href="../../assets/site.css?v=9f1bc03d04"><script defer src="../../assets/site.js?v=9f1bc03d04"></script></head>
+<body data-root="../../"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../" aria-label="Yunhe 科研日报首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h10v20H5zM17 6h10v20H17z"/><path d="M9 11h2m-2 5h2m10-5h2m-2 5h2"/></svg><span>Yunhe <span class="brand-divider">/</span> 科研日报<small>RESEARCH, DAY BY DAY</small></span></a>
+<nav aria-label="主导航"><a href="../../latest/">最新一期</a><a href="../../#archive">历史归档</a><a href="../../map/">研究地图</a><a class="github-nav" href="https://github.com/HE609/ai-daily-briefing" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main" class="wrap reader"><a class="breadcrumb" href="../../#archive">← 返回日报归档</a><header class="article-header"><p class="eyebrow">空间智能与通用 AI <span> / </span> RESEARCH DAILY</p><h1>Molmo 3 · SimSure · RobotZero</h1><p class="article-deck">空间能力正在获得更具体的监督与验收接口，而 Agent 的提升需要拆开“会完成任务”“会改进系统”和“改进得更省”三件事。</p><div class="article-meta"><time datetime="2026-12-05">2026 / 12 / 05</time><span>约 22 分钟阅读</span><div class="tags"><span class="tag">空间智能</span><span class="tag">Agent</span><span class="tag">具身智能</span></div></div></header>
+<div class="reader-layout"><aside class="toc"><details open><summary>本期目录 <span aria-hidden="true">⌄</span></summary><nav aria-label="本期目录"><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%B2%BE%E8%AF%BB%E9%A1%BA%E5%BA%8F">今日精读顺序</a><a class="toc-level-2" href="#%E9%87%8D%E7%82%B9%E8%AE%BA%E6%96%87-%E6%A8%A1%E5%9E%8B-%E9%A1%B9%E7%9B%AE">重点论文 / 模型 / 项目</a><a class="toc-level-2" href="#1-molmo-3%E6%8A%8A-3d-%E7%90%86%E8%A7%A3%E4%B8%8E%E8%A7%86%E8%A7%89%E5%AE%9A%E4%BD%8D%E6%94%BE%E8%BF%9B%E5%90%8C%E4%B8%80%E5%BC%80%E6%94%BE-vlmp0">1. Molmo 3：把 3D 理解与视觉定位放进同一开放 VLM｜P0</a><a class="toc-level-2" href="#2-simsure%E7%94%A8%E8%A1%8C%E4%B8%BA%E6%B5%8B%E8%AF%95%E4%BF%AE%E5%A4%8D%E5%8F%AF%E4%BA%A4%E4%BA%92-3d-%E8%B5%84%E4%BA%A7p0">2. SimSure：用行为测试修复可交互 3D 资产｜P0</a><a class="toc-level-2" href="#3-robotzero%E5%8F%AA%E7%94%A8%E4%BA%BA%E7%B1%BB%E4%BA%A4%E4%BA%92%E9%80%82%E9%85%8D%E7%9A%84%E8%B7%A8%E6%9C%AC%E4%BD%93%E5%8A%A8%E4%BD%9C%E6%8E%A5%E8%A7%A6%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8Bp0">3. RobotZero：只用人类交互适配的跨本体动作—接触世界模型｜P0</a><a class="toc-level-2" href="#4-xiaomi-robotics-u1%E4%BF%9D%E7%95%99%E5%8A%A8%E4%BD%9C%E6%A0%87%E7%AD%BE%E7%9A%84%E5%A4%9A%E8%A7%86%E8%A7%92%E7%94%9F%E6%88%90%E4%B8%8E%E7%BC%96%E8%BE%91p1">4. Xiaomi-Robotics-U1：保留动作标签的多视角生成与编辑｜P1</a><a class="toc-level-2" href="#5-nostos%E6%8A%8A%E8%BF%87%E5%8E%BB%E8%A7%86%E5%9B%BE%E6%8A%95%E5%BD%B1%E5%88%B0%E5%BD%93%E5%89%8D%E7%9B%B8%E6%9C%BA%E7%BB%B4%E6%8C%81%E5%9C%B0%E7%82%B9%E6%81%92%E5%AD%98p1">5. Nostos：把过去视图投影到当前相机，维持地点恒存｜P1</a><a class="toc-level-2" href="#6-wddq%E4%BD%8E%E4%BA%8E-50-gpu-%E5%B0%8F%E6%97%B6%E7%9A%84-minecraft-%E8%A7%86%E9%A2%91%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E9%85%8D%E6%96%B9p1">6. WDDQ：低于 50 GPU 小时的 Minecraft 视频世界模型训练配方｜P1</a><a class="toc-level-2" href="#7-agentic-geometric-perception%E6%8C%89%E6%A0%B7%E6%9C%AC%E6%90%9C%E7%B4%A2%E5%87%A0%E4%BD%95%E6%8E%A8%E7%90%86%E7%A8%8B%E5%BA%8Fp1">7. Agentic Geometric Perception：按样本搜索几何推理程序｜P1</a><a class="toc-level-2" href="#8-agentic-data-curation%E8%AE%A9%E5%AD%A6%E7%94%9F%E7%AD%96%E7%95%A5%E6%88%90%E5%8A%9F%E7%8E%87%E6%88%90%E4%B8%BA%E7%A4%BA%E8%8C%83%E8%B4%A8%E9%87%8F%E7%9A%84%E5%8F%8D%E9%A6%88p0">8. Agentic Data Curation：让学生策略成功率成为示范质量的反馈｜P0</a><a class="toc-level-2" href="#9-molmoweb-2%E5%BC%80%E6%94%BE%E8%A7%86%E8%A7%89%E7%BD%91%E9%A1%B5-agent-%E7%9A%84-sftrl-%E9%85%8D%E6%96%B9p1">9. MolmoWeb 2：开放视觉网页 Agent 的 SFT—RL 配方｜P1</a><a class="toc-level-2" href="#10-waiting-for-g%C3%B6del%E4%BB%BB%E5%8A%A1%E5%8F%98%E5%BC%BA%E6%98%AF%E5%90%A6%E7%9C%9F%E7%9A%84%E6%9B%B4%E4%BC%9A%E6%94%B9%E8%BF%9B%E8%87%AA%E5%B7%B1p0">10. Waiting for Gödel：任务变强，是否真的更会改进自己？｜P0</a><a class="toc-level-2" href="#spatial-intelligence-frontier-%E6%89%AB%E6%8F%8F">Spatial Intelligence / Frontier 扫描</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E5%9C%B0%E5%9B%BE">今日研究地图</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E6%9C%BA%E4%BC%9A%E4%B8%8E%E8%BD%BB%E9%87%8F%E9%AA%8C%E8%AF%81">今日研究机会与轻量验证</a><a class="toc-level-2" href="#%E8%AF%81%E6%8D%AE%E7%8A%B6%E6%80%81%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0%E6%80%A7">证据状态与可复现性</a></nav></details><div class="reader-actions"><button type="button" id="copy-link">复制本期链接 ↗</button><a href="../../raw/2026-12-05.md" download>下载 Markdown ↓</a></div></aside><div class="article-column"><div class="original-title">空间智能与通用 AI 科研晨报 <span>｜</span> 2026-12-05</div><article class="prose"><p>本期窗口为 <strong>2026-12-02 09:00—2026-12-05 09:00（Asia/Shanghai）</strong>，论文入口已核到 <strong>12 月 4 日 arXiv 公告批次</strong>。去重依据是本地可核验的 12 月 2 日及更早成稿；12 月 3、4 日没有可核验成稿，不补造日报，也不把调度记录当成交付证明。小米 U1 的首版论文在窗口前，本期依据是 <strong>12 月 2 日修订及代码／模型发布</strong>；其余重点为窗口内新论文或官方研究发布。官方只提供日期的条目保留日期粒度，不虚构小时。</p>
+<p>今天最重要的新增判断是：<strong>空间能力正在获得更具体的监督与验收接口，而 Agent 的提升需要拆开“会完成任务”“会改进系统”和“改进得更省”三件事。</strong> Molmo 3、SimSure、RobotZero 分别推进空间基础模型、可交互资产和人机共享动作表示；Nostos 与 WDDQ 处理持久世界和训练效率；数据策展、几何程序搜索与自进化评价则揭示反馈闭环的收益和边界。本期展开十项，论文、官方成绩、工件可见性与独立验证分别标注。</p>
+<h2 id="今日精读顺序">今日精读顺序</h2>
+<p><strong>今天我建议的精读顺序是：Molmo 3 → SimSure → RobotZero → Agentic Data Curation → Waiting for Gödel。</strong></p>
+<ul>
+<li><strong>Molmo 3</strong>：先看开放 VLM 如何把空间输出做成原生接口，以及空间能力能否转化成控制收益。</li>
+<li><strong>SimSure</strong>：再看“可导入仿真”之后应验收哪些行为，建立判断生成资产的尺度。</li>
+<li><strong>RobotZero</strong>：理解人体与机器人怎样共享几何动作和接触表示，并识别离线预测与闭环控制的距离。</li>
+<li><strong>Agentic Data Curation</strong>：看高成功率教师为何教不出好策略，以及 Agent 如何从失败反推数据缺陷。</li>
+<li><strong>Waiting for Gödel</strong>：最后校准自进化结论，学会在相同目标、预算和信息下测“改进能力”。</li>
+</ul>
+<p>P0/P1 是本期阅读优先级，不是同行评审分数。十项均未在本轮确认同行评审接收；性能数字均来自作者或官方，本轮没有训练、GPU 推理、仿真／真机复跑或付费 API 测评。</p>
+<h2 id="重点论文-模型-项目">重点论文 / 模型 / 项目</h2>
+<h2 id="1-molmo-3把-3d-理解与视觉定位放进同一开放-vlmp0">1. Molmo 3：把 3D 理解与视觉定位放进同一开放 VLM｜P0</h2>
+<p><strong>作者与发布。</strong> Chris Dongjoo Kim、Sangho Lee、Christopher Clark 等，Ai2、华盛顿大学、首尔大学、Georgia Tech 等联合团队；<strong>12 月 3 日官方发布</strong>，附 94 页技术报告及 4B／8B 模型入口。<a href="https://allenai.org/blog/molmo3" target="_blank" rel="noopener noreferrer">官方文章</a>｜<a href="https://allenai.org/papers/molmo3" target="_blank" rel="noopener noreferrer">技术报告</a>。它针对通用视觉模型能描述场景，却难以稳定输出深度、表面方向、跨视角对应和精确定位的问题。</p>
+<p>方法继承 MolmoPoint 的 attention pointing，用专用位置 token 和位置选择头代替纯文本坐标；增加原生分割、目标存在概率和深度输入。两阶段监督训练先建立图像能力，再混合视频、多图、几何与具身数据，第二阶段涉及 <strong>2,232 万个独立训练样本</strong>。训练联合语言、位置交叉熵与分割监督；2D-to-3D 增广对无真实 3D 标签的部分屏蔽相应损失，避免伪几何被当成真值。</p>
+<p><strong>作者结果。</strong> 在匹配 OFT 动作头的比较中，Molmo3-4B 在 RoboTwin Hard 为 <strong>28.7%</strong>，Qwen3.5 为 <strong>16.3%</strong>；但换成 π0 动作头后，优势缩小，而且在部分简单任务落后。因此，空间预训练有迁移价值，却不是与动作头无关的通用控制增益。相对 Qwen-VL、Molmo 2 与专门几何模型，创新是把多种空间能力、精确输出与一般理解统一，不能据此宣称替代完整重建或动力学系统。<a href="https://allenai.org/papers/molmo3" target="_blank" rel="noopener noreferrer">控制协议与附录</a>。</p>
+<p><strong>值得精读架构、数据与控制消融。</strong> <a href="https://huggingface.co/collections/allenai/molmo3" target="_blank" rel="noopener noreferrer">模型集合</a>及 4B 模型卡可读；但<a href="https://github.com/allenai/molmo3" target="_blank" rel="noopener noreferrer">代码仓库</a>当前实际写着 <strong>Code coming soon</strong>，与官方文章“发布训练代码”的表述存在落差。本轮未读通权重文件树，也未逐一验收 11 套新数据。轻量验证可在 30 组 RGB-D／多视角图上比较位置、深度、遮挡拒答与置信度校准，再固定动作头和训练预算验证一个空间关系任务；先验证输出契约，无需重训基础模型。</p>
+<h2 id="2-simsure用行为测试修复可交互-3d-资产p0">2. SimSure：用行为测试修复可交互 3D 资产｜P0</h2>
+<p><strong>作者与发布。</strong> Snehal Jauhri、Katharina Schmid、Matthias Nießner、Angela Dai，慕尼黑工业大学；<strong>12 月 2 日预印本，数据卡记录 12 月 3 日首发</strong>。<a href="https://arxiv.org/abs/2612.04156" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://sjauhri.github.io/simsure/" target="_blank" rel="noopener noreferrer">项目</a>。它解决“外观看起来正确、进入物理交互却翻倒、自开门或卡死”的资产质量问题。</p>
+<p>核心是按刚体／关节体和放置方式分配行为规范，测试静置、接触、开合及数值稳定性；失败后定向修复碰撞体、质量、关节或初始姿态，再测试。主体是规范与搜索／修复流程，并无一个通用模型训练损失；下游生成器分阶段学习部件布局与物性，再生成形状、关节场和碰撞场。相对 PartNet-Mobility、PhysX 系列和 SimReady，它强调有限力、重力和实际碰撞下的行为，而不仅是属性齐全或关节能被强行驱动。</p>
+<p><strong>作者结果与边界。</strong> 200 件资产的人工／仿真参考评价中，精确率 <strong>88%</strong>、召回率 <strong>96%</strong>；这是团队内部验证。850 件单图生成测试中，严格满足碰撞体与全部关节要求的输出仅 <strong>117 件，约 13.8%</strong>，仍远未“自动生成即可放心使用”。论文称整理出 104,904 件资产；当前两份数据卡分别列 <strong>85,879 与 20,808 件</strong>，合计与论文不同，必须视为版本差异，不能冒充已逐件核对的总数。<a href="https://arxiv.org/html/2612.04156v1" target="_blank" rel="noopener noreferrer">实验</a>｜<a href="https://huggingface.co/datasets/3dailab/SimSure-100K" target="_blank" rel="noopener noreferrer">公开数据卡</a>｜<a href="https://huggingface.co/datasets/3dailab/SimSure-100K-terms" target="_blank" rel="noopener noreferrer">条款数据卡</a>。</p>
+<p><strong>值得优先读规范与失败例。</strong> <a href="https://github.com/sjauhri/simsure" target="_blank" rel="noopener noreferrer">MIT 代码</a>含 MuJoCo 验证和修复模块；数据主要分享新增物理层，视觉网格／纹理需从上游获取，部分对象需接受原始非商业条款，生成器权重未确认。“行为保证”只适用于规定测试，未覆盖软体，也不证明参数等于实物。轻量路线是官方约 20 MB、15 件样本，逐项改变质量、摩擦和门轴，检查误接收、误拒绝及跨引擎一致性；本轮未实际下载运行。</p>
+<h2 id="3-robotzero只用人类交互适配的跨本体动作接触世界模型p0">3. RobotZero：只用人类交互适配的跨本体动作—接触世界模型｜P0</h2>
+<p><strong>作者与发布。</strong> Jiayi Wu、Hadi Alzayer、Botao He 等，马里兰大学 College Park；<strong>12 月 2 日 02:38 UTC 提交</strong>，即北京时间 10:38，在本期窗口内。<a href="https://arxiv.org/abs/2612.03019" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://jiayi-wu-leo.github.io/robotzero/" target="_blank" rel="noopener noreferrer">官方项目</a>。问题是不同手指、关节与动作格式使人类视频难以直接服务机器人世界预测。</p>
+<p>VGA 将候选身体运动渲染成相机坐标下的稠密表面法线；VCF 在同一图像空间表示物体接触区域，不依赖固定手指编号。以 Cosmos3-Nano 为底座，输入历史 RGB、供给的未来 VGA 和相机轨迹，联合预测未来视频与接触；目标为未来 RGB 的 rectified-flow 损失与接触加权二元交叉熵。它比骨架条件更显式地给出身体表面，和 DreamDojo 等需要机器人适配的路线形成对照。</p>
+<p><strong>作者结果。</strong> HOT3D 人类数据适配约需 <strong>2 张 H200、1.5 天</strong>；五种机器人本体、500 条轨迹上，20 个视频／动作指标组合中 18 个领先。这里的控制指标主要是生成身体与供给运动的掩码一致性；候选轨迹排序也是离线选择。任务结局测试还预先保留了 VLM 能正确判断真实视频的片段，不能外推到所有失败场景或自主闭环成功率。<a href="https://arxiv.org/html/2612.03019v1" target="_blank" rel="noopener noreferrer">方法与评价协议</a>。</p>
+<p><strong>值得读表示和接触附录。</strong> <a href="https://huggingface.co/JiayiWuLeo/RobotZero" target="_blank" rel="noopener noreferrer">模型卡</a>描述 LoRA 与接触头，依赖另行取得底座；<a href="https://github.com/jiayi-wu-umd/RobotZero" target="_blank" rel="noopener noreferrer">代码仓库</a>本轮实际为空，权重文件树未读通。遮挡外动作、接触标注误差、力学不可观测性仍是限制。轻量替代实验先用两种 URDF 对同一末端轨迹生成 VGA，扰动相机标定、法线与接触时刻，测试表示稳定性；工件齐备后再做少量离线排序，分开报告几何跟随、接触和真实成功。</p>
+<h2 id="4-xiaomi-robotics-u1保留动作标签的多视角生成与编辑p1">4. Xiaomi-Robotics-U1：保留动作标签的多视角生成与编辑｜P1</h2>
+<p><strong>作者与发布。</strong> Xinghang Li、Jiahang Cao、Jun Guo 等，Xiaomi Robotics 联合团队；首版 <strong>12 月 1 日</strong>，本期新增是 <strong>12 月 2 日 v2、代码与模型发布</strong>。<a href="https://arxiv.org/abs/2612.01730" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://robotics.xiaomi.com/xiaomi-robotics-u1.html" target="_blank" rel="noopener noreferrer">官方项目</a>。它把头部和双腕相机作为同步输出，研究如何增加视觉多样性，同时保住原示范中的身体配置和跨相机关系。</p>
+<p>34B 纯自回归模型共训状态条件场景生成、多视角编辑与一般图像任务，以 next-token prediction 为共同目标，再用 VLM 奖励 GRPO 和自蒸馏改善编辑控制。支持迁移、替换、增删和移动；ScanAR 将视觉 token 按行并行，降低串行解码深度。相对 U0 和 Cosmos-Transfer 式结构中间表示路线，它拓展了编辑类型，但输出仍是图像，并非具有显式状态转移的完整动力学仿真器。</p>
+<p><strong>官方结果。</strong> 五个真机任务、每个策略 45 次 OOD 试验汇总，XR-1 从 <strong>5/45（11.1%）到 37/45（82.2%）</strong>；应同时看到每场景仅三次试验，不能当作大规模部署验证。单张 512×512 图在一张 H20 上从 <strong>57.17 秒到 4.37 秒</strong>；这是单图端到端计时，不能当作完整三相机视频吞吐。<a href="https://github.com/XiaomiRobotics/Xiaomi-Robotics-U1" target="_blank" rel="noopener noreferrer">代码与结果说明</a>。</p>
+<p><strong>值得读数据流水线与标签保持条件。</strong> Apache-2.0 仓库中可见训练、推理和服务目录；<a href="https://huggingface.co/collections/XiaomiRobotics/xiaomi-robotics-u1" target="_blank" rel="noopener noreferrer">两套 34B 模型入口</a>可读，实际文件及完整训练数据未验收。只有保留机器人和任务对象几何的外观编辑，才有理由沿用动作标签；移动或替换关键物体需要重新检查。轻量验证先编辑 20 条多相机示范的光照／桌布，盲审关键点、时序闪烁与动作标签，再等数据量训练小策略；大模型只做离线编辑，不必重训。</p>
+<h2 id="5-nostos把过去视图投影到当前相机维持地点恒存p1">5. Nostos：把过去视图投影到当前相机，维持地点恒存｜P1</h2>
+<p><strong>作者与发布。</strong> Guoxi Huang，Aston University；<strong>12 月 3 日 00:20 UTC 预印本</strong>。<a href="https://arxiv.org/abs/2612.04759" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://bincver.github.io/nostos/" target="_blank" rel="noopener noreferrer">项目</a>。它关注独立的空间智能问题：探索后返回旧地点时，背景应保持，而人物和车辆仍应继续运动。</p>
+<p>方法冻结 Hy-Nomas 骨干和原生 KV cache，以视锥重叠检索近期／远期视图，在像素空间重投影后重新编码。新增约 <strong>0.115% 可训练参数</strong>的 reader 结合静态表面先验与 Null 槽，拒绝错误记忆；训练使用因果历史、区域平衡 flow／复用监督，并只在高噪声步骤锚定布局。与增大 KV cache 或单纯取回历史帧相比，它直接处理记忆与当前视角的对应，以及动态主体被旧姿态拖回的问题。</p>
+<p><strong>作者结果。</strong> 第三人称回访背景 PSNR 从 <strong>10.78 到 16.46 dB</strong>；但单张 H100 上 288 帧需 <strong>347 秒</strong>，原生为 235 秒，峰值显存 <strong>74.4 GB</strong>。它是在线因果生成，尚不等于实时交互。相同控制下出程像素位移也更短，运动自由度、主体存活和回访质量需要共同评价。<a href="https://arxiv.org/html/2612.04759v1" target="_blank" rel="noopener noreferrer">实验与限制</a>。</p>
+<p><strong>值得读因果记忆与负结果。</strong> <a href="https://github.com/BinCVER/nostos" target="_blank" rel="noopener noreferrer">仓库</a>仍注明代码即将发布，模型链接未读通，完整训练数据未确认；小 reader 不代表小总成本。轻量替代验证可在已知相机轨迹视频中比较不投影、单时距、双时距三种取回方式，同时统计静态重访误差、运动主体冻结和遮挡错误，先判断投影记忆机制的收益。</p>
+<h2 id="6-wddq低于-50-gpu-小时的-minecraft-视频世界模型训练配方p1">6. WDDQ：低于 50 GPU 小时的 Minecraft 视频世界模型训练配方｜P1</h2>
+<p><strong>作者与发布。</strong> Jerry Xiong、Ying Shen、Ismini Lourentzou，UIUC；<strong>12 月 3 日 18:59 UTC 预印本，4 日公告</strong>。<a href="https://arxiv.org/abs/2612.06312" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://arxiv.org/html/2612.06312v1" target="_blank" rel="noopener noreferrer">方法与完整实验</a>。它研究视频世界模型的训练效率，贡献在表示和优化配方，结论目前限于 Minecraft。</p>
+<p>自动编码器采用 4 倍时间、32 倍空间压缩和 32 通道潜变量，以重建／LPIPS／正则训练，并用因果像素 diffusion 解码。世界模型拆成 masked next-latent predictor 与空间 diffuser：前者做 MSE 预测，后者在 stop-gradient 预测上学习 rectified flow。重建更精细的高通道编码器不一定更利于世界建模，说明“保留细节”和“容易预测”应共同设计。</p>
+<p><strong>作者结果。</strong> 编码器与世界模型两阶段分别低于 16、24 GH200 小时；640×360 下 FVD <strong>63.4</strong>，MineWorld 为 104.9；端到端 <strong>8.81 FPS</strong>，略低于 Open Oasis 的 9.60。动作跟随依赖 VPT 逆动力学裁判；MineWorld 的最好画质与最快速度来自不同解码设置，且未测到 DreamerV4 的匹配比较。训练时长不含完整研究搜索与数据准备，也不能换算成任意消费卡同等用时。</p>
+<p><strong>值得读压缩、停止梯度与掩码消融。</strong> 官方项目入口本轮不可读，未确认代码、权重或完整数据配方可下载；原 VPT 数据依赖仍需核查。LPIPS 使用预训练网络，不宜笼统写“完全无预训练依赖”。轻量替代实验可固定一小段动作视频、短上下文与训练预算，对比 32／128 通道、掩码与否，分别测动作恢复、短期画质和长期物体恒存；这是机制验证，不是已经复现其成绩。</p>
+<h2 id="7-agentic-geometric-perception按样本搜索几何推理程序p1">7. Agentic Geometric Perception：按样本搜索几何推理程序｜P1</h2>
+<p><strong>作者与发布。</strong> Seokju Cho、Chan Hee Song、Abhishek Badki 等，NVIDIA、Michigan、Purdue、KAIST 联合团队；<strong>12 月 3 日预印本，4 日公告</strong>。<a href="https://arxiv.org/abs/2612.06322" target="_blank" rel="noopener noreferrer">论文</a>。它研究固定几何流水线失效后，Agent 能否为每个输入重新组合工具与验证信号。</p>
+<p>现成 coding agent 获得任务、坐标和输出规范、几何模型、COLMAP 及渲染器，编写程序、执行、检查并改换策略；不进行任务专门训练，目标是预算内找到更好的推理程序。相对只在已有专家中选择的 router，搜索还能改变输入、组合几何约束和后处理。其价值是跨工具推断，而不是新几何网络本身。</p>
+<p><strong>作者结果。</strong> 12 项任务的 16 种设置中，GPT-6 Astra 实例优于最强既有方法 15 项；例如 3D 跟踪 AJ <strong>26.4→36.0</strong>，但 HAMMER 单目深度 <strong>71.4→68.6</strong>。每样本使用单张 H100，硬上限从 <strong>60 分钟到 3 小时</strong>，属于高测试时算力路线；论文选择未饱和基准并对子集评测，不能外推到所有常见输入。<a href="https://arxiv.org/html/2612.06322v1" target="_blank" rel="noopener noreferrer">方法、成本与比较</a>。</p>
+<p><strong>值得读程序分析和等预算基线。</strong> 项目页本轮访问受限，完整 harness、运行轨迹和数据包未确认公开；依赖工具虽有已有代码／权重，仍不等于整套系统可复验。轻量验证可只给三种工具、20 个困难图像对、每例两分钟，比较固定流水线、专家选择与程序搜索，报告准确率、失败率、tokens、GPU 时间及验证错误，避免将更多尝试的收益归给“推理”。</p>
+<h2 id="8-agentic-data-curation让学生策略成功率成为示范质量的反馈p0">8. Agentic Data Curation：让学生策略成功率成为示范质量的反馈｜P0</h2>
+<p><strong>作者与发布。</strong> Xinyue Zhu、Shuangyu Xie、Kaiyuan Chen、Uksang Yoo、Yuke Zhu、Linxi Fan、Spencer Huang、Ken Goldberg，UC Berkeley／NVIDIA；<strong>12 月 3 日 18:43 UTC 预印本，4 日公告</strong>。<a href="https://arxiv.org/abs/2612.06252" target="_blank" rel="noopener noreferrer">论文</a>。它指出：有特权状态的教师几乎总能成功，其示范也可能包含学生看不到的信息、矛盾策略和极窄动作容差。</p>
+<p>Agent 循环编写教师代码、采集示范、训练学生、按图节点对齐失败，再修改代码、数据混合与训练配置；扰动注入提供纠错标签。学生仍使用相应模仿学习目标，外层以留出成功率反馈策展，没有把 Agent 训练成新的 RL 模型。相对 MimicGen／DART 与人工数据工程，新增是诊断—干预—重训闭环，而非只生成更多成功示范。</p>
+<p><strong>作者结果。</strong> 11 个单任务从初始教师数据的 <strong>31.4% 到 98.0%</strong>，教师为 99.1%；论文常用的 34.5% 是另一组“公开 benchmark 数据＋官方配方”基线。多任务 SmolVLA 为 <strong>33.4→93.6%</strong>，五项 RoboTwin 的 π0.5 为 <strong>82.8→96.8%</strong>。两个先由研究者建立数字孪生的真机任务为 <strong>20/20、19/20</strong>，不能写成无需人建环境的端到端自动化。<a href="https://arxiv.org/html/2612.06252v1" target="_blank" rel="noopener noreferrer">实验与资源协议</a>。</p>
+<p><strong>非常值得读失败诊断，但需拆开数据与训练收益。</strong> 外层还改变 action chunk、训练时长等，最终增益不全是示范质量；留出提交最多三次、多任务五次，也存在选择反馈。完整系统代码、生成数据及学生权重本轮未确认；作者的 Agent 工作时间不含等待训练和采集，API 价格不等于全部成本。轻量验证先固定模型、数据量、训练步数与评测器，只改“去停顿／策略一致化／恢复扰动”中的一项，在一个任务上做多 seeds，再开放 Agent 搜索。</p>
+<h2 id="9-molmoweb-2开放视觉网页-agent-的-sftrl-配方p1">9. MolmoWeb 2：开放视觉网页 Agent 的 SFT—RL 配方｜P1</h2>
+<p><strong>作者与发布。</strong> Peter Sushko、Guang Yang、Mingqian Zheng 等，Ai2、华盛顿大学、CMU；<strong>12 月 2 日官方发布</strong>，附 31 页技术报告。<a href="https://allenai.org/blog/molmoweb2" target="_blank" rel="noopener noreferrer">官方文章</a>｜<a href="https://allenai.org/papers/molmoweb2" target="_blank" rel="noopener noreferrer">报告</a>。这是窗口内重要的非 arXiv 优先发现项目，研究真实网站上长流程视觉操作、跨站任务与拒绝执行。</p>
+<p>以 Qwen3.5 为底座，两阶段 SFT 后进行在线 GRPO；异步浏览组采样结合截断重要性采样，奖励为模型裁判的二元任务成功。报告用 32 张 GB300、40 小时做 RL，网站等待与采样尾部也属于系统成本。<a href="https://github.com/allenai/molmoweb" target="_blank" rel="noopener noreferrer">仓库</a>实际包含 Agent、SFT、RL 与评价入口；其 62K 轨迹口径包含过滤的既有数据，不能和博客约 34K 的新数据描述混用。</p>
+<p><strong>官方结果。</strong> 27B 在 Odysseys 完全完成率 <strong>46.0%</strong>，高于所列 Opus 4.6 的 44.5%，但这不是与今天全部闭源前沿模型的统一排名。WTB 有害任务拒绝率 <strong>95.5%</strong>，不等于整体任务正确率或已消除过拒绝；RL 裁判与人工一致率约 <strong>76%</strong>，因此奖励本身仍会错。相对 MolmoWeb 1 与 Fara，价值在开放经验学习链路，也为“裁判偏差会被策略学到多少”提供实验入口。</p>
+<p><strong>值得读 RL 调度、裁判和安全消融。</strong> 代码、<a href="https://huggingface.co/collections/allenai/molmoweb2" target="_blank" rel="noopener noreferrer">模型集合</a>及数据入口可见，但本轮未验收全部文件或重跑网站，网页变化也影响复现。轻量路线优先 4B，在可重置的本地网页上做 30 个良性／有害配对任务，人工复核终态和部分完成，比较 SFT／RL、等动作预算与固定裁判；不必重新运行大规模在线 RL。</p>
+<h2 id="10-waiting-for-gödel任务变强是否真的更会改进自己p0">10. Waiting for Gödel：任务变强，是否真的更会改进自己？｜P0</h2>
+<p><strong>作者与发布。</strong> Anja Surina、Thomas Foster、Louis Kirsch、Edward Hughes，Inherent Laboratories／EPFL；<strong>12 月 3 日 17:55 UTC 预印本，4 日公告</strong>。<a href="https://arxiv.org/abs/2612.06167" target="_blank" rel="noopener noreferrer">论文</a>。它提醒，自进化分数加速可能来自目标更容易改、指标缩放或试验机会变化，不能直接证明递归改进能力增强。</p>
+<p>方法把 Agent 拆成 editor 与 target：让初始和演化后的 editor，在相同预算、目标代码和历史信息下修改同一批 target，比较改后收益。模型权重固定，演化对象是提示、工具与控制代码；外层选择同时看任务表现和 editor advantage，没有新增语言模型训练目标。这个对照比沿一条演化曲线读斜率，更接近所要测的机制。</p>
+<p><strong>作者结果。</strong> 五种模型、三个 benchmark 上，任务验证成绩均能提升，但演化 editor 的优势跨设置不稳定，很多比较无法与零区分；相反，编辑时输出 token 往往减少。Hyperagents 复查中，只给初始 editor 补充已有评价日志的位置和明确目标，就显著缩小甚至闭合原消融差距。这是对具体固定权重、harness 演化设置的证据，不是“RSI 不可能”的证明。<a href="https://arxiv.org/html/2612.06167v1" target="_blank" rel="noopener noreferrer">方法、重复试验与限制</a>。</p>
+<p><strong>值得与 DGM、Hyperagents、Harness² 对读。</strong> 本轮未确认完整实验代码／运行数据发布；三个 target、每个 editor 每目标三次编辑仍不足以覆盖开放研究。轻量验证可冻结 3 个难度不同的小型代码任务，交叉比较初始／演化 editor，每组多次独立编辑，同时记录收益、回归和包含输入 token／工具时间的全成本；不需要训练模型，先把更好编辑与更便宜编辑分开。</p>
+<h2 id="spatial-intelligence-frontier-扫描">Spatial Intelligence / Frontier 扫描</h2>
+<p>本轮同时使用 arXiv RO／CV／AI／LG 最新页、公司／实验室官方入口、GitHub／HF、独立空间智能检索，以及最终 broader-web 遗漏检查。Spatial Intelligence 按 <strong>3D／4D 生成、持久空间、重建、real-to-sim、交互仿真</strong> 单列，未以是否出现 robot action 作为入池门槛。非 arXiv 重点包括 Molmo 3、MolmoWeb 2 和 U1 的工件发布。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>扫描范围</th>
+<th>本轮判断</th>
+<th>证据边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World Labs、Generalist、Figure、FieldAI、1X</td>
+<td>已读官方 research／blog／news；在可读入口未发现窗口内足以新增重点的发布</td>
+<td>Atlas、GEN-1.5、Helix 与旧 world model 页面不因近期抓取而变新；不覆盖未公开信息</td>
+</tr>
+<tr>
+<td>Google DeepMind／Robotics、NVIDIA Cosmos／GR00T</td>
+<td>已查新闻、模型页与 Robotics／Cosmos 发布入口；相关窗口前发布去重</td>
+<td>Gemini Live 是新的通用多模态发布线索；NVIDIA 12 月 1 日导航／机器人公告已在前期报告追踪，不能重算新权重</td>
+</tr>
+<tr>
+<td>Skild／Steel、Meta FAIR</td>
+<td>Skild OpenShell 为 12 月 1 日旧条目；Steel 有 12 月更新日志，进入基础设施跟踪</td>
+<td>Steel 日志区分 Newton main 与集成分支；Meta 可读索引较旧，未据此宣称完整无更新</td>
+</tr>
+<tr>
+<td>Anthropic 的 Physical／Agent 研究</td>
+<td>12 月 2 日逻辑漏洞研究、3 日 honeytokens，以及 Claude Science 可用性更新进入候选</td>
+<td>这些是研究／工具与访问状态变化，不是新的开放机器人基座；本期选择不展开</td>
+</tr>
+<tr>
+<td>Stanford、Berkeley、MIT、CMU、Princeton</td>
+<td>官方新闻／团队／论文检索；Berkeley 的 Agentic Data Curation、BAIR 的 FrontierCS 2 官方解读入池</td>
+<td>FrontierCS 2 论文首发为 10 月 21 日，12 月 2 日官方文章不能改写论文首发；Princeton 团队入口受限</td>
+</tr>
+<tr>
+<td>小米、清华 AIR、北大、上海 AI Lab、智源等中国团队</td>
+<td>U1 入选；Next-WAM、SIP、BLIP-3D、AfterMath、Wayfarer 等论文／项目进入候选</td>
+<td>PI、TRI、上海 AI Lab 部分入口不可读，智源首页无可读正文，已做官方域名／论文替代检索，仍保留覆盖缺口</td>
+</tr>
+</tbody>
+</table></div>
+<p>以上判断可从 <a href="https://worldlabs.ai/blog" target="_blank" rel="noopener noreferrer">World Labs</a>、<a href="https://generalistai.com/blog" target="_blank" rel="noopener noreferrer">Generalist</a>、<a href="https://www.figure.ai/news" target="_blank" rel="noopener noreferrer">Figure</a>、<a href="https://www.fieldai.com/news" target="_blank" rel="noopener noreferrer">FieldAI</a>、<a href="https://www.1x.tech/discover" target="_blank" rel="noopener noreferrer">1X</a>、<a href="https://deepmind.google/blog/" target="_blank" rel="noopener noreferrer">DeepMind</a>、<a href="https://blogs.nvidia.com/blog/category/robotics/" target="_blank" rel="noopener noreferrer">NVIDIA</a>、<a href="https://steel.skild.ai/changelog/" target="_blank" rel="noopener noreferrer">Steel 日志</a>、<a href="https://www.anthropic.com/research" target="_blank" rel="noopener noreferrer">Anthropic</a>、<a href="https://bair.berkeley.edu/blog/2026/12/02/fcs2/" target="_blank" rel="noopener noreferrer">BAIR</a>复核。<strong>可读入口未检出重大新增，与入口访问失败是两种状态。</strong> 本轮没有把前者写成“全网无更新”，也没有用 Selection 掩盖后者。</p>
+<p><strong>已入池但本期未展开（Selection）：</strong> <a href="https://arxiv.org/abs/2612.04855" target="_blank" rel="noopener noreferrer">BLIP-3D</a>提供统一文本／图像／多视图 3D 生成与数据，保留为资产生成主线；<a href="https://arxiv.org/abs/2612.05971" target="_blank" rel="noopener noreferrer">Next-WAM</a>探索 any-to-any 理解、预测与动作；<a href="https://arxiv.org/abs/2612.06153" target="_blank" rel="noopener noreferrer">SIP</a>用成功 rollout 中原先想象的未来监督世界模型、冻结动作专家，值得追踪成功标签的选择偏差；<a href="https://arxiv.org/abs/2612.04352" target="_blank" rel="noopener noreferrer">Praxis-1 技术报告</a>为窗口内论文披露，11 月开放权重不重算首次开源；<a href="https://arxiv.org/abs/2610.29932" target="_blank" rel="noopener noreferrer">FrontierCS 2</a>追踪真实研究代码环境、私有验收和公开运行记录。减少展开量是阅读选择，这些工作已经进入候选池。</p>
+<p><strong>Retrieval Failure：</strong> PI／TRI 等入口和若干 HF 文件树的访问失败是真实检索缺口，不能解释为“不值得选”。若后续发现被这些缺口遮住的重大发布，将标明原始日期并补录；本期不虚构其内容。最后一轮已用 Spatial Intelligence、World Model、Physical AI、Robot Foundation Model、Human-to-Robot、real-to-sim、3D／4D world generation 与 Agent／self-evolution 交叉核对机构和 broader web。</p>
+<h2 id="今日研究地图">今日研究地图</h2>
+<p>持续地图保留经典 <strong>World Models／Dreamer、JEPA、DUSt3R／MASt3R／VGGT、Open X-Embodiment／DROID、DAgger／DART、Code-as-Policies 与 DGM</strong> 等参照。今日新增连接是：<strong>空间监督 → 可复用记忆与资产 → 人机共享动作 → 学生／任务反馈 → 对改进过程本身的验收</strong>。这是跨工作的研究地图，不能当作任何单个系统已经贯通的闭环。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题分类</th>
+<th>今日工作与近期趋势</th>
+<th>未解决 gap</th>
+<th>可形成论文的机会</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空间基础模型与表征</td>
+<td>Molmo 3 原生定位、几何与一般理解共训</td>
+<td>3D 分数提升不稳定转化为控制；置信度与遮挡仍难校准</td>
+<td>固定动作头与预算，分离几何监督、接口和数据来源的贡献</td>
+</tr>
+<tr>
+<td>3D 生成与 real-to-sim</td>
+<td>SimSure 行为规范；BLIP-3D 统一资产生成</td>
+<td>视觉、碰撞、关节与真实物性仍不同步</td>
+<td>生成资产的隐藏行为测试与跨引擎误接收研究</td>
+</tr>
+<tr>
+<td>持久／交互世界</td>
+<td>Nostos 投影记忆；WDDQ 压缩与可预测性共设计</td>
+<td>长时一致性、运动自由度、交互延迟存在权衡</td>
+<td>固定路径幅度与总成本，测回访记忆如何影响行动自由度</td>
+</tr>
+<tr>
+<td>人机／跨本体对齐</td>
+<td>RobotZero 共享身体法线和接触；U1 同步多相机</td>
+<td>标定、遮挡、触力与动作标签保持难统一</td>
+<td>区分表示对齐误差、预测误差和执行误差的干预基准</td>
+</tr>
+<tr>
+<td>WAM 与反馈学习</td>
+<td>SIP 用成功想象后训练；Next-WAM 多模态统一</td>
+<td>想象更可执行是否以多样性／真实失败覆盖为代价</td>
+<td>成功与失败共同保留的后训练及冻结动作专家对照</td>
+</tr>
+<tr>
+<td>Robot Learning 数据</td>
+<td>Agentic Data Curation 从学生失败反推示范</td>
+<td>数据、训练配方、模型能力与试验预算混杂</td>
+<td>等数据量／等步数下测可观测性、一致性与恢复覆盖</td>
+</tr>
+<tr>
+<td>Agent 工具与 RL</td>
+<td>几何程序搜索；MolmoWeb 2 经验学习</td>
+<td>裁判偏差、工具验证、延迟与终态成功脱节</td>
+<td>局部工具正确率到最终成功的误差传播及预算匹配</td>
+</tr>
+<tr>
+<td>自进化与研究评价</td>
+<td>Waiting for Gödel；FrontierCS 2 研究代码任务</td>
+<td>做题能力、编辑能力、迭代效率常被混写</td>
+<td>editor–target 交叉实验与完全隔离的最终验收</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="今日研究机会与轻量验证">今日研究机会与轻量验证</h2>
+<ul>
+<li><strong>空间能力是否因果有效。</strong> 在同一小策略和相同训练样本上，分别加入正确、打乱、缺失的深度／指向条件；比较空间任务与简单任务的收益和退化。先确认信息确实被使用，再讨论扩大空间预训练。</li>
+<li><strong>资产的“通过”能否迁移。</strong> 从 15 件 SimSure 样本起步，另设训练流程没见过的拉力、支撑与摩擦组合；在两个引擎报告 false pass、failure type 和修复对外观／功能的副作用。目标不是再次跑一遍作者同一套测试。</li>
+<li><strong>跨本体表示与标签保持。</strong> 用两种 URDF 和 20 条多视角轨迹，分别扰动相机、身体表面和外观；对比 VGA、骨架条件和图像编辑的误差来源，保留失败和恢复动作，不只挑成功片段。</li>
+<li><strong>压缩与记忆的公平成本。</strong> 对短视频以相同训练预算比较潜变量通道数，以相同相机位移比较记忆模块；同时记重建质量、动作响应、回访、延迟和全显存，避免靠少走路或慢生成获得漂亮分数。</li>
+<li><strong>改进能力的最小可验收实验。</strong> 3 个冻结 target、初始／演化两个 editor、相同历史与多 seeds，做一次交叉比较；另留完全未反馈的最终测试，联合报告改后收益、退化率、输入／输出 token 和工具成本。</li>
+</ul>
+<p>这些是本期根据公开证据提出的开放研究机会与替代验证方案，尚未运行，也不是任何论文已证明的结论。</p>
+<h2 id="证据状态与可复现性">证据状态与可复现性</h2>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>工作</th>
+<th>本轮已核实</th>
+<th>尚未验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Molmo 3</td>
+<td>官方发布、技术报告、模型卡；GitHub 仍为代码待发布</td>
+<td>实际权重文件、全部新数据、训练／控制复跑与第三方验证</td>
+</tr>
+<tr>
+<td>SimSure</td>
+<td>MIT 验证／修复代码、公开与条款数据卡、15 件样本说明</td>
+<td>论文与当前卡的数量差异、全量清单、生成器权重、真实物性与独立复跑</td>
+</tr>
+<tr>
+<td>RobotZero</td>
+<td>论文、项目、LoRA／接触头模型卡；代码仓库为空</td>
+<td>权重文件、完整加载与评测流程、未筛选结局及闭环控制</td>
+</tr>
+<tr>
+<td>U1</td>
+<td>v2、12 月 2 日发布记录、训练／推理目录、两种模型入口</td>
+<td>全量权重与数据、编辑后标签有效性、独立多任务重复</td>
+</tr>
+<tr>
+<td>Nostos</td>
+<td>论文与演示仓库；代码明确即将发布</td>
+<td>权重、训练集、复跑；长时交互与隐藏场景几何真实性</td>
+</tr>
+<tr>
+<td>WDDQ</td>
+<td>论文的训练、采样、计时与裁判协议</td>
+<td>完整代码／权重／数据工件、相同硬件成本复验</td>
+</tr>
+<tr>
+<td>几何程序搜索</td>
+<td>论文、工具列表、时间上限和匹配样本比较</td>
+<td>整体 harness、运行轨迹、预算匹配的第三方复验</td>
+</tr>
+<tr>
+<td>Agentic Data Curation</td>
+<td>论文、初始／公开基线区分、提交上限和小规模真机数字</td>
+<td>系统工件、全部训练／采集成本、独立任务与多 seeds</td>
+</tr>
+<tr>
+<td>MolmoWeb 2</td>
+<td>官方报告、代码目录、模型／数据入口</td>
+<td>全部文件、真实终态复核、跨站持续复验和独立第三方结果</td>
+</tr>
+<tr>
+<td>Waiting for Gödel</td>
+<td>editor–target 方法、固定权重、重复编辑与 prompt 对照</td>
+<td>完整代码／运行数据、更多 target 与权重层面自进化</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>证据阅读原则：</strong>官方开放宣称、仓库内容、可下载文件、可成功运行和独立结果是不同层级；人工抽查由论文团队进行，也仍属于作者验证。以上指标不表示本轮做过实验复现。</p>
+<p><strong>今天先读 Molmo 3 的空间数据／输出接口，再读 SimSure 的行为测试。若只安排一个验证，优先用小资产集做隐藏行为条件测试；随后再评估 RobotZero 的跨本体条件，而不要先投入大规模重训练。</strong></p></article><nav class="issue-pagination" aria-label="相邻日报"><a class="older" href="../2026-12-02/"><span>← 上一期 · 2026-12-02</span><strong>WorldOlympiad 2.0 · Scaffold3D · LoopCA</strong></a><a class="newer" href="../2026-12-06/"><span>下一期 → · 2026-12-06</span><strong>WBench-Long · IPE · Next-WAM</strong></a></nav><p class="article-end">读到这里，留一个问题给明天。<a href="../../map/">查看持续研究地图 ↗</a></p></div></div></main>
+<footer class="site-footer wrap"><div><strong>Yunhe / 科研日报</strong><p>把每天的发现，留给下一次思考。</p></div><div class="footer-right"><span>以原始来源为依据 · 证据状态见各期正文</span><a href="../../feed.xml">RSS 订阅 ↗</a></div></footer><button class="back-top" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
+</body></html>

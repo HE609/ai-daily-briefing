@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f8f3">
+<title>2026-12-02｜WorldOlympiad 2.0 · Scaffold3D · LoopCA · Yunhe</title><meta name="description" content="世界模型的价值正在从“能生成什么”转向“几何与动作如何对齐、预测如何影响学习、验收是否可信”。">
+<link rel="canonical" href="https://he609.github.io/ai-daily-briefing/reports/2026-12-02/"><meta property="og:type" content="article"><meta property="og:title" content="2026-12-02｜WorldOlympiad 2.0 · Scaffold3D · LoopCA"><meta property="og:description" content="世界模型的价值正在从“能生成什么”转向“几何与动作如何对齐、预测如何影响学习、验收是否可信”。"><meta property="og:url" content="https://he609.github.io/ai-daily-briefing/reports/2026-12-02/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="alternate" type="application/atom+xml" title="Yunhe 科研日报" href="../../feed.xml">
+<link rel="stylesheet" href="../../assets/site.css?v=9f1bc03d04"><script defer src="../../assets/site.js?v=9f1bc03d04"></script></head>
+<body data-root="../../"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../" aria-label="Yunhe 科研日报首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h10v20H5zM17 6h10v20H17z"/><path d="M9 11h2m-2 5h2m10-5h2m-2 5h2"/></svg><span>Yunhe <span class="brand-divider">/</span> 科研日报<small>RESEARCH, DAY BY DAY</small></span></a>
+<nav aria-label="主导航"><a href="../../latest/">最新一期</a><a href="../../#archive">历史归档</a><a href="../../map/">研究地图</a><a class="github-nav" href="https://github.com/HE609/ai-daily-briefing" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main" class="wrap reader"><a class="breadcrumb" href="../../#archive">← 返回日报归档</a><header class="article-header"><p class="eyebrow">空间智能与通用 AI <span> / </span> RESEARCH DAILY</p><h1>WorldOlympiad 2.0 · Scaffold3D · LoopCA</h1><p class="article-deck">世界模型的价值正在从“能生成什么”转向“几何与动作如何对齐、预测如何影响学习、验收是否可信”。</p><div class="article-meta"><time datetime="2026-12-02">2026 / 12 / 02</time><span>约 23 分钟阅读</span><div class="tags"><span class="tag">空间智能</span><span class="tag">世界模型</span><span class="tag">具身智能</span></div></div></header>
+<div class="reader-layout"><aside class="toc"><details open><summary>本期目录 <span aria-hidden="true">⌄</span></summary><nav aria-label="本期目录"><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%B2%BE%E8%AF%BB%E9%A1%BA%E5%BA%8F">今日精读顺序</a><a class="toc-level-2" href="#%E9%87%8D%E7%82%B9%E8%AE%BA%E6%96%87-%E6%A8%A1%E5%9E%8B-%E9%A1%B9%E7%9B%AE">重点论文 / 模型 / 项目</a><a class="toc-level-2" href="#1-worldolympiad-20%E6%8A%8A%E8%BF%9E%E7%BB%AD%E5%8A%A8%E4%BD%9C%E4%B8%8E%E8%AF%84%E6%B5%8B%E6%89%A7%E8%A1%8C%E7%BA%B3%E5%85%A5%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E9%AA%8C%E6%94%B6p0">1. WorldOlympiad 2.0：把连续动作与评测执行纳入世界模型验收｜P0</a><a class="toc-level-2" href="#2-scaffold3d%E8%AE%A9-sfm-%E5%87%A0%E4%BD%95%E8%BF%9B%E5%85%A5%E7%82%B9%E5%9B%BE%E9%A2%84%E6%B5%8B%E5%99%A8p0">2. Scaffold3D：让 SfM 几何进入点图预测器｜P0</a><a class="toc-level-2" href="#3-loopca%E8%81%94%E5%90%88-rgb%E7%82%B9%E5%9B%BE%E9%A2%84%E6%B5%8B%E4%B8%8E%E7%9B%B8%E6%9C%BA%E5%8A%A8%E4%BD%9C%E5%AF%B9%E9%BD%90p0">3. LoopCA：联合 RGB—点图预测与相机—动作对齐｜P0</a><a class="toc-level-2" href="#4-harness%C2%B2%E8%AE%A9%E7%BC%96%E7%A0%81-agent-%E4%B8%BA%E7%B2%BE%E7%BB%86%E6%93%8D%E4%BD%9C%E8%AE%AD%E7%BB%83%E6%89%80%E7%BC%BA%E7%9A%84%E5%B7%A5%E5%85%B7p0">4. Harness²：让编码 Agent 为精细操作训练所缺的工具｜P0</a><a class="toc-level-2" href="#5-terrain-grounded-imagination%E5%B7%B2%E7%9F%A5%E5%9C%B0%E5%BD%A2%E4%B8%8D%E5%BF%85%E9%87%8D%E6%96%B0%E5%AD%A6%E6%88%90%E4%B8%96%E7%95%8Cp1">5. Terrain-Grounded Imagination：已知地形不必重新学成世界｜P1</a><a class="toc-level-2" href="#6-airoa-moma%E7%A7%BB%E5%8A%A8%E6%93%8D%E4%BD%9C%E6%95%B0%E6%8D%AE%E7%9A%84%E9%87%87%E9%9B%86%E4%B8%8E%E8%BD%AC%E6%8D%A2%E5%8D%8F%E8%AE%AE%E7%BB%88%E4%BA%8E%E5%8F%AF%E5%AE%A1%E8%AE%A1p1">6. AIRoA MoMa：移动操作数据的采集与转换协议终于可审计｜P1</a><a class="toc-level-2" href="#7-envopt%E8%AE%A9%E7%8E%AF%E5%A2%83%E8%87%AA%E8%BF%9B%E5%8C%96%E8%B7%9F%E9%9A%8F%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%9C%9F%E5%AE%9E%E5%AD%A6%E4%B9%A0%E5%8F%8D%E9%A6%88p0">7. EnvOpt：让环境自进化跟随模型的真实学习反馈｜P0</a><a class="toc-level-2" href="#8-semantic-forcing%E8%A7%86%E9%A2%91%E8%AE%B0%E5%BE%97%E4%BD%8F%E5%A4%96%E8%A7%82%E4%B9%9F%E8%A6%81%E6%8E%A8%E8%BF%9B%E5%BE%97%E4%BA%86%E4%BA%8B%E4%BB%B6p1">8. Semantic Forcing：视频记得住外观，也要推进得了事件｜P1</a><a class="toc-level-2" href="#9-nvidia-alpamayo-2-edge%E4%BB%8E%E6%B1%BD%E8%BD%A6%E6%89%A9%E5%B1%95%E5%88%B0%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AF%BC%E8%88%AA%E7%9A%84%E5%AE%98%E6%96%B9%E6%96%B0%E5%A2%9Ep1">9. NVIDIA Alpamayo 2 Edge：从汽车扩展到机器人导航的官方新增｜P1</a><a class="toc-level-2" href="#10-skild-openshell%E8%AE%A9%E7%94%9F%E6%88%90%E7%9A%84%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%BB%A3%E7%A0%81%E7%BB%8F%E8%BF%87%E7%8B%AC%E7%AB%8B%E6%9D%83%E9%99%90%E4%B8%8E%E7%A1%AC%E4%BB%B6%E6%8E%A5%E5%8F%A3p1">10. Skild × OpenShell：让生成的机器人代码经过独立权限与硬件接口｜P1</a><a class="toc-level-2" href="#spatial-intelligence-frontier-%E6%89%AB%E6%8F%8F">Spatial Intelligence / Frontier 扫描</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E5%9C%B0%E5%9B%BE">今日研究地图</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E6%9C%BA%E4%BC%9A%E4%B8%8E%E8%BD%BB%E9%87%8F%E9%AA%8C%E8%AF%81">今日研究机会与轻量验证</a><a class="toc-level-2" href="#%E8%AF%81%E6%8D%AE%E7%8A%B6%E6%80%81%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0%E6%80%A7">证据状态与可复现性</a></nav></details><div class="reader-actions"><button type="button" id="copy-link">复制本期链接 ↗</button><a href="../../raw/2026-12-02.md" download>下载 Markdown ↓</a></div></aside><div class="article-column"><div class="original-title">空间智能与通用 AI 科研晨报 <span>｜</span> 2026-12-02</div><article class="prose"><p>本期检索窗口为 <strong>2026-11-29 09:00—2026-12-02 09:00（Asia/Shanghai）</strong>，重点追踪相对 12 月 1 日晨报新增的证据。arXiv 已推进至 <strong>12 月 1 日公告批次</strong>，下述新论文主要于 <strong>11 月 30 日 UTC 提交</strong>；提交、公告与资源开放时间分别记录。上期 InstanceRecon、CogACT2、MemoRenderer、AutoFA、Clipstral 等不因再次出现而重复入选。WorldOlympiad 本次是 <strong>2.0 新版本</strong>，并非旧版重新报道；AIRoA 本次以新论文披露的平台、转换和训练协议入选，不把数据页存在时间当成今天的首发。</p>
+<p>今天最重要的新增判断是：<strong>世界模型的价值正在从“能生成什么”转向“几何与动作如何对齐、预测如何影响学习、验收是否可信”</strong>。Scaffold3D、LoopCA、TGI 分别处理几何锚点、联合 4D 预测与已知地形上的动力学；WorldOlympiad 2.0、Harness²、EnvOpt 则把接口、工具训练和验收闭环推向前台。NVIDIA 与 Skild 有窗口内官方发布，单独保留其发布状态；没有把商业演示或未来开放计划当作已复现结果。本期重点展开十项，其余重要候选保留在扫描与研究地图中。</p>
+<h2 id="今日精读顺序">今日精读顺序</h2>
+<p><strong>今天我建议的精读顺序是：WorldOlympiad 2.0 → Scaffold3D → LoopCA → Harness² → EnvOpt。</strong></p>
+<ul>
+<li><strong>WorldOlympiad 2.0</strong>：先看连续动作与原生接口的评价边界，建立阅读后续生成和控制结果的尺度。</li>
+<li><strong>Scaffold3D</strong>：理解显式几何何时能约束基础模型，以及错误几何如何反过来污染预测。</li>
+<li><strong>LoopCA</strong>：看相机、动作与点图如何共用空间接口，并区分参数共享与实际推理节省。</li>
+<li><strong>Harness²</strong>：看 Agent 如何诊断感知或控制短板，再决定训练定位器、技能还是写脚本。</li>
+<li><strong>EnvOpt</strong>：看环境生成如何接到训练后的真实反馈，避免“自动造题越来越多，模型却退步”。</li>
+</ul>
+<p>P0 表示优先精读，P1 表示重要跟踪；优先级是本期阅读建议，不等于对论文的同行评审评分。</p>
+<h2 id="重点论文-模型-项目">重点论文 / 模型 / 项目</h2>
+<h2 id="1-worldolympiad-20把连续动作与评测执行纳入世界模型验收p0">1. WorldOlympiad 2.0：把连续动作与评测执行纳入世界模型验收｜P0</h2>
+<p><strong>作者与发布。</strong> Chengzhi Wang、Yuke Zhao 等，浙江大学、阿里巴巴 TRE／达摩院、湖畔实验室、Monash University；11 月 30 日 UTC 预印本，12 月 1 日 arXiv 公告。新增是 2.0 的自演化评测 Harness 和 Continuous Action Evaluation（CAE）。<a href="https://arxiv.org/abs/2611.41757" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://alibaba-damo-academy.github.io/WorldOlympiad/" target="_blank" rel="noopener noreferrer">官方项目</a>。</p>
+<p>它针对两类问题：不同世界模型的相机、动作和仿真接口不兼容，容易把适配错误计入模型能力；清晰画面也可能掩盖动作停顿或轨迹偏离。Harness 生成并物理检查参考任务，适配各模型的原生接口，在<strong>固定评分规则</strong>下修复工具和保留回归记录。CAE 从 RGB 恢复连续 3D 轨迹，分别比较按进度对齐的路径和按真实时间对齐的速度向量。它改进的是评测流程与指标，没有新增生成器训练目标。</p>
+<p><strong>作者结果。</strong> 参考池 1,100 例，每个模型分配 500 例，共 2,500 次 rollout；另有 300 条新采集双臂真机示范，<strong>不计入 1,100 例</strong>。共享双臂集上 LingBot-VA 总分 0.519，高于 Long-WAM 的 0.496；GR00T 的 0.643 来自不同单臂原生协议，不能直接宣称全面领先。GR00T 路径／速度分数只有 0.239／0.146，说明视觉评分与动作忠实度可能分离；这也不是任务成功率。<a href="https://arxiv.org/html/2611.41757v1" target="_blank" rel="noopener noreferrer">实验与协议</a>。</p>
+<p>相对 VBench 式视频评价，它的价值是把连续运动和执行适配显式化；局限是 3D 恢复和视觉裁判自身会错，且不同本体的样本集仍不统一。<strong>值得精读方法及附录，而非只看榜首。</strong> <a href="https://github.com/alibaba-damo-academy/WorldOlympiad" target="_blank" rel="noopener noreferrer">仓库</a>将代码放在独立 <code>v2</code> 分支；<a href="https://huggingface.co/datasets/Chengzhiwww/WorldOlympiad2.0" target="_blank" rel="noopener noreferrer">数据卡</a>列出索引、原生协议与上游媒体来源。本轮分支内容未成功读通，不能声称实现已验收。轻量验证可先用解析轨迹构造同路径变速、反向、停顿与帧率改变四组输入，检查 CAE 的路径与时间项是否按定义响应，再处理视频恢复误差。</p>
+<h2 id="2-scaffold3d让-sfm-几何进入点图预测器p0">2. Scaffold3D：让 SfM 几何进入点图预测器｜P0</h2>
+<p><strong>作者与发布。</strong> Frano Rajič、Yutong Chen、Haofei Xu、Zador Pataki、Marc Pollefeys、Siyu Tang，ETH Zurich／Microsoft；11 月 30 日 UTC 提交，作者标注 <strong>NeurIPS 2026 接收</strong>。<a href="https://arxiv.org/abs/2611.41905" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://ethz-vlg.github.io/scaffold3d/" target="_blank" rel="noopener noreferrer">官方项目</a>。它解决前馈重建“稠密但局部不准、跨视图不一致”的问题。</p>
+<p>方法将 SfM 相机与稀疏 3D 点变成图像 patch 对齐的点 token，注入 MASt3R 风格双视图预测器；图像线索继续参与稠密补全，最后用 SfM 锚定的全局对齐融合。训练同时监督有条件和无条件预测，使用置信度加权点图回归与 InfoNCE 匹配损失，并随机丢弃点 token。与只传播几何点的 GGPT、单视图深度补全或预测后再对齐不同，它把稀疏几何送入预测过程。<a href="https://arxiv.org/html/2611.41905v1" target="_blank" rel="noopener noreferrer">方法与消融</a>。</p>
+<p><strong>作者结果。</strong> ETH3D 单视图可见区域的 AUC 指标比最强 GGPT 变体高 11.3 点，Tanks&amp;Temples 高 2.9 点。相同骨干上，ETH3D 无 scaffold 支持区域 AUC 从朴素补全的 39.7、后处理锚定的 39.8 提升到 49.1；这比仅报告全像素平均更能说明补全收益。项目也展示纹理弱、手物遮挡时错误匹配存活的失败例；部分强前馈骨干在这些场景仍更好。</p>
+<p><strong>值得深读，尤其适合研究几何先验的可靠性。</strong> <a href="https://github.com/ethz-vlg/scaffold3d" target="_blank" rel="noopener noreferrer">代码仓库</a>含训练、评测和重建脚本，并提供权重下载命令；本轮 HF 文件树未读通，未下载权重。输出仍是任意尺度，不能直接当作米制 real-to-sim 资产，官方推荐 512×384 输入。轻量验证先选 10 个四视图场景，固定骨干，分别减少 SfM 点、注入离群点和扰动相机；把有／无几何支持区域分开评分，再测少量量尺锚点能否稳定恢复尺度。</p>
+<h2 id="3-loopca联合-rgb点图预测与相机动作对齐p0">3. LoopCA：联合 RGB—点图预测与相机—动作对齐｜P0</h2>
+<p><strong>作者与发布。</strong> Shu Han、Bohan Li、Shuaiwei Wang、Gen Li 等，团队涉及上海交通大学、吉林大学、浙江大学、PrimalVerse、Wisconsin–Madison、清华 AIR 与武汉大学；11 月 30 日 UTC 预印本，12 月 1 日公告。<a href="https://arxiv.org/html/2611.41903v1" target="_blank" rel="noopener noreferrer">论文与完整实验</a>。核心问题是：动作位于机器人坐标，相机决定像素位置，分离条件会使“同一个动作”在不同视角下失配。</p>
+<p>它以 Wan2.1-1.3B 为底座，RGB 与点图保留独立潜状态、共享骨干，通过带 stop-gradient 的连接把 RGB 信息送入几何分支。相机用 Plücker 射线场表示，机器人轨迹渲染为同像素网格上的 RAAF；共享核心循环执行，多出口联合 flow-matching 监督支持不同推理深度。相对 CameraCtrl、动作条件视频模型与 One4D 一类联合生成工作，新增价值在于统一条件接口和可选择计算深度。</p>
+<p><strong>作者结果。</strong> 2,418 条 RoboTwin episode 按整条轨迹分割，测试为 50 条留出 episode 的 400 个窗口，尚非留出任务测试。报告 PSNR 27.91、点误差 3.67 cm；同计算量非循环模型为 2.148B 参数，LoopCA 为 1.381B。四循环改两循环，时间从 7.16 秒降至 5.32 秒，PSNR 降 0.15 dB。四任务的相机 ±10° 偏移实验中，生成视图增强把 π0.5 平均成功从 18.8% 提至 80.6%；这是特定视角泛化实验，不能扩写成通用真机成功提升。</p>
+<p><strong>值得深入读条件设计和浅出口消融。</strong> 点图只覆盖可见面，不保证完整物体或持久点身份；动作轨迹是已供给条件，不代表模型自主规划。循环超出训练深度反而退化，也不是增加推理计算必然变强。本轮未核实公开实现、权重与数据包。轻量替代实验可以先不训练视频模型：在固定动作标签下比较原坐标、相机投影条件和外参扰动对小型预测器的影响；若以后复现循环结构，应配平总 FLOPs，再比较参数共享与加深本身的收益。</p>
+<h2 id="4-harness²让编码-agent-为精细操作训练所缺的工具p0">4. Harness²：让编码 Agent 为精细操作训练所缺的工具｜P0</h2>
+<p><strong>作者与发布。</strong> Zekai Li、Jiayi Yu、Jinlu Zhang 等，清华、北大、北航、上海交大、南开与 Galbot；11 月 30 日 UTC 提交，PDF 标注 12 月 1 日。<a href="https://arxiv.org/abs/2611.41846" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://galaxygeneralrobotics.github.io/Harness-2/" target="_blank" rel="noopener noreferrer">作者项目入口</a>。研究问题是毫米级定位与接触控制：提示词和通用视觉工具不能自动补足这些能力。</p>
+<p>外层编码 Agent 分阶段诊断任务，训练带仿真特权状态的 RL 专家，再蒸馏视觉运动技能；通过 takeover probe 判断阶段短板，选择 VLA 技能、关键点／分割定位器或高频脚本。内层 VLM 调度工具并处理进度与恢复。训练目标因此包含专家奖励优化、技能模仿与定位监督，而非冻结所有模型后只改提示。它把 Code-as-Policies／VoxPoser 的工具组合推进到<strong>工具能力本身可训练</strong>。<a href="https://arxiv.org/html/2611.41846v1" target="_blank" rel="noopener noreferrer">方法及消融</a>。</p>
+<p><strong>作者结果。</strong> 八个精细 RoboDojo 任务平均成功 69.0%，对照是这些任务各自此前最好结果的均值 38.5%，不是全部 42 题统一模型的成绩。真机三任务各十次，共 23/30 成功：插钥匙 9/10、插充电器 9/10、放鸡蛋 5/10。插座定位中关键点＋PnP 中位误差 0.5 mm，但依赖已知 CAD、相机与所采轨迹；不能推广成任意物体毫米级感知。真机相对直接 VLM 的约 8–15 倍速度是估算，未直接运行该真机对照。</p>
+<p><strong>值得精读诊断逻辑，也要读成本和自主性边界。</strong> 从零构建示例中，插充电器版本在 7.1 小时达到 94.5% 时有一次人工干预；真机无示范不等于没有仿真建模、专家与训练成本。项目入口本轮不可读，完整代码、技能权重和训练数据未核实。轻量验证可先固定一个插入任务和专家，分别替换视觉定位器、视觉技能与控制脚本；在同批初始状态下测试，核对 probe 是否真的区分感知瓶颈与控制瓶颈，而不是仅识别训练不足。</p>
+<h2 id="5-terrain-grounded-imagination已知地形不必重新学成世界p1">5. Terrain-Grounded Imagination：已知地形不必重新学成世界｜P1</h2>
+<p><strong>作者与发布。</strong> Matthias Heyrman、Marco Hutter，ETH Zürich Robotic Systems Lab；11 月 30 日 UTC 预印本。<a href="https://arxiv.org/abs/2611.41771" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://github.com/leggedrobotics/terrain-grounded-imagination" target="_blank" rel="noopener noreferrer">官方代码</a>。它研究如何减少腿式机器人训练的仿真查询：地形在仿真中已知，应让模型重点学机器人怎样响应地形。</p>
+<p>世界模型学习状态转移与接触力；地形、感知、奖励和终止通过可微几何查询计算。策略沿想象回报反向传播，并在落脚支撑不可靠的边缘截断梯度、交给 critic，辅以似然比项。相对 Dreamer／SuperMimic 式学习动力学，它明确把可精确计算的静态世界与需要学习的响应分开。<a href="https://arxiv.org/html/2611.41771v1" target="_blank" rel="noopener noreferrer">实验与设置</a>。</p>
+<p><strong>作者结果。</strong> 同 GPU、同训练迭代数，G1 为 4.9 对 29.9 小时，ANYmal-D 为 5.0 对 24.4 小时，分别约 6.1／4.9 倍加速。G1 Newton 测试成功 91.8% 对 PPO 84.9%，但跌倒也更多；低摩擦、柔性地面和质量变化会放大风险，低预测误差未必预示低跌倒率。ANYmal 的环境／奖励先针对 TGI 调整，PPO 使用默认配置，不能称为全面最优算法比较。</p>
+<p><strong>值得读，复现起点也较清楚。</strong> MIT 仓库含 G1／ANYmal 训练、MuJoCo 转移及评测脚本，未核实独立检查点包。仓库默认训练时间与论文硬件口径不同；快速脚本打印的“success”是距离比例，论文则要求不跌倒且完成至少 70% 指令距离，两者不可混用。轻量验证先在二维落脚模型或小批仿真上比较精确地形查询、带噪查询及纯学习地形，报告接触事件误差和跌倒，避免一开始跑满 40,000 轮。</p>
+<h2 id="6-airoa-moma移动操作数据的采集与转换协议终于可审计p1">6. AIRoA MoMa：移动操作数据的采集与转换协议终于可审计｜P1</h2>
+<p><strong>作者与发布。</strong> Ryosuke Takanami、Petr Khrapchenkov、Jumpei Arima 等，AIRoA 联合团队；11 月 30 日 UTC 新论文，已投稿 IEEE，未确认接收。<a href="https://arxiv.org/abs/2611.40310" target="_blank" rel="noopener noreferrer">论文</a>。它把移动底盘与机械臂联合操作的数据生产过程公开：采集时即记录任务步骤、顺序、结果、站点与机器人身份，转换时保留这些来源信息。</p>
+<p>rebake 将 ROS／MCAP 先解码为可查询中间表示，再多次生成 LeRobot 数据，支持同步、筛选与信号 freshness 标记。规模须分开：<strong>56 台机器人、八站点、超过 80,000 小时是原始池；公开 5k 集为 44 台、五站点、5,025 小时成功步骤；政策训练使用另一个 15,952 小时内部集合。</strong> π0.5 持续预训练使用 flow-matching，冻结语言骨干、视觉 LoRA 并更新动作专家，报告使用 64 张 H200。<a href="https://arxiv.org/html/2611.40310v1" target="_blank" rel="noopener noreferrer">方法、训练与结果</a>。</p>
+<p><strong>作者结果。</strong> 微调后 14 个步骤共 60/70 次真机成功，85.7% 是每个步骤从指定初始状态起跑的成绩，不是整条移动操作链成功。公开集只有 2.6% 的分组执行保留完整步骤链，且只含成功片段。直接微调的 35/42 与持续预训练后微调的 60/70，训练步数和试验次数均不同，不足以做严格收益归因。它相对 DROID／Open X-Embodiment 的重要补充在移动底盘、步骤链和转换来源，跨本体价值仍需另测。</p>
+<p><strong>值得精读数据协议，先审计再下载。</strong> <a href="https://github.com/airoa-org/rebake" target="_blank" rel="noopener noreferrer">rebake</a>代码以 Apache-2.0 公开；<a href="https://huggingface.co/datasets/airoa-org/airoa-moma-5k" target="_blank" rel="noopener noreferrer">数据页</a>要求同意专用条款，不能按宽松开源数据理解；权重入口存在但本轮文件树不可读。完整持续预训练无法仅凭公开 5k 集复现。轻量验证先在有权访问的小批元数据／自有 ROS 包上检查步骤链完整率、时间新鲜度、11-D 动作定义和站点留出；不必先下载约 4 TiB 视频。数据卡仍引用较早论文，因此这里不主张 5k 资源恰于本窗口首次公开。</p>
+<h2 id="7-envopt让环境自进化跟随模型的真实学习反馈p0">7. EnvOpt：让环境自进化跟随模型的真实学习反馈｜P0</h2>
+<p><strong>作者与发布。</strong> Zisu Huang、Zicong Zhang、Jingwen Xu、Rui Wang 等，复旦、Microsoft、上海交大与 Harvard；11 月 30 日 UTC 预印本。<a href="https://arxiv.org/abs/2611.41901" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://github.com/microsoft/EnvOpt" target="_blank" rel="noopener noreferrer">官方代码</a>。核心问题是，强编码 Agent 可能生成大量可执行环境，却遗漏真正失败机制、实现错误奖励，或持续生成已经学会的题。</p>
+<p>EnvOpt 用可追溯行为地图把任务与失败机制连回原始轨迹，按训练目标构建、审阅和探测“环境—任务—验收器”，再把在线 RL 与开发集反馈带到下一轮。最终更新的是目标政策权重，外部 Agent 负责环境演化；与 AWM／EnvScaler 的固定环境扩展、上期 MemRSI 的政策—记忆 Harness 共演化不同，它重点优化训练环境的适配过程。<a href="https://arxiv.org/html/2611.41901v1" target="_blank" rel="noopener noreferrer">方法与留出结果</a>。</p>
+<p><strong>作者结果。</strong> 在 τ²-Bench、BFCL-v4、AppWorld 的私有测试划分上，4B 三项均分从 22.08 到 38.30，8B 从 28.63 到 36.03，30B-A3B 从 32.18 到 38.54；4B 的普通 Codex 数据 Agent 反而到 20.34。30B 的 AppWorld 上，固定环境 34.52 仍高于 EnvOpt 31.35，因此不是逐项全面领先。960 个任务相对静态对照 3,000 个也不等于计算更省，环境建设、教师 API 和 RL 成本需要共同统计。</p>
+<p><strong>值得深读，尤其是失败案例和独立验收。</strong> MIT 仓库已有演化、构建、训练与评测目录，训练后检查点明确 coming soon；项目网页本轮不可读，完整数据与运行还未验收。论文用四张 A100 与外部模型服务，较轻但并非无成本。轻量替代实验可冻结小政策，在 20 个自建工具任务上只测行为地图覆盖率、环境实现忠实度和奖励可钻空子率；随后固定预算做两轮小规模训练，保留一组从未用于改环境的测试任务。该机制试验不能冒称完整 RSI 复现。</p>
+<h2 id="8-semantic-forcing视频记得住外观也要推进得了事件p1">8. Semantic Forcing：视频记得住外观，也要推进得了事件｜P1</h2>
+<p><strong>作者与发布。</strong> Xu He、Runqi Wang、Hejia Chen、Jiaming Zhang 等，清华、KlingAI、南京大学、香港中文大学与中科院计算所；11 月 30 日 UTC 预印本。<a href="https://arxiv.org/abs/2611.41909" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://hjrphoebus.github.io/Semantic-Forcing/" target="_blank" rel="noopener noreferrer">作者项目入口</a>。研究问题是交互视频中跨事件突变、重复动作和执行后不进入下一状态，区别于单纯的外观记忆问题。</p>
+<p>Qwen2.5-7B 规划器自回归预测与视频块对齐的空间语义 token，并在新指令到达时推理事件变化；因果 DiT 并行渲染，再按语义检索历史视觉上下文。训练包括语义 next-token 预测，以及因果视频生成器的初始化与分布匹配蒸馏。EventVid 包含约 250 万单事件、24.5 万多事件视频；相对 Self-Forcing、LongLive 和 MemFlow，重点是显式事件推进。<a href="https://arxiv.org/html/2611.41909v1" target="_blank" rel="noopener noreferrer">机制和实验</a>。</p>
+<p><strong>作者结果。</strong> 324 组指令、六段共 45 秒协议中，5B 渲染器的跨事件／事件内推进分为 79.63／83.05，LongLive 为 56.15／58.70。这些是 VLM 评价指标；主协议中作者保留自带 prompt rewriter，对照接受原指令，补充材料另做共享结构化 caption 比较。不能把语义分数直接解释为物理动力学或机器人任务成功。</p>
+<p><strong>适合视频表征与长时生成方向精读。</strong> 训练使用 32 张 A800，“1.3B／5B”指渲染器，并非包含 7B 规划器的完整系统规模。项目入口本轮不可读，代码、权重、数据可下载包及授权状态未核实。轻量验证先固定现成生成器，在几十组“拿起—移动—放下—再访问”指令上比较无规划、仅改写、显式事件规划；由人工核对重复事件与状态遗漏，再看 VLM 裁判是否奖励语言合理但画面错误的样本。</p>
+<h2 id="9-nvidia-alpamayo-2-edge从汽车扩展到机器人导航的官方新增p1">9. NVIDIA Alpamayo 2 Edge：从汽车扩展到机器人导航的官方新增｜P1</h2>
+<p><strong>发布者与时间。</strong> NVIDIA 团队，12 月 1 日 GTC D.C. 官方发布；性质为产品／研究平台更新，不能当作新论文已经同行评审。<a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener noreferrer">官方发布</a>。新增重点是机器人导航用途和专家路由训练配方，而非将现有汽车版权重重新宣布为首发。</p>
+<p>官方提出让约 2B 级推理 VLA 覆盖工业车辆、人形、移动机器人和四足，在导航专家之间用学习型 router 选择或组合。现有<a href="https://huggingface.co/nvidia/Alpamayo2-Edge" target="_blank" rel="noopener noreferrer">汽车版模型卡</a>标注 <strong>11 月 10 日发布</strong>，架构为 Cosmos 3 Edge／Nemotron 视觉语言骨干加扩散动作解码器，输入多相机、导航指令和运动历史，输出轨迹与解释。新闻中的机器人扩展没有同步给出可核查的完整训练目标、跨平台数据配比与统一结果表。</p>
+<p><strong>官方证据边界。</strong> 发布列出 Caterpillar、Windmill AI、Serve Robotics 等测试／适配伙伴；没有据此证明长期无人值守成功率。汽车版“现在可用”，机器人变体为“本周提供”；GR00T 2 仍是 early access coming soon，Nemotron 3.5 Decision 计划月中、Nemotron 4 Super 计划 2027 年初。已有模型卡的代码／权重条款不能自动替代尚待发布的机器人资源状态。</p>
+<p><strong>值得跟踪技术报告和工件，不建议今天就启动全量复现。</strong> 相对单一驾驶 VLA，研究价值在跨运动域的表示与路由迁移；局限是目前新分支缺少统一独立验证。轻量方案先在已有小型导航任务上做固定专家、规则路由和学习路由的同预算比较，测路由错选率、跨域退化与端到端延迟；不要只测语言解释是否流畅。</p>
+<h2 id="10-skild-openshell让生成的机器人代码经过独立权限与硬件接口p1">10. Skild × OpenShell：让生成的机器人代码经过独立权限与硬件接口｜P1</h2>
+<p><strong>发布者与时间。</strong> Skild Team，12 月 1 日官方工程发布。<a href="https://www.skild.ai/blogs/openshell" target="_blank" rel="noopener noreferrer">官方文章</a>。它处理编码 Agent 部署到机器人后的执行边界：代码可以组合技能并重试，但文件、网络、驱动与电机限制须由模型之外的系统执行。</p>
+<p>Agent 只有 Python 解释器，通过本地机器人 API 调用相机、抓取和受限运动；OpenShell 限制可写目录和网络，凭据留在沙箱外；独立机器人进程检查运动请求，保留标定、限流与停止功能。这里没有新增模型训练目标，已有技能和服务承担低层控制。与 Harness² 的能力建设互补：一个决定训练什么工具，一个决定生成程序能访问什么资源。</p>
+<p><strong>官方展示与局限。</strong> Skild 在 Jetson AGX Orin 的 Dexmate 办公室 concierge 上展示取饮料和读指定资料；未公布任务数、成功率、对抗测试覆盖或长期故障统计。文件／网络隔离也不自动证明允许的运动就是物理安全。<strong>值得读接口设计，能力结论应保持克制。</strong> <a href="https://github.com/ai-openshell/openshell" target="_blank" rel="noopener noreferrer">OpenShell 仓库</a>为 Apache-2.0，Skild 完整机器人应用、技能权重和测试数据未核实开放。</p>
+<p>轻量验证可以只用 mock robot API：允许读取相机和受限抓取，尝试修改只读技能、访问未授权服务、提交越界运动，要求分别由沙箱和机器人服务拒绝。再在同权限内放入一个合法但危险的动作序列，检验任务级检查是否遗漏；这样能区分系统权限与物理任务约束，不需要真机或大模型训练。</p>
+<h2 id="spatial-intelligence-frontier-扫描">Spatial Intelligence / Frontier 扫描</h2>
+<p><strong>本轮已扫描主要官方发布入口，发现窗口内新增：NVIDIA 的物理／Agent 平台更新、Skild 的机器人 OpenShell 应用，以及 DeepMind 的科学文献 Agent 工具。</strong> 前两项已单列重点；并非“非 arXiv”就降级。除这些已列发布，在可读取、可定时的主要入口中，未检出需要另立重点条目的通用空间世界模型重大新增；受限页面不纳入“确认无更新”的结论。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>扫描范围</th>
+<th>本轮判断</th>
+<th>证据边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World Labs、Generalist、Physical Intelligence</td>
+<td>官方博客／研究入口与定向搜索已查；未核实窗口内新的模型或工件更新</td>
+<td>Atlas 等保留原日期，不以页面重抓取时间刷新首发</td>
+</tr>
+<tr>
+<td>Google DeepMind／Robotics</td>
+<td>12 月 1 日新增 Antigravity Dataset Curator、Citation Checker 与 Paper Finder 改进；进入候选池</td>
+<td>是来源追踪和文献工具发布，未给统一量化基准；本期保留基础设施跟踪，不列机器人能力突破</td>
+</tr>
+<tr>
+<td>NVIDIA Robotics／Cosmos／GR00T</td>
+<td>有 12 月 1 日官方更新；导航扩展与资源阶段见第 9 项</td>
+<td>GR00T 2 的旧研究结果与今日开放计划分别记，不把 coming soon 写成已开放</td>
+</tr>
+<tr>
+<td>Figure、Skild、Field AI、1X</td>
+<td>Skild 新增见第 10 项；其他可读新闻／研究入口未核实窗口内重大技术工件</td>
+<td>工业合作、新闻重发与未来活动不替代论文、模型或验证</td>
+</tr>
+<tr>
+<td>Meta FAIR、Anthropic、Toyota Research Institute</td>
+<td>官方页与站内搜索已查；未核实相关窗口内重大模型新增；MHS 保留既有研究预览时间</td>
+<td>TRI 主站 403；部分索引较旧，不能据此声称完整无遗漏</td>
+</tr>
+<tr>
+<td>Stanford、Berkeley、MIT、CMU、Princeton</td>
+<td>新闻、BAIR、机器人研究页与关键词补查已执行</td>
+<td>讲座／课程日期不当作研究首发；本期重点另含 ETH 的重建与学习工作</td>
+</tr>
+<tr>
+<td>中国主要团队</td>
+<td>清华 AIR、北大／Galbot、阿里／浙大、字节 Seed／KlingAI、智源等入口与论文交叉核查</td>
+<td>BAAI 主站不可读；联合工作按论文原始机构记录，不将社区转载当官方发布</td>
+</tr>
+</tbody>
+</table></div>
+<p>官方索引：<a href="https://worldlabs.ai/blog" target="_blank" rel="noopener noreferrer">World Labs</a>、<a href="https://generalistai.com/blog" target="_blank" rel="noopener noreferrer">Generalist</a>、<a href="https://www.pi.website/blog" target="_blank" rel="noopener noreferrer">Physical Intelligence</a>、<a href="https://www.figure.ai/news" target="_blank" rel="noopener noreferrer">Figure</a>、<a href="https://www.fieldai.com/news" target="_blank" rel="noopener noreferrer">Field AI</a>、<a href="https://www.1x.tech/discover" target="_blank" rel="noopener noreferrer">1X</a>、<a href="https://ai.meta.com/blog/" target="_blank" rel="noopener noreferrer">Meta</a>、<a href="https://www.anthropic.com/news" target="_blank" rel="noopener noreferrer">Anthropic</a>。DeepMind 的<a href="https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/" target="_blank" rel="noopener noreferrer">文献工具原文</a>明确区分抽取值、原文和来源位置；其减少人工时间的描述属于官方声明，未见独立量化复验。</p>
+<p><strong>候选池中的其他重要工作。</strong> <a href="https://arxiv.org/abs/2611.41797" target="_blank" rel="noopener noreferrer">RoMA</a>探索 5,000 个合成可执行环境与通用 VLM 政策；<a href="https://arxiv.org/abs/2611.41827" target="_blank" rel="noopener noreferrer">RecWM</a>探索动作与想象的相互修订；<a href="https://arxiv.org/abs/2611.41455" target="_blank" rel="noopener noreferrer">Zetta-RSR</a>把仿真技能接口和真实纠正数据接回 VLA；<a href="https://arxiv.org/abs/2611.41252" target="_blank" rel="noopener noreferrer">ReCal-VLA</a>用回放校准世界模型／环境 rollout 的混合。这些均已进入候选，因本期展开优先级做 <strong>Selection</strong>，不是未检索到；其中 Zetta 的人力等效时间、ReCal 的采样比例与梯度权重值得下一轮核查。Robot-to-Robot Transfer、RoboVerify、VLA 低比特量化、FlowSplat、DesignOrbit、MExAS 也进入补查池，未为凑数量展开。</p>
+<p><strong>重大遗漏兜底已执行。</strong> 最终筛选前，使用 broader web 将 Spatial Intelligence、World Model、Physical AI、Embodied／Robot Foundation Model、Real-to-Sim、3D／4D World Generation、Human-to-Robot、Agent／Self-Evolution 与机构名称交叉搜索，并回到官方来源确认日期和性质。NVIDIA／Skild 的非 arXiv 新增已纳入。<strong>Retrieval Failure</strong> 专指重要工作未入候选，不能用 Selection 开脱；本轮未发现另一个已证实、却需要以旧期漏检回补的重大窗口内发布，但受限站点和文件树仍是检索限制，不能宣称全网完备。</p>
+<h2 id="今日研究地图">今日研究地图</h2>
+<p>今天的连接是：<strong>几何锚点 → 相机与动作共同坐标 → 可学习／可精算的世界分工 → 原生执行与连续验收 → 工具和环境更新</strong>。这是一张跨工作的问题地图，不代表任何单个系统已经完成整条闭环。经典 World Models／Dreamer、DUSt3R／MASt3R／VGGT、Code-as-Policies／VoxPoser 和 Open X-Embodiment／DROID 继续作为参照；JEPA 与潜变量表示分支保留，不因今日缺少入选新作而删除。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题分类</th>
+<th>今日工作与近期趋势</th>
+<th>尚未解决的 gap</th>
+<th>可形成论文的机会</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空间重建与 real-to-sim</td>
+<td>Scaffold3D 用 SfM 锚定学习几何</td>
+<td>错误锚点、尺度与可见面仍不能保证可执行资产</td>
+<td>几何来源置信度到碰撞／接触误差的传播评测</td>
+</tr>
+<tr>
+<td>4D 世界与动作条件</td>
+<td>LoopCA 统一射线和动作场；RecWM 在候选池探索互相修订</td>
+<td>已知轨迹预测与自主动作选择之间仍有距离</td>
+<td>固定数据下比较坐标对齐、联合预测与闭环控制的独立收益</td>
+</tr>
+<tr>
+<td>模型式 RL 与仿真</td>
+<td>TGI 计算地形、学习响应；ReCal 校准混合</td>
+<td>预测误差、梯度可靠性和部署跌倒不必同步</td>
+<td>已知几何误差与动力学误差分离的预算—风险曲线</td>
+</tr>
+<tr>
+<td>世界模型评价</td>
+<td>WorldOlympiad 2.0 比较连续路径和速度</td>
+<td>轨迹恢复、裁判、本体与 native protocol 仍混杂</td>
+<td>同轨迹多渲染／多帧率／多本体的指标不变性测试</td>
+</tr>
+<tr>
+<td>数据与人机／本体对齐</td>
+<td>AIRoA 保留步骤链与采集来源；NVIDIA 推进跨运动域</td>
+<td>成功片段选择、内部训练集和本体接口限制复验</td>
+<td>相同小时数下比较完整链、成功碎片和恢复片段的学习效用</td>
+</tr>
+<tr>
+<td>Agent 与可训练工具</td>
+<td>Harness² 诊断后训练定位器与技能；RoMA 探索环境规模</td>
+<td>工具分工、训练预算和仿真建模贡献难拆开</td>
+<td>probe 诊断正确率、工具选择后悔值与留出任务迁移</td>
+</tr>
+<tr>
+<td>环境与自进化</td>
+<td>EnvOpt 让训练反馈改变环境；Zetta 连接真实纠正</td>
+<td>验收器会错，长期成本和未知失败仍未闭合</td>
+<td>冻结外部验收的多轮环境演化，测能力增长与回归</td>
+</tr>
+<tr>
+<td>视频表征与事件状态</td>
+<td>Semantic Forcing 从外观记忆转向事件推进</td>
+<td>语义流畅、画面正确与物理可行仍不等价</td>
+<td>事件状态真值与视频／语言裁判的交叉因果审计</td>
+</tr>
+<tr>
+<td>Agent 执行基础设施</td>
+<td>Skild 将沙箱与独立硬件服务连接</td>
+<td>权限正确不保证允许动作的任务级安全</td>
+<td>同能力、同权限下测危险但合法的动作组合与恢复</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="今日研究机会与轻量验证">今日研究机会与轻量验证</h2>
+<ol>
+<li><strong>先审计动作评价是否真的区分路径和时间。</strong> 构造 20 条已知轨迹，每条生成同路径变速、停顿、反向和不同帧率版本；先用真值轨迹验指标，再加入 RGB 恢复。若两者混在一起，就无法判断失败来自模型还是评测器。</li>
+<li><strong>让几何条件接受反事实检验。</strong> 在十个四视图小场景中改变 SfM 点密度、错误比例、外参与尺度锚点，固定图像和骨干。分别测支持区／补全区几何，以及简单碰撞结果；不以整体视觉相似代替物理可用性。</li>
+<li><strong>把 Agent 的工具诊断变成可量化问题。</strong> 固定一个定位加插入任务，构造感知噪声、控制延迟和数据不足三种受控失败。检验 takeover probe 的分类准确率，再按同训练预算比较它选择的工具和人工 oracle；观察错误归因会浪费多少训练。</li>
+<li><strong>验证数据完整链是否比成功碎片更有价值。</strong> 先用元数据统计完整率，再在少量自有演示中配平总时长，比较完整链、成功片段和含恢复片段。报告步骤成功、整链成功与新初始状态泛化，避免仅凭百万 episode 推断覆盖。</li>
+<li><strong>把自进化收益交给冻结的外部验收。</strong> 从 20 个可执行工具任务开始，允许环境建设者看开发轨迹，但不许改测试目标。记录每轮有效训练任务比例、错误奖励、API／GPU 总成本与旧能力回归；小规模两轮结果足以先验证机制是否成立。</li>
+</ol>
+<p>以上均为基于公开证据提出的轻量研究建议，尚未在本轮运行。应先形成可靠的失败分解与对照，再决定是否扩展为论文，不能预设必有正结果。</p>
+<h2 id="证据状态与可复现性">证据状态与可复现性</h2>
+<p><strong>本轮没有进行模型训练、GPU 推理、付费 API 基准测试、仿真或真机实验，也未下载大权重／全量数据。性能均为作者或官方报告；未发现足以替代独立复现的完整第三方验证。</strong> 论文接收、代码可见、权重可取、完整运行与任务成功分别记录。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>工作</th>
+<th>已核实的公开证据</th>
+<th>尚未验证的可复现环节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WorldOlympiad 2.0</td>
+<td>新论文、项目、主仓库与 HF 数据卡／索引说明</td>
+<td>v2 分支内容本轮未读通；上游媒体、轨迹恢复与评分独立复跑</td>
+</tr>
+<tr>
+<td>Scaffold3D</td>
+<td>作者标注 NeurIPS 接收；训练／重建脚本和权重命令可见</td>
+<td>HF 文件树／权重下载、许可证细项与跨尺度运行</td>
+</tr>
+<tr>
+<td>LoopCA</td>
+<td>完整方法、同数据基线和视角增强结果</td>
+<td>实现、权重、数据包、真机与未见任务验证</td>
+</tr>
+<tr>
+<td>Harness²</td>
+<td>完整方法、消融、真机 23/30 与人工介入披露</td>
+<td>项目入口不可读；完整技能、训练包和独立构建复验</td>
+</tr>
+<tr>
+<td>TGI</td>
+<td>MIT 源码、依赖与评测协议，作者仿真／硬件材料</td>
+<td>检查点包、默认设置与论文完整协议对齐、独立训练</td>
+</tr>
+<tr>
+<td>AIRoA MoMa</td>
+<td>新平台论文、Apache 转换器、受条款约束的数据页</td>
+<td>5k 文件访问、权重文件、内部 15,952 小时训练集与公平因果对照</td>
+</tr>
+<tr>
+<td>EnvOpt</td>
+<td>MIT 代码与训练／演化目录；检查点明确待发布</td>
+<td>环境忠实性、完整数据、运行成本及更长演化</td>
+</tr>
+<tr>
+<td>Semantic Forcing</td>
+<td>方法、324 组指令实验及评测条件</td>
+<td>代码／权重／EventVid 下载、授权与物理后果验证</td>
+</tr>
+<tr>
+<td>NVIDIA 导航扩展</td>
+<td>12 月 1 日官方新增；现有汽车版模型卡</td>
+<td>机器人分支实际开放、完整目标／配方和统一独立测试</td>
+</tr>
+<tr>
+<td>Skild／OpenShell</td>
+<td>官方架构展示；Apache-2.0 通用运行时</td>
+<td>Skild 完整应用、技能与长期／对抗／物理任务测试</td>
+</tr>
+</tbody>
+</table></div>
+<p>arXiv RO／CV／AI／LG 最新批次、官方公司／高校入口、GitHub／HF、独立 Spatial Intelligence 主线、VLA／WAM／RL、Agent／自进化及 broader-web 兜底均已执行。TRI 403、BAAI 不可读、部分项目页／HF 树访问失败是实际检索边界；这些地方不以“未检出”替代“确认不存在”。</p>
+<p><strong>今天先读 WorldOlympiad 2.0 的协议，再读 Scaffold3D 的错误几何与 LoopCA 的条件消融。第一项动手建议是 20 条轨迹的变速／停顿／反向检查：先确认评价会区分路径正确与时间正确，再投入生成或训练实验。</strong></p></article><nav class="issue-pagination" aria-label="相邻日报"><a class="older" href="../2026-12-01/"><span>← 上一期 · 2026-12-01</span><strong>InstanceRecon · CogACT2 · MemoRenderer</strong></a><a class="newer" href="../2026-12-05/"><span>下一期 → · 2026-12-05</span><strong>Molmo 3 · SimSure · RobotZero</strong></a></nav><p class="article-end">读到这里，留一个问题给明天。<a href="../../map/">查看持续研究地图 ↗</a></p></div></div></main>
+<footer class="site-footer wrap"><div><strong>Yunhe / 科研日报</strong><p>把每天的发现，留给下一次思考。</p></div><div class="footer-right"><span>以原始来源为依据 · 证据状态见各期正文</span><a href="../../feed.xml">RSS 订阅 ↗</a></div></footer><button class="back-top" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
+</body></html>
