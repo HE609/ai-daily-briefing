@@ -1,5 +1,32 @@
 # 研究地图：空间智能与通用 AI（持续更新）
 
+## 2026-12-06 地图快照
+
+窗口2026-12-03 09:00—2026-12-06 09:00（Asia/Shanghai），与12月5日成稿去重。八项重点：WBench-Long、IPE、TinkerCube、Next-WAM、Decodable Not Transferable、Cosmos蒸馏技术更新、FantasticML、HarnessTax。最新arXiv公告仍4日；Cosmos依据4日官方技术更新而非旧模型首发，FantasticML依据5日BAIR官方发布而非2日论文首发。Next-WAM上期仅候选本期首次展开；WBench/IPE/TinkerCube/潜动作审计/HarnessTax为上一期候选未检到的Retrieval Failure回补。
+
+持续地图保留 World Models／Dreamer、JEPA、DUSt3R／MASt3R／VGGT、Open X-Embodiment／DROID、DAgger／DART、Code-as-Policies、DGM 等经典参照。今日新增连接是：**物理与空间证据 → 可迁移表示 → 训练和推理分工 → 长程执行 → 独立于生成过程的验收**。这是跨工作的归纳，不代表某个系统已经贯通这条链。
+
+| 问题分类 | 今日工作与近期趋势 | 未解决 gap | 可形成论文的机会 |
+|---|---|---|---|
+| 持久世界与交互评价 | WBench-Long 扩展至小时；Cosmos 控制漂移 | 回到相似地点不等于保存状态，控制输入本身可供应世界信息 | 同一场景中分离地点、视角、对象身份和状态变化的长期验证 |
+| 物理反演与 real-to-sim | IPE 前馈物性；HeSIV 逐粒子辨识进入候选 | 可辨识性、材料先验与校准仍相互影响，视频误差不是接触真值 | 在外观相同／交互不同的配对数据上测置信度与下游物理误差 |
+| 空间理解与生成 | TinkerCube 联合语言、点图、相机和渲染 | 几何先验有误时，生成可能把错误“修饰”得更可信 | 受控几何扰动下的问答、重投影与生成三方一致性 |
+| WAM／VLA 与 RL | Next-WAM 将未来预测放在训练端 | 辅助监督、在线想象和动作专家容量的贡献常混杂 | 固定动作路径与算力，检验未来监督是否改善 OOD 控制 |
+| 视频表示与人机／跨本体对齐 | 潜动作审计；Clay4D 交互数据 | 控制标签、视觉后果与可迁移物理效果尚未分离 | 未见环境的效应对齐评价，加上相机／时间与接触负对照 |
+| 高效世界模型 | Cosmos DMD、因果缓存与时间对齐 | 快速生成可能损失多样性、细节或动作质量 | 同一预算下联合测延迟、分布覆盖、状态保持和动作跟随 |
+| 科研 Agent／自进化 | FantasticML 以研究问题评价改进 | 专家判断、验收隔离、环境开放度与总成本仍是瓶颈 | 跨任务保留收益、固定验收的连续改进与回归研究 |
+| Agent 基础设施 | HarnessTax 分解提示、上下文、工具与委派 | 框架版本、模型能力和任务长度改变费用收益关系 | 等模型／等终态标准的组件因果实验与成本曲线 |
+
+近期趋势是评价对象从单次输出扩展到整个过程。仍未解决的核心 gap 是：**哪些内部改善会稳定传递到可迁移、可验收的最终行为？** 一项好看的中间指标，不能独自回答这个问题。
+
+证据边界：WBench正式840+校准L0 120分开；同地匹配不保证同视图/内容，移动箱子仍63.2%通过，Geometry人工一致59.48%。IPE密度r0.884，摩擦绝对误差不胜Astra；过度自信先验损害融合；代码与3.81GB专属权重可见但需大底座/约36GB外观权重，完整新数据待核。TinkerCube三阶段/1102万指令，系统工件未确认。Next-WAM动作看不到未来token，98.4/72.5%，8H100，真机五组各10次，代码权重待公开；168.29ms包括步数改变和执行优化。潜动作Ada71.1到40.8、Olaf74.5到41.3跨游戏，Workshop作者接收/代码配方可见，无原始游戏/潜变量再分发，非机器人结论。Cosmos4vs100是NFE，小时实验循环控制/描述且外部补充场景，未测多样性；Framework和模型OpenMDW1.1。Fantastic45/48至少一模型而非单模型；34.7不是成功率，专家共同构建非独立复现，全套约3000H100h/fallback需查。HarnessTax2.1x费用/无显著不等效/固定价格不含sandbox；HF卡11887runs/16.6GB，仓库及API404。
+
+官方入口覆盖命名frontier/中外高校及中国团队，PI429/TRI TLS/Meta索引旧/智源腾讯百度空壳保留缺口；Princeton新域可读，上海根域可读。Anthropic HHH Robots仅月份，候选不冒充窗口新发；Gemini4Live2日17UTC/Freehand1日窗口外，Spatial-IQ7日未来不选。HeSIV、PlanSimArt、Clay4D、LoopEngine、RoboMo、S2Mem、SIP等已入池Selection未展开。四类arXiv6376分类记录/4913unique为跨批次覆盖，非72h新发。
+
+下一轮：优先WBench状态变化/回访与缓存，IPE数据及方差校准/接触真值，Tinker工件/几何扰动，NextWAM工件/冻结路径对照，潜动作按键到物理效果跨域，Cosmos动作和多样性/缓存一致，Fantastic独立验收和任务成本，HarnessTax代码地址/全归档和当前版本。本轮未训练、GPU推理、仿真真机或付费API；建议WBench、IPE、NextWAM、FantasticML、Cosmos，先两场景状态回访反例。
+
+[当期晨报](https://he609.github.io/ai-daily-briefing/reports/2026-12-06/)。
+
 ## 2026-12-05 地图快照
 
 窗口 2026-12-02 09:00—2026-12-05 09:00（Asia/Shanghai）。可核验去重基线为12月2日及此前成稿；12月3/4日无本地成稿，不补造。最新arXiv入口为12月4日公告。十项重点：Molmo 3、SimSure、RobotZero、Xiaomi-Robotics-U1、Nostos、WDDQ、Agentic Geometric Perception、Agentic Data Curation、MolmoWeb 2、Waiting for Gödel。U1以12月2日v2及代码/模型发布入选，首版12月1日不冒充新论文。BLIP-3D、Next-WAM、SIP、Praxis-1新技术报告、FrontierCS 2官方解读等已入池，Selection未展开。
