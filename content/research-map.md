@@ -1,5 +1,36 @@
 # 研究地图：空间智能与通用 AI（持续更新）
 
+## 2026-12-07 地图快照
+
+窗口2026-12-04 09:00—2026-12-07 09:00（Asia/Shanghai），与12月6日成稿去重。最新arXiv公告仍4日；七篇重点均为3日UTC提交、4日公告的上期候选，本期首次详读，属于Selection展开，不冒充7日首发。八项重点：PlanSimArt、HeSIV、WAX、S²Mem、LoopEngine、Language to Co-Design、FireAnt、SenseNova-RoboRSI-9B。9B依据4日官方公告和实见工件入选，Hub创建11月30日／修改12月2日，不能改写权重首发日；此前两期遗漏属于Retrieval Failure。MiniMax M4官方notes实际3日，早于本窗，保留历史漏检，不挪日期。
+
+持续地图保留 World Models／Dreamer、JEPA、DUSt3R／MASt3R／VGGT、PhysGaussian、Open X-Embodiment／DROID、DAgger、GRPO、Code-as-Policies 等经典参照。今日连接是：**结构与材料 → 可比较的运动语义 → 事件证据 → 可执行控制 → 冻结验收下的更新**。这是一张跨论文的问题地图，不意味着某个系统已贯通整条链。
+
+| 问题分类 | 今日工作与趋势 | 未解决 gap | 可形成论文的机会 |
+|---|---|---|---|
+| 3D 资产与 generative simulation | PlanSimArt 结构计划指导几何 | 可导入资产、关节合理与真实接触是不同层级 | 结构／视觉提示冲突下，测关节、碰撞与交互误接收 |
+| 物性与 real-to-sim | HeSIV 冻结先验＋逐粒子码 | 拟合轨迹不唯一，新激励下可能失效 | 有限观察下的辨识范围与主动选择激励 |
+| 持久世界与 4D 视频 | 延续 WBench、Cosmos、Nostos；Rover 跟踪 | 保存地点、状态、接触和相机关系仍未统一 | 同一交互换视角／换时间后，状态与接触是否保持 |
+| WAM 与人机／跨本体对齐 | WAX 共享末端、分阶段适配 | 相机坐标、指间接触与本体自由度仍有差异 | 固定预算下分离动作坐标、训练顺序与未来条件的贡献 |
+| 视频表征与具身记忆 | S²Mem 保存、读出、依赖分开验证 | 可解码信息不一定支配动作；专家前缀范围有限 | 当前状态相同的历史干预与从零自主观察比较 |
+| Robot Learning／RL | LoopEngine 用成功和失败逐轮更新 | 二值标签噪声、人工重置和跨任务回归未闭合 | 固定真实验收下，多轮收益、遗忘与交互总成本曲线 |
+| 形态与控制自进化 | L2D 联合身体、规划和制造约束 | 控制搜索与形态贡献混杂，现实疲劳未建模 | 等控制预算下的设计收益与可靠性多目标评价 |
+| LLM Agent 与执行接口 | FireAnt API／mock／端侧共同设计 | API 可达子集与原始 GUI 任务覆盖不同 | 接口粒度、后端偏差、schema 漂移对终态成功的影响 |
+| 开放机器人 Agent | RoboRSI-9B 小规模权重与量化 | 局部坐标、基准分数和真机成功不能互替 | 相同 Harness、实例与预算下测量化及工具切换收益 |
+
+近期趋势是把世界模型或 Agent 的“整体能力”拆成接口、数据、监督和执行的具体贡献。最缺的仍是**跨干预、跨环境而且能传到最终行为的证据**；更细的中间表征本身还不能填上这一 gap。
+
+
+证据边界：PlanSimArt约20倍仅结构预测、端到端1.2倍，GT mask主表另有自动版，摩擦阻尼另设、同对象自碰撞禁用，代码权重未核。HeSIV 14条合成、每粒子8D，PAC0.199对0.210，CD跨表sum/mean不同，初速度变化碰撞CD0.224到1.057；13小时22分不含38K warm start，视觉重建和拟合另计，机构及工件未核。WAX 10K小时人类＋250小时机器人后另目标适配，RoboDojo28.22分／22.06%SR，Mind2Act900验证对4500测试不能严格排名，项目404。S²Mem96.3／85.3／80.9%，50对视觉干预92%换目标、86%两次完成，专家前缀后接管，有事件时间戳监督，代码coming soon，4090计时为warm快照。
+
+LoopEngine LIBERO95.6→99.7、RoboTwin83.65→89.34、Franka48.2→72，真机人工二值检查和重置，FM比率代理、冻结backbone，Apache实代码及HF28.07GB包（参数12.44GB）可见。L2D15任务／12机器人／5类／2打印件，各6次真机试验，糖果96.2对1.5但洒5.2，踢高0.95对0.16但保护3/6对1/6、站立4/6对5/6，开环MPC、运行数天、代码soon。FireAnt4B OPD78→80.2、上下文p80 9248→4554，MobileWorld101/117为API可达子集，AppVerse专家成功过滤，真机演示非统计，完整工件未核。RoboRSI-9B 4日03:31UTC公告、27.97为seed0/layout0分数；374局部动作50mm内12.50→40.37%、误差155.8→68.1mm限可解析预测；18.82GB四分片、Q4 5.68GB加0.92GB projector，精确复现脚本待公开，不外推27B真机结果。
+
+官方扫描覆盖命名frontier、中外高校及中国团队；PI429、TRI TLS、Princeton403、Meta旧索引和部分中文空壳保留检索缺口。Spatial-IQ7日是会议日期，首版7月／最新11月9日，非新首发；Cosmos／FantasticML已报道不重复。RoboLINE、Clay4D、PSM、Introspective Features、Toccata、SIP、DDMD-V等Selection跟踪；HexaShell4日Mind2Act适配为资源增量；Rover2日提交／3日公告，无窗口新证据。6376条分类记录／4913个唯一ID是跨日覆盖数，不是72小时新发数量。
+
+后续追踪：PlanSim工件及真实接触；HeSIV机构／下载／新激励辨识；WAX项目／全测试集及本体消融；S²Mem工件／从零观察干预；LoopEngine标签噪声／总人工成本／回归；L2D工件／等控制预算／保护与可靠性；FireAnt全工件／后端偏差／真机统计；9B精确脚本／量化兼容／逐轮独立验收。本轮未训练、GPU推理、付费API或仿真真机复跑。阅读顺序PlanSimArt→HeSIV→S²Mem→WAX→LoopEngine，先做当前状态相同而历史不同的目标选择，和完整成功分开计分。
+
+[当期晨报](https://he609.github.io/ai-daily-briefing/reports/2026-12-07/)。
+
 ## 2026-12-06 地图快照
 
 窗口2026-12-03 09:00—2026-12-06 09:00（Asia/Shanghai），与12月5日成稿去重。八项重点：WBench-Long、IPE、TinkerCube、Next-WAM、Decodable Not Transferable、Cosmos蒸馏技术更新、FantasticML、HarnessTax。最新arXiv公告仍4日；Cosmos依据4日官方技术更新而非旧模型首发，FantasticML依据5日BAIR官方发布而非2日论文首发。Next-WAM上期仅候选本期首次展开；WBench/IPE/TinkerCube/潜动作审计/HarnessTax为上一期候选未检到的Retrieval Failure回补。
