@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f8f3">
+<title>2026-12-07｜PlanSimArt · HeSIV · S²Mem · Yunhe</title><meta name="description" content="今天最值得关注的进展是：空间和动作模型开始提供可以逐层检查的中间接口。">
+<link rel="canonical" href="https://he609.github.io/ai-daily-briefing/reports/2026-12-07/"><meta property="og:type" content="article"><meta property="og:title" content="2026-12-07｜PlanSimArt · HeSIV · S²Mem"><meta property="og:description" content="今天最值得关注的进展是：空间和动作模型开始提供可以逐层检查的中间接口。"><meta property="og:url" content="https://he609.github.io/ai-daily-briefing/reports/2026-12-07/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="alternate" type="application/atom+xml" title="Yunhe 科研日报" href="../../feed.xml">
+<link rel="stylesheet" href="../../assets/site.css?v=9f1bc03d04"><script defer src="../../assets/site.js?v=9f1bc03d04"></script></head>
+<body data-root="../../"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../" aria-label="Yunhe 科研日报首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h10v20H5zM17 6h10v20H17z"/><path d="M9 11h2m-2 5h2m10-5h2m-2 5h2"/></svg><span>Yunhe <span class="brand-divider">/</span> 科研日报<small>RESEARCH, DAY BY DAY</small></span></a>
+<nav aria-label="主导航"><a href="../../latest/">最新一期</a><a href="../../#archive">历史归档</a><a href="../../map/">研究地图</a><a class="github-nav" href="https://github.com/HE609/ai-daily-briefing" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main" class="wrap reader"><a class="breadcrumb" href="../../#archive">← 返回日报归档</a><header class="article-header"><p class="eyebrow">空间智能与通用 AI <span> / </span> RESEARCH DAILY</p><h1>PlanSimArt · HeSIV · S²Mem</h1><p class="article-deck">今天最值得关注的进展是：空间和动作模型开始提供可以逐层检查的中间接口。</p><div class="article-meta"><time datetime="2026-12-07">2026 / 12 / 07</time><span>约 21 分钟阅读</span><div class="tags"><span class="tag">空间智能</span><span class="tag">Agent</span></div></div></header>
+<div class="reader-layout"><aside class="toc"><details open><summary>本期目录 <span aria-hidden="true">⌄</span></summary><nav aria-label="本期目录"><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%B2%BE%E8%AF%BB%E9%A1%BA%E5%BA%8F">今日精读顺序</a><a class="toc-level-2" href="#%E9%87%8D%E7%82%B9%E8%AE%BA%E6%96%87-%E6%A8%A1%E5%9E%8B-%E9%A1%B9%E7%9B%AE">重点论文 / 模型 / 项目</a><a class="toc-level-2" href="#1-plansimart%E5%85%88%E8%A7%84%E5%88%92%E5%85%B3%E8%8A%82%E7%BB%93%E6%9E%84%E5%86%8D%E7%94%9F%E6%88%90%E5%8F%97%E5%9B%BE%E5%83%8F%E7%BA%A6%E6%9D%9F%E7%9A%84%E5%87%A0%E4%BD%95p0">1. PlanSimArt：先规划关节结构，再生成受图像约束的几何｜P0</a><a class="toc-level-2" href="#2-hesiv%E5%9C%A8%E5%86%BB%E7%BB%93%E6%9C%AC%E6%9E%84%E6%A8%A1%E5%9E%8B%E4%B8%8B%E4%B8%BA%E6%AF%8F%E4%B8%AA%E7%B2%92%E5%AD%90%E6%8B%9F%E5%90%88%E4%B8%8D%E5%90%8C%E6%9D%90%E6%96%99p0">2. HeSIV：在冻结本构模型下，为每个粒子拟合不同材料｜P0</a><a class="toc-level-2" href="#3-wax%E5%85%88%E5%AD%A6%E5%85%B1%E4%BA%AB%E6%9C%AB%E7%AB%AF%E8%BF%90%E5%8A%A8%E5%86%8D%E9%80%82%E9%85%8D%E6%9C%AC%E4%BD%93%E5%85%B3%E8%8A%82%E6%8E%A7%E5%88%B6p0">3. WAX：先学共享末端运动，再适配本体关节控制｜P0</a><a class="toc-level-2" href="#4-s%C2%B2mem%E4%BF%9D%E7%95%99%E4%BA%8B%E4%BB%B6%E4%BF%9D%E4%BD%8F%E8%AF%BB%E5%87%BA%E8%83%BD%E5%8A%9B%E5%B9%B6%E6%A3%80%E9%AA%8C%E5%8A%A8%E4%BD%9C%E6%98%AF%E5%90%A6%E4%BE%9D%E8%B5%96%E5%8E%86%E5%8F%B2p0">4. S²Mem：保留事件、保住读出能力，并检验动作是否依赖历史｜P0</a><a class="toc-level-2" href="#5-loopengine%E7%94%A8%E6%88%90%E5%8A%9F%E6%A8%A1%E4%BB%BF%E4%B8%8E%E8%B7%A8%E8%BD%AE%E7%9B%B8%E5%AF%B9%E5%8F%8D%E9%A6%88%E5%AD%A6%E4%B9%A0%E5%A4%B1%E8%B4%A5p0">5. LoopEngine：用成功模仿与跨轮相对反馈学习失败｜P0</a><a class="toc-level-2" href="#6-language-to-co-design%E8%AF%AD%E8%A8%80%E5%86%B3%E5%AE%9A%E6%94%B9%E5%93%AA%E9%87%8C%E4%BB%BF%E7%9C%9F%E5%86%B3%E5%AE%9A%E6%94%B9%E5%A4%9A%E5%B0%91p1">6. Language to Co-Design：语言决定改哪里，仿真决定改多少｜P1</a><a class="toc-level-2" href="#7-fireant%E5%85%B1%E5%90%8C%E8%AE%BE%E8%AE%A1%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%AB%AF%E4%BE%A7%E7%AD%96%E7%95%A5%E9%99%8D%E4%BD%8E-agent-%E4%BA%A4%E4%BA%92%E6%88%90%E6%9C%ACp1">7. FireAnt：共同设计工具接口与端侧策略，降低 Agent 交互成本｜P1</a><a class="toc-level-2" href="#8-sensenova-roborsi-9b%E6%96%B0%E5%A2%9E%E5%B0%8F%E8%A7%84%E6%A8%A1%E6%A8%A1%E5%9E%8B%E5%85%AC%E5%91%8A%E4%B8%8E%E5%8F%AF%E8%A7%81%E6%9D%83%E9%87%8Dp1">8. SenseNova-RoboRSI-9B：新增小规模模型公告与可见权重｜P1</a><a class="toc-level-2" href="#spatial-intelligence-frontier-%E6%89%AB%E6%8F%8F">Spatial Intelligence / Frontier 扫描</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E5%9C%B0%E5%9B%BE">今日研究地图</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E6%9C%BA%E4%BC%9A%E4%B8%8E%E8%BD%BB%E9%87%8F%E9%AA%8C%E8%AF%81">今日研究机会与轻量验证</a><a class="toc-level-2" href="#%E8%AF%81%E6%8D%AE%E7%8A%B6%E6%80%81%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0%E6%80%A7">证据状态与可复现性</a></nav></details><div class="reader-actions"><button type="button" id="copy-link">复制本期链接 ↗</button><a href="../../raw/2026-12-07.md" download>下载 Markdown ↓</a></div></aside><div class="article-column"><div class="original-title">空间智能与通用 AI 科研晨报 <span>｜</span> 2026-12-07</div><article class="prose"><p>本期检索窗口为 <strong>2026-12-04 09:00—2026-12-07 09:00（Asia/Shanghai）</strong>，与 12 月 6 日成稿及留存候选去重。可见的 arXiv 最新公告仍为 <strong>12 月 4 日</strong>；今天没有把周末新闻转载当作新论文。正文首次详读该公告批次的七篇工作，均保留 <strong>12 月 3 日 UTC 提交、4 日公告</strong>的区别：它们已在上期候选索引中，因此属于 Selection 后的展开，而非今天首发。上期八项重点不机械重写。另补入 <strong>4 日 SenseNova-RoboRSI-9B 官方公告及可见模型文件</strong>；此前两期未覆盖这一增量，属于 Retrieval Failure 回补，不能称为此前主动筛除。</p>
+<p>今天最值得关注的进展是：<strong>空间和动作模型开始提供可以逐层检查的中间接口。</strong> 结构计划、逐粒子物性、共享末端运动和事件记忆，各自把一个难题拆成可干预的部分；但结构合理不保证真实物性，记忆可读不保证动作依赖，反复后训练也不自动意味着系统获得了更强的自我改进能力。周末缺少新的大批次发布，本期集中于这些机制与一项资源增量，不用融资、活动预告或旧模型宣传填充。</p>
+<h2 id="今日精读顺序">今日精读顺序</h2>
+<p><strong>今天我建议的精读顺序是：PlanSimArt → HeSIV → S²Mem → WAX → LoopEngine。</strong></p>
+<ul>
+<li><strong>PlanSimArt</strong>：先看结构计划与视觉几何如何互相约束，再检查“可仿真”的证据究竟覆盖什么。</li>
+<li><strong>HeSIV</strong>：把物性反演推进到空间异质材料，重点读改变初速度后的失败例。</li>
+<li><strong>S²Mem</strong>：用历史替换实验区分“保存了信息”和“行为真的依赖信息”。</li>
+<li><strong>WAX</strong>：对照上一期 Next-WAM，理解共享动作坐标与未来特征的不同耦合方式。</li>
+<li><strong>LoopEngine</strong>：最后看二值成功／失败怎样支持多轮后训练，并检查人工反馈与总成本。</li>
+</ul>
+<p>P0/P1 是本期阅读优先级。八项中，七篇为预印本，一项为官方模型／资源公告；本轮未确认这些新稿的同行评审接收。下列实验数字均来自作者或官方，本轮没有训练、GPU 推理、付费 API 测评、仿真／真机复跑或完整大模型下载。</p>
+<h2 id="重点论文-模型-项目">重点论文 / 模型 / 项目</h2>
+<h2 id="1-plansimart先规划关节结构再生成受图像约束的几何p0">1. PlanSimArt：先规划关节结构，再生成受图像约束的几何｜P0</h2>
+<p><strong>作者与发布。</strong> Xiaoye Wang、Yang Miao、Runyi Yang、Letian Shi、Deheng Zhang、Lei Sun、Luc Van Gool、Danda Pani Paudel；NUS、INSAIT／Sofia University、HKU。<strong>12 月 3 日 17:31 UTC 提交，4 日公告，预印本。</strong> <a href="https://arxiv.org/abs/2612.06124" target="_blank" rel="noopener noreferrer">论文</a>。它解决单张部分视图生成关节资产时，外观、部件、关节和物理属性难以同时恢复的问题。</p>
+<p>模型先输出部件语义、三维布局、二维定位、关节参数和物理属性，再用 Q-Former 类查询解码器融合完整对话表征与冻结 DINOv3 图像特征，并行预测几何代码。训练加入<strong>结构上下文扰动与轮廓监督</strong>，防止解码器照抄文字布局而忽略图像；目标包括语言／代码分类和几何嵌入、轮廓约束。随后由冻结 OmniPart 合成部件，导出 URDF／MJCF。相对 PhysX-Anything、URDFormer 与 Articulate-Anything，主要价值在于结构推理与实例几何之间的接口。<a href="https://arxiv.org/html/2612.06124v1" target="_blank" rel="noopener noreferrer">方法与消融</a>。</p>
+<p><strong>作者结果。</strong> 在 1,310 件测试对象上，三维部件 BBox IoU 为 <strong>34.161</strong>，OmniPart 为 24.446；严格一对一 F@0.50 为 <strong>33.700 对 18.517</strong>。完整训练约 <strong>600 H200 小时</strong>，重训 PhysX-Anything 约 2,800。结构预测由 135.97 秒降至 7.08 秒，但<strong>端到端只有 211.86→176.11 秒，约 1.2 倍加速</strong>，不能把模块级约 20 倍推广到全流程。主要比较使用真值二维部件 mask，另有预测框＋SAM3 的自动版本，二者应分开读。</p>
+<p><strong>值得精读，尤其是物理证据的边界。</strong> 机器人交互是定性演示；仿真接触摩擦和关节阻尼另行配置，并非全部来自预测物性，同物体部件间还禁用了自碰撞。材料标签与可导入仿真器均不等于真实接触已验证。本轮未核到官方系统代码、检查点或完整训练集下载。轻量实验可选十件带铰链／滑轨的公开资产，比较正确／扰动结构提示，分别验收可见轮廓、关节轴、碰撞穿透和运动限位；不必重训 7B 系统，也不把小实验称为论文复现。</p>
+<h2 id="2-hesiv在冻结本构模型下为每个粒子拟合不同材料p0">2. HeSIV：在冻结本构模型下，为每个粒子拟合不同材料｜P0</h2>
+<p><strong>作者与发布。</strong> Zhewen Zheng、Yuner Zhang、Chujun Tang、Koichiro Niinuma、Laszlo A. Jeni、Yizhou Zhao；当前稿首页未列机构，本轮未能核定，不据姓名推断。<strong>12 月 3 日 18:53 UTC 提交，4 日公告，预印本。</strong> <a href="https://arxiv.org/abs/2612.06279" target="_blank" rel="noopener noreferrer">论文</a>。它研究同一物体内部软硬不同、或多种材料相互碰撞时，如何从视频恢复局部动力学，而不事先为每块区域指定材料家族。</p>
+<p>离线用 4,096 种采样材料预训练应力与返回映射网络，监督单步及 64 子步自由演化的应力／状态。新场景先由多视图动态 Gaussian 重建并填充粒子，固定初态和速度，再冻结网络，只优化<strong>每粒子八维材料码</strong>。先筛 32 个起点，再通过可微 MPM 最小化轨迹、轮廓与形状误差，并做稳定性筛查。相对 UniPhy 的单场景码、MOSIV 的已知材料家族和 MASIV 的逐场景网络训练，它改变了可优化变量的粒度。<a href="https://arxiv.org/html/2612.06279v1" target="_blank" rel="noopener noreferrer">完整协议</a>。</p>
+<p><strong>作者结果。</strong> HeSIV-Bench 是七场景、每场景两种参数版本，合计 <strong>14 条合成轨迹</strong>，前 20 帧拟合、后十帧预测。相对筛选起点和共享码，逐粒子方案在 <strong>13/14</strong> 条上降低未来误差；PAC-NeRF 平均 CD 为 <strong>0.199 对 MASIV 0.210</strong>，但全弹性 Spring-Gaus 上 MASIV 更好。改变初速度的碰撞重放中，CD 可从原速度的 0.224 升至 <strong>1.057</strong>，弹性反弹高度明显不足，说明拟合已见运动仍不能保证新激励下正确。</p>
+<p><strong>值得精读辨识条件与失败分析。</strong> 输入需要标定多视图、前景、体积／边界条件等；学到的码没有直接可解释的物性真值。公共数据表的 CD 使用双向距离之和，HeSIV-Bench 使用均值，不能跨表直接比较。作者称提供 benchmark，但本轮未核到官方代码、检查点或完整轨迹下载。表中 13 小时 22 分的预训练<strong>不含 38,000 步 warm start</strong>，重建和逐场景拟合另需数小时。轻量替代可固定解析 MPM 场景，比较单码与双区域参数拟合，再用未见冲击方向验收；先测可辨识性，无需复建视觉全流程。</p>
+<h2 id="3-wax先学共享末端运动再适配本体关节控制p0">3. WAX：先学共享末端运动，再适配本体关节控制｜P0</h2>
+<p><strong>作者与发布。</strong> Zhihao Sun、Xinjiang Wang、Yujian Hu、Liu Liu 等，复旦可信具身智能研究院、上海交大、华中科大、地平线等。<strong>12 月 3 日 18:10 UTC 提交，4 日公告，预印本。</strong> <a href="https://arxiv.org/abs/2612.06185" target="_blank" rel="noopener noreferrer">论文</a>。它研究人类、夹爪与灵巧手数据能共享什么：把关节值填进统一向量，只共享了槽位，尚未建立相同运动语义。</p>
+<p>Wan2.2 视频分支用 FramePack 式多尺度历史预测未来；动作分支先仅学习共享末端位姿，再在目标机器人适配时加入本体专属关节／夹爪映射，同时保留末端监督。两分支使用 flow matching，<strong>动作可以读取预测未来特征，视频不读取未来动作</strong>。与上一期 Next-WAM 动作不可见未来 token 的设计形成直接对照。坐标也很关键：整个动作 chunk 固定在当前相机坐标系，避免人类头动混入手部运动。<a href="https://arxiv.org/html/2612.06185v1" target="_blank" rel="noopener noreferrer">方法与坐标约定</a>。</p>
+<p><strong>作者结果。</strong> 预训练池约 <strong>10,000 小时人类＋250 小时机器人</strong>，随后另用目标 benchmark 数据适配。RoboDojo 平均 <strong>Score 28.22、SR 22.06%</strong>；表中 GPT-6 Astra 为 28.97／22.48，不能称其全面超过该 Agent。DexJoCo 的受控消融中，延后引入关节监督将平均 SR 从 <strong>64.5% 提至 68.5%</strong>。Mind2Act 比较尤其要谨慎：WAX 用 900 个公开验证实例，榜上方法用 4,500 个正式测试实例，不能作严格同集排名。</p>
+<p><strong>值得精读分阶段与 attention 消融。</strong> 共享末端运动仍不能完整表达指间接触与力，主要 benchmark 也不构成真实跨硬件成功证明。论文项目地址本轮返回 <strong>404</strong>，未核到代码、权重和完整加工训练数据；没有可据以承诺的小显存复现配方。轻量路线可在同一小策略、同一数据与步数下，对比统一槽位、共享末端＋关节同时训练、先末端后关节三组，再单独开关未来特征读取，分别统计跨本体收益与推理成本。</p>
+<h2 id="4-s²mem保留事件保住读出能力并检验动作是否依赖历史p0">4. S²Mem：保留事件、保住读出能力，并检验动作是否依赖历史｜P0</h2>
+<p><strong>作者与发布。</strong> Jiahang Bai、Leyang Wang、Zixuan Huang、Wenxuan Guo 等，吉林大学、Dexmal、中科大、香港城市大学、清华。<strong>12 月 3 日提交，4 日公告，预印本。</strong> <a href="https://arxiv.org/abs/2612.06133" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://jiahangbai.github.io/S2Mem/" target="_blank" rel="noopener noreferrer">项目</a>。它针对两种稀疏性：决定性画面只出现很短时间，而大多数示范动作仅看当前帧就能预测，动作微调因此可能学会忽略历史。</p>
+<p>系统在近期窗口逐出帧时，结合视觉和已经发生的运动选择事件，写入最多 16 帧的 bank；DCT 编码本体历史。语言模型用 rank-16 LoRA 保留历史读出，动作专家充分适配；再让查询重建被遮蔽事件的冻结 DINOv2 特征。策略目标为动作 flow matching＋事件特征重建，选择器另用事件时间戳分类监督。因此“没有额外 VQA／子任务文本”<strong>不等于没有事件标注</strong>。它延续 EventVLA／MemoryVLA 的路线，把保留、读出和行为作用拆开诊断。<a href="https://arxiv.org/html/2612.06133v1" target="_blank" rel="noopener noreferrer">机制与干预</a>。</p>
+<p><strong>作者结果。</strong> RoboTwin-MeM 为 <strong>385/400，96.3%</strong>；RMBench 为 <strong>384/450，85.3%</strong>；五个真机任务与两个 OOD 设置的等权均值 <strong>80.9%</strong>，并非总体机器人成功率。最有价值的是 50 对视觉历史替换：固定当前输入与完整本体历史后，<strong>92% 正确切换目标，但只有 86% 的配对两次均完成任务</strong>。此外，闭环从专家观察前缀后接管，结论针对这类设定；目标切换不能直接代替从零自主执行。</p>
+<p><strong>非常值得精读干预协议。</strong> <a href="https://jiahangbai.github.io/S2Mem/" target="_blank" rel="noopener noreferrer">项目明确标记 Code Coming soon</a>，系统代码、权重和完整新数据未确认。4090 上 424–428 ms 是 warm-cache 固定快照的 50-action chunk 中位推理时间，不包括机器人执行，也不证明端到端实时性。轻量验证先构造当前画面完全相同、揭示历史不同的二选一任务，分别替换图像历史与本体历史，统计目标选择、完整成功和异常历史下的反应；该协议可先用于现有小策略，无需重训整套 VLA。</p>
+<h2 id="5-loopengine用成功模仿与跨轮相对反馈学习失败p0">5. LoopEngine：用成功模仿与跨轮相对反馈学习失败｜P0</h2>
+<p><strong>作者与发布。</strong> Bofang Jia、Runxu He、Xinyang Song 等，NTU、复旦、北邮、NUS、清华等。<strong>12 月 3 日 17:41 UTC 提交，4 日公告，预印本；仓库称代码 3 日公开，部分检查点 11 月 29 日已有。</strong> <a href="https://arxiv.org/abs/2612.06147" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://bofangjia.github.io/LoopEngine/" target="_blank" rel="noopener noreferrer">项目</a>。它研究部署轨迹中失败样本如何参与学习，避免只模仿已会的成功行为，也避免另训噪声较大的质量评分器。</p>
+<p>每轮从同一初始条件重复采样，先模仿成功轨迹，再把当前与上一轮的二值结果合成 leave-one-out 参考，计算相对优势。这样，当前组全成功／全失败时，仍可能从跨轮差异获得信号。流匹配误差构造比率代理，配合裁剪及速度空间 trust region；只更新动作专家，重新部署收集下一轮。它与 RoboCat／self-imitation、GRPO、RIPT-VLA 的关系明确，贡献在反馈组织与更新日程，不是新的基础世界模型。<a href="https://arxiv.org/html/2612.06147v1" target="_blank" rel="noopener noreferrer">目标与协议</a>。</p>
+<p><strong>作者结果。</strong> π0.5 的 LIBERO 平均 SR 从 <strong>95.6% 到 99.7%</strong>，RoboTwin 2.0 从 <strong>83.65% 到 89.34%</strong>；Long-WAM 从 94.31% 到 95.28%，高基线下增量较小。Franka 四任务三种子、每任务每种子 50 次评价，均值 <strong>48.2%→72.0%</strong>。约 150 A100 GPU 小时对应其 LIBERO 设置，和文献其他 RL 的不同模型／训练设置并非严格等预算归因。真机二值结果由<strong>操作员检查记录</strong>，物体也由人重置；“不用质量模型”不能改写成全自动无人工。</p>
+<p><strong>值得精读，且公开工件较完整。</strong> <a href="https://github.com/BofangJia/LoopEngine" target="_blank" rel="noopener noreferrer">Apache-2.0 代码</a>含优势计算、目标、训练、采样及环境 worker；<a href="https://huggingface.co/bofang1227/LoopEngine-Pi05-LIBERO-Round-10/tree/main" target="_blank" rel="noopener noreferrer">LIBERO 第十轮检查点</a>实际文件可见，整个包约 <strong>28.07 GB</strong>，其中参数约 12.44 GB，其余含训练状态，不能把它当纯推理大小。完整数据与真机流程仍需逐项准备，本轮未运行。最小验证可先在可枚举的小型随机策略上比较当前轮／跨轮优势的方差、全同结果组和标签噪声，再只选一个任务做两轮后训练；它验证机制，不能替代十轮大基准。</p>
+<h2 id="6-language-to-co-design语言决定改哪里仿真决定改多少p1">6. Language to Co-Design：语言决定改哪里，仿真决定改多少｜P1</h2>
+<p><strong>作者与发布。</strong> Kehlani Fay、Michael T. Tolley、Sha Yi、Xiaolong Wang，UC San Diego。<strong>12 月 3 日 18:46 UTC 提交，4 日公告，预印本。</strong> <a href="https://arxiv.org/abs/2612.06259" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://an-axolotl.github.io/Language-Co-Design/" target="_blank" rel="noopener noreferrer">项目</a>。它将自进化问题扩展到机器人身体与控制：输入目标、约束和起始机器人，输出改后的结构、运动及可打印附加件。</p>
+<p>LLM 提议结构修改、控制奖励和搜索范围；仿真测量 33 个物理量，用本轮结果拟合小型代理，再通过测得的 Jacobian 把改进方向转换成设计变量变化。采样 MPC 给每个候选找控制，固定任务 judge 排名，拓扑优化处理附加件强度。这里没有策略训练损失，优化目标是约束内的任务表现与制造要求；<strong>training-free 仍拟合代理、调用 LLM，并为每个身体搜索控制</strong>。相对 Eureka、RoboMoRe 与形态—策略联合 RL，它重新安排了语言、数值搜索和验收的分工。<a href="https://arxiv.org/html/2612.06259v1" target="_blank" rel="noopener noreferrer">方法与公平比较</a>。</p>
+<p><strong>作者结果。</strong> 15 项任务、12 个机器人、五类形态，两种附加件上真机；糖果搬运六次／组，打印铲平均 <strong>96.2 对 1.5 颗</strong>入目标箱，同时平均洒出约 5.2 颗。Go2 踢球高度中位数 <strong>0.95 对 0.16 米</strong>，但保护触发 <strong>3/6 对 1/6</strong>，踢后保持站立 <strong>4/6 对 5/6</strong>，不能只报踢得更高。硬件执行的是仿真求解后输出的开环关节目标序列，并非部署中自主改造身体。</p>
+<p><strong>值得读约束、成本与反例。</strong> 项目代码仍 Coming Soon，无专属策略权重可交付；完整搜索及制造工件未确认。只覆盖刚体，关节／电机改变仅在仿真验证，judge 需人审，还曾由人补漏洞；单次搜索可耗数天。轻量替代先选一个二维接触或刚体夹具任务，固定候选数、控制搜索时间和独立验收，比较仅控制、仅形态、联合搜索，并保留跌倒／应力指标；不需要先做实体打印。</p>
+<h2 id="7-fireant共同设计工具接口与端侧策略降低-agent-交互成本p1">7. FireAnt：共同设计工具接口与端侧策略，降低 Agent 交互成本｜P1</h2>
+<p><strong>作者与发布。</strong> Amir Jalalirad、Tribhuvanesh Orekondy、Aleix Torres-Camps 等，Qualcomm AI Research。<strong>12 月 3 日提交，4 日公告，预印本。</strong> <a href="https://arxiv.org/abs/2612.06285" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://qualcomm-ai-research.github.io/device-api-agent/" target="_blank" rel="noopener noreferrer">官方项目</a>。它研究小模型怎样完成手机跨应用任务：除了压缩 VLM，也可以减少每个动作所需的感知与导航步骤。</p>
+<p>训练时用 FastAPI mock 应用构造可验收任务；Portable Action Layer 在部署时把同一动作契约映射为真实系统／应用调用。小型 Qwen3 学结构化工具操作，SFT 与 on-policy distillation 是<strong>分别比较的训练路线，并非固定先后阶段</strong>；schema internalization 进一步省去熟悉工具的查询。端侧用 8-bit 权重、16-bit 激活与 KV cache 复用。相对 AppWorld／ToolSandbox、GUI-Owl／UI-TARS，创新在环境、接口和策略一起设计。<a href="https://arxiv.org/html/2612.06285v1" target="_blank" rel="noopener noreferrer">训练与评价协议</a>。</p>
+<p><strong>作者结果与边界。</strong> 在 AppVerse 留出集上，4B OPD 为 <strong>78.0%</strong>，加入 schema internalization 为 <strong>80.2%</strong>，峰值上下文 p80 从 <strong>9,248 降至 4,554 token</strong>。MobileWorld 的 GUI/API 配对只选 <strong>101/117</strong> 个可由 API 完成且不依赖屏幕视觉的任务；MobileGym／++ 也筛为 251/256、180/215，不能称覆盖原始全任务。AppVerse 又保留有专家成功轨迹的任务，GPT-5.4 的 100% 是构造结果。真实 Snapdragon 部署提供跨应用演示，但未给出同等规模的真机完成率统计。</p>
+<p><strong>值得读接口公平性与失败处理。</strong> 项目可读但链接仍写 Paper Coming soon，论文实际已在 arXiv；本轮未核到完整系统代码、专属权重、AppVerse 包或手机安装包。编译模型约 4.0 GB，另有约 0.37 GB embedding，仍要计入 KV 与系统内存；不支持无 API 的屏幕内容，也不处理用户中途澄清。轻量实验可用三种本地 mock 工具，固定终态验收，对比原子 GUI 式操作与结构化 API；同时注入返回格式变化和写入失败，报告成功率、工具回合与总延迟，而非只比 token。</p>
+<h2 id="8-sensenova-roborsi-9b新增小规模模型公告与可见权重p1">8. SenseNova-RoboRSI-9B：新增小规模模型公告与可见权重｜P1</h2>
+<p><strong>团队与发布。</strong> SenseNova／商汤团队；<strong>12 月 4 日 03:31 UTC 官方仓库新增 9B 公告</strong>，是本轮非 arXiv 资源增量。<a href="https://github.com/OpenSenseNova/SenseNova-RoboRSI" target="_blank" rel="noopener noreferrer">官方仓库</a>｜<a href="https://huggingface.co/sensenova/SenseNova-RoboRSI-9B" target="_blank" rel="noopener noreferrer">9B 模型卡</a>。模型仓库创建于 11 月 30 日，元数据最后修改为 12 月 2 日，不能写成 4 日才首次上传权重；入选依据为 4 日公告及本轮核实的工件，此前遗漏明确记为 Retrieval Failure。</p>
+<p>9B 配置为 Qwen3.5 系列视觉语言架构，交由 Harness 在 VLA 技能、轨迹审查与 Code as Policy 之间切换；每次动作后读新观察。VLA2Agent 从演示中提取最终末端目标，用于训练空间定位。模型卡描述了教师采样、Harness 修改和微调的循环，但没有给出完整 9B 训练损失、数据筛选、算力与逐轮独立验收；不能仅凭 RSI 命名断言递归改进已被充分证实。它与 27B 是同一路线的规模扩展，与直接输出连续动作的 WAM 应分开评价。</p>
+<p><strong>官方结果。</strong> RoboDojo 平均 <strong>Score 27.97</strong>，其自测采用相同通用 Harness、无任务专属技能，标记 <strong>seed 0、layout 0</strong>；27.97 是分数，不是成功率，也不能与不同协议的榜单数字强行等同。374 个局部动作上，VLA2Agent 将 50 mm 内命中率 <strong>12.50%→40.37%</strong>，可解析预测的 XYZ 误差中位数 <strong>155.8→68.1 mm</strong>；这仍是开环末端坐标精度，非接触／任务闭环成功。旧 27B 真机结果也不能转记给 9B。</p>
+<p><strong>适合先审计再部署。</strong> Apache-2.0 模型卡与<a href="https://huggingface.co/sensenova/SenseNova-RoboRSI-9B/tree/main" target="_blank" rel="noopener noreferrer">文件树</a>可见四个 safetensors、配置、tokenizer，权重合计约 <strong>18.82 GB</strong>；<a href="https://huggingface.co/sensenova/SenseNova-RoboRSI-9B-GGUF/tree/main" target="_blank" rel="noopener noreferrer">GGUF 文件</a>列 Q4_K_M <strong>5.68 GB</strong>，另需约 <strong>0.92 GB</strong>视觉 projector。文件存在不保证当前引擎兼容或量化无损。模型卡仍称精确 RoboDojo 复现脚本待提交榜单后公开，完整训练数据未确认。轻量验证先固定 20 个图像—目标坐标样本，比较 BF16／量化的解析率、双臂联合命中与尾部误差，再决定是否进入闭环；本轮没有下载权重或调用端点。</p>
+<h2 id="spatial-intelligence-frontier-扫描">Spatial Intelligence / Frontier 扫描</h2>
+<p><strong>本轮已扫描主要官方发布入口，未发现可新增至 Top Papers 的重大基础模型首发；确认的资源增量是 SenseNova-RoboRSI-9B 的官方公告。</strong> Cosmos 蒸馏与 FantasticML 已在上一期展开，不因仍处窗口而重复。Spatial Intelligence 独立检索了 3D／4D 世界生成、持久空间、重建、real-to-sim、物性与交互仿真，而非只搜索带机器人动作的论文。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>扫描范围</th>
+<th>本轮判断</th>
+<th>证据边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World Labs、Generalist AI、Physical Intelligence</td>
+<td>官方博客／索引未核到窗口内重大新增；Atlas、GEN-1.5 保留原发布日期</td>
+<td><a href="https://worldlabs.ai/blog" target="_blank" rel="noopener noreferrer">World Labs</a>可用无 www 域回退；PI 直接入口 429，补查索引仍有缺口</td>
+</tr>
+<tr>
+<td>Google DeepMind／Robotics、NVIDIA Robotics／Cosmos／GR00T</td>
+<td>可读新闻、研究与项目入口已查；Cosmos 技术更新不重复；RoboLINE 进入候选</td>
+<td><a href="https://research.nvidia.com/publication/2026-12_spatial-iq-deconstructing-spatial-intelligence-hierarchical-capability-tests" target="_blank" rel="noopener noreferrer">Spatial-IQ 官方页</a>标 7 日会议，但<a href="https://arxiv.org/abs/2607.22864" target="_blank" rel="noopener noreferrer">论文</a>首版 7 月、最新版本 11 月 9 日，会议日期不能替代新技术发布</td>
+</tr>
+<tr>
+<td>Figure、Skild AI、Field AI、1X、Meta FAIR、TRI</td>
+<td>新闻／研究入口与 broader web 交叉核查，未核到可新增的窗口内重大研究发布</td>
+<td>TRI 直接 TLS 失败，Meta 可读索引较旧；对这些入口不能作穷尽性无更新保证</td>
+</tr>
+<tr>
+<td>Anthropic Physical／Agent</td>
+<td><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener noreferrer">4 日 capability pacing 文章</a>进入研究评价候选；HHH Robots 保留跟踪</td>
+<td>pacing 属能力度量讨论；<a href="https://alignment.anthropic.com/2026/hhh-robots/" target="_blank" rel="noopener noreferrer">HHH Robots</a>仅标月份，未核到严格窗口首发日，不当成今天新机器人发布</td>
+</tr>
+<tr>
+<td>Stanford、Berkeley、MIT／CSAIL、CMU、Princeton</td>
+<td>大学、机器人及实验室新闻／项目已查；BAIR 会议日程不冒充新成果，FantasticML 不重复</td>
+<td>Princeton 两个机器人域直接 403，改用索引与项目检索；部分实验室主页较旧</td>
+</tr>
+<tr>
+<td>中国团队与开放工件</td>
+<td>清华 AIR、上海 AI Lab、智源、BIGAI、腾讯、百度、Qwen、小米、SenseNova 等已查；本期多篇空间／动作论文和 9B 工件入选</td>
+<td>上海根域回退可读；智源、腾讯、百度部分页面为空壳；通过论文、GitHub／HF 及索引补查，仍披露 Retrieval Failure 风险</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>已入池、未展开的 Selection。</strong> <a href="https://arxiv.org/abs/2612.06297" target="_blank" rel="noopener noreferrer">RoboLINE</a>连接人类第一视角、空间音频、导航与说话人朝向；<a href="https://arxiv.org/abs/2612.06274" target="_blank" rel="noopener noreferrer">Clay4D</a>提供手—可变形物体交互观察；<a href="https://arxiv.org/abs/2612.05151" target="_blank" rel="noopener noreferrer">PSM</a>学习固定容量策略记忆；另有 Introspective Features、Toccata、CADRoom3D、RealRecon、SIP、DDMD-V 等。它们进入候选并不代表本轮复现。HexaShell <a href="https://github.com/HexaFuture/HexaShell" target="_blank" rel="noopener noreferrer">4 日资源更新</a>增加 Mind2Act 适配，保留为基础设施追踪，不把旧 RoboDojo 成绩重新算作新发布。</p>
+<p><strong>窗口外线索也保留原日期。</strong> broader web 找到 <a href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener noreferrer">MiniMax M4 官方发布</a>，<a href="https://platform.minimax.io/docs/release-notes/models" target="_blank" rel="noopener noreferrer">官方 release notes</a>记为 3 日，早于本窗口；此前两期未覆盖该重大线索，属于历史 Retrieval Failure，不能用“没有入选”掩盖，也不挪成 5 日发布。<a href="https://arxiv.org/abs/2612.04354" target="_blank" rel="noopener noreferrer">Rover</a>为 2 日提交、3 日公告的交互保持重拍，本轮未核到窗口新版本，转入持续地图追踪。</p>
+<p><strong>检索审计。</strong> 四类 arXiv recent 全量页解析到 <strong>6,376 条分类记录、4,913 个唯一 ID</strong>，包含多天与交叉投稿，绝非 72 小时新发布数量。候选池同时来自官方研究／新闻、项目、GitHub／Hugging Face、独立 Spatial Intelligence 主线、VLA／WAM／RL、Agent／自进化。最终兜底再次交叉查询 Spatial Intelligence、World Model、Physical AI、Embodied／Robot Foundation Model、Real-to-Sim、3D／4D World Generation、Human-to-Robot、Agent／Self-Evolution 与机构名。访问失败和此前遗漏归 Retrieval Failure；进入池后因日期或阅读优先级未展开才归 Selection。</p>
+<h2 id="今日研究地图">今日研究地图</h2>
+<p>持续地图保留 World Models／Dreamer、JEPA、DUSt3R／MASt3R／VGGT、PhysGaussian、Open X-Embodiment／DROID、DAgger、GRPO、Code-as-Policies 等经典参照。今日连接是：<strong>结构与材料 → 可比较的运动语义 → 事件证据 → 可执行控制 → 冻结验收下的更新</strong>。这是一张跨论文的问题地图，不意味着某个系统已贯通整条链。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题分类</th>
+<th>今日工作与趋势</th>
+<th>未解决 gap</th>
+<th>可形成论文的机会</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3D 资产与 generative simulation</td>
+<td>PlanSimArt 结构计划指导几何</td>
+<td>可导入资产、关节合理与真实接触是不同层级</td>
+<td>结构／视觉提示冲突下，测关节、碰撞与交互误接收</td>
+</tr>
+<tr>
+<td>物性与 real-to-sim</td>
+<td>HeSIV 冻结先验＋逐粒子码</td>
+<td>拟合轨迹不唯一，新激励下可能失效</td>
+<td>有限观察下的辨识范围与主动选择激励</td>
+</tr>
+<tr>
+<td>持久世界与 4D 视频</td>
+<td>延续 WBench、Cosmos、Nostos；Rover 跟踪</td>
+<td>保存地点、状态、接触和相机关系仍未统一</td>
+<td>同一交互换视角／换时间后，状态与接触是否保持</td>
+</tr>
+<tr>
+<td>WAM 与人机／跨本体对齐</td>
+<td>WAX 共享末端、分阶段适配</td>
+<td>相机坐标、指间接触与本体自由度仍有差异</td>
+<td>固定预算下分离动作坐标、训练顺序与未来条件的贡献</td>
+</tr>
+<tr>
+<td>视频表征与具身记忆</td>
+<td>S²Mem 保存、读出、依赖分开验证</td>
+<td>可解码信息不一定支配动作；专家前缀范围有限</td>
+<td>当前状态相同的历史干预与从零自主观察比较</td>
+</tr>
+<tr>
+<td>Robot Learning／RL</td>
+<td>LoopEngine 用成功和失败逐轮更新</td>
+<td>二值标签噪声、人工重置和跨任务回归未闭合</td>
+<td>固定真实验收下，多轮收益、遗忘与交互总成本曲线</td>
+</tr>
+<tr>
+<td>形态与控制自进化</td>
+<td>L2D 联合身体、规划和制造约束</td>
+<td>控制搜索与形态贡献混杂，现实疲劳未建模</td>
+<td>等控制预算下的设计收益与可靠性多目标评价</td>
+</tr>
+<tr>
+<td>LLM Agent 与执行接口</td>
+<td>FireAnt API／mock／端侧共同设计</td>
+<td>API 可达子集与原始 GUI 任务覆盖不同</td>
+<td>接口粒度、后端偏差、schema 漂移对终态成功的影响</td>
+</tr>
+<tr>
+<td>开放机器人 Agent</td>
+<td>RoboRSI-9B 小规模权重与量化</td>
+<td>局部坐标、基准分数和真机成功不能互替</td>
+<td>相同 Harness、实例与预算下测量化及工具切换收益</td>
+</tr>
+</tbody>
+</table></div>
+<p>近期趋势是把世界模型或 Agent 的“整体能力”拆成接口、数据、监督和执行的具体贡献。最缺的仍是<strong>跨干预、跨环境而且能传到最终行为的证据</strong>；更细的中间表征本身还不能填上这一 gap。</p>
+<h2 id="今日研究机会与轻量验证">今日研究机会与轻量验证</h2>
+<ul>
+<li><strong>空间资产的最小审计。</strong> 十件关节资产，固定图像，扰动部件布局／铰链提示；分别计轮廓、关节轴、限位和碰撞穿透。直接检验 PlanSimArt 类结构先验究竟何时帮助、何时诱导错误。</li>
+<li><strong>新激励而非仅未来帧。</strong> 一个双材料解析场景，用同一训练视频拟合两种模型；保持材料不变，改变冲击速度／方向，报告运动误差和稳定性。HeSIV 的价值与局限都能在这个问题上落地。</li>
+<li><strong>历史必须改变正确目标。</strong> 二选一隐藏目标，固定当前画面与本体历史，只交换揭示图像，再分别测选择与完整执行。加入错误历史、无关历史和从零观察，避免将专家前缀干预直接外推。</li>
+<li><strong>把后训练优势算清楚。</strong> 小型可枚举策略先比较当前轮／跨轮反馈，加入 5%／10% 错标签；再在单任务两轮部署中记录所有采样、失败、人工重置与评估成本。固定终验收，并留一任务观察回归。</li>
+<li><strong>接口与量化分别验收。</strong> FireAnt 类 mock 后端注入 schema／写入错误；RoboRSI 类模型则先固定离线坐标样本比较 BF16／量化。接口改善和模型压缩各自可能带来收益，不能靠总分把它们合并归因。</li>
+</ul>
+<p>这些是由公开工作引出的实验建议，本轮尚未执行。缩小验证只回答机制是否成立，不承诺复现完整论文数值，也不要求先准备大规模训练资源。</p>
+<h2 id="证据状态与可复现性">证据状态与可复现性</h2>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>工作</th>
+<th>已核实</th>
+<th>尚未验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PlanSimArt</td>
+<td>全文、分阶段目标、自动 mask 对照、端到端计时与仿真配置</td>
+<td>官方代码／权重、完整训练集、真实接触与大规模下游成功</td>
+</tr>
+<tr>
+<td>HeSIV</td>
+<td>全文、14 条合成协议、新速度重放与分项成本；机构未核定</td>
+<td>官方可用工件、真实材料真值、跨引擎／跨激励稳定迁移</td>
+</tr>
+<tr>
+<td>WAX</td>
+<td>全文、坐标与训练顺序、benchmark 实例不一致说明；项目 404</td>
+<td>代码／权重／完整数据、严格同集比较和真机跨硬件验证</td>
+</tr>
+<tr>
+<td>S²Mem</td>
+<td>全文、项目、50 对视觉历史干预、时间戳监督、代码待发布</td>
+<td>系统工件、从零自主观察的干预、全流程运行成本</td>
+</tr>
+<tr>
+<td>LoopEngine</td>
+<td>Apache 代码实际模块、HF 检查点文件、人工真机结果记录协议</td>
+<td>实际恢复检查点／运行、完整数据与真机流程、独立多轮重现</td>
+</tr>
+<tr>
+<td>L2D</td>
+<td>全文、项目、制造／控制路径、保护触发及站立代价</td>
+<td>代码与制造包、更多真机形态、疲劳／热约束和大样本可靠性</td>
+</tr>
+<tr>
+<td>FireAnt</td>
+<td>全文、官方项目、筛选任务协议、mock 与端侧动作层</td>
+<td>完整代码／权重／数据／安装包、真实手机统计和任意 GUI 覆盖</td>
+</tr>
+<tr>
+<td>RoboRSI-9B</td>
+<td>4 日公告 commit、公开模型卡、四权重分片与量化／projector 文件</td>
+<td>精确基准脚本、全训练配方、量化实跑、9B 真机及独立验证</td>
+</tr>
+</tbody>
+</table></div>
+<p>“官方公告”“论文”“同行评审”“文件可见”“可运行”“复现结果”“真实任务成功”分别记录。今天所有定量结果仍是作者／官方证据；没有把作者的比较实验称为第三方独立复现，也没有把仓库存在或 checkpoint 文件列出升级成实际跑通。</p>
+<p><strong>今天先读 PlanSimArt 的仿真配置与 HeSIV 的新激励失败例，再读 S²Mem 的视觉历史替换协议。</strong> 若只做一项小验证，就先建立“当前状态相同、历史不同”的目标选择测试，将目标正确与最终执行成功分别计分。</p></article><nav class="issue-pagination" aria-label="相邻日报"><a class="older" href="../2026-12-06/"><span>← 上一期 · 2026-12-06</span><strong>WBench-Long · IPE · Next-WAM</strong></a><span></span></nav><p class="article-end">读到这里，留一个问题给明天。<a href="../../map/">查看持续研究地图 ↗</a></p></div></div></main>
+<footer class="site-footer wrap"><div><strong>Yunhe / 科研日报</strong><p>把每天的发现，留给下一次思考。</p></div><div class="footer-right"><span>以原始来源为依据 · 证据状态见各期正文</span><a href="../../feed.xml">RSS 订阅 ↗</a></div></footer><button class="back-top" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
+</body></html>
