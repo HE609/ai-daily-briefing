@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f8f3">
+<title>2026-12-10｜SimNet++ · Twin-in-the-Loop · TouchCompass · Yunhe</title><meta name="description" content="空间智能正在同时解决“世界怎样被测量”“变化怎样被记住”“接触怎样进入控制”三个不同问题；三者的进步需要分别验收。">
+<link rel="canonical" href="https://he609.github.io/ai-daily-briefing/reports/2026-12-10/"><meta property="og:type" content="article"><meta property="og:title" content="2026-12-10｜SimNet++ · Twin-in-the-Loop · TouchCompass"><meta property="og:description" content="空间智能正在同时解决“世界怎样被测量”“变化怎样被记住”“接触怎样进入控制”三个不同问题；三者的进步需要分别验收。"><meta property="og:url" content="https://he609.github.io/ai-daily-briefing/reports/2026-12-10/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="alternate" type="application/atom+xml" title="Yunhe 科研日报" href="../../feed.xml">
+<link rel="stylesheet" href="../../assets/site.css?v=9f1bc03d04"><script defer src="../../assets/site.js?v=9f1bc03d04"></script></head>
+<body data-root="../../"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../" aria-label="Yunhe 科研日报首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h10v20H5zM17 6h10v20H17z"/><path d="M9 11h2m-2 5h2m10-5h2m-2 5h2"/></svg><span>Yunhe <span class="brand-divider">/</span> 科研日报<small>RESEARCH, DAY BY DAY</small></span></a>
+<nav aria-label="主导航"><a href="../../latest/">最新一期</a><a href="../../#archive">历史归档</a><a href="../../map/">研究地图</a><a class="github-nav" href="https://github.com/HE609/ai-daily-briefing" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main" class="wrap reader"><a class="breadcrumb" href="../../#archive">← 返回日报归档</a><header class="article-header"><p class="eyebrow">空间智能与通用 AI <span> / </span> RESEARCH DAILY</p><h1>SimNet++ · Twin-in-the-Loop · TouchCompass</h1><p class="article-deck">空间智能正在同时解决“世界怎样被测量”“变化怎样被记住”“接触怎样进入控制”三个不同问题；三者的进步需要分别验收。</p><div class="article-meta"><time datetime="2026-12-10">2026 / 12 / 10</time><span>约 23 分钟阅读</span><div class="tags"><span class="tag">空间智能</span><span class="tag">世界模型</span></div></div></header>
+<div class="reader-layout"><aside class="toc"><details open><summary>本期目录 <span aria-hidden="true">⌄</span></summary><nav aria-label="本期目录"><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%B2%BE%E8%AF%BB%E9%A1%BA%E5%BA%8F">今日精读顺序</a><a class="toc-level-2" href="#%E9%87%8D%E7%82%B9%E8%AE%BA%E6%96%87-%E6%A8%A1%E5%9E%8B-%E9%A1%B9%E7%9B%AE">重点论文 / 模型 / 项目</a><a class="toc-level-2" href="#1-vega%E6%8A%8A%E9%87%8D%E5%BB%BA%E4%B8%8E%E5%AE%9A%E4%BD%8D%E8%BF%9E%E6%8E%A5%E5%88%B0%E5%90%8C%E4%B8%80%E7%9C%9F%E5%AE%9E%E7%A9%BA%E9%97%B4%E5%9C%B0%E5%9B%BEp0">1. Vega：把重建与定位连接到同一真实空间地图｜P0</a><a class="toc-level-2" href="#2-simnet%E6%8A%8A%E5%85%A8%E9%83%A8-scannet-%E5%9C%BA%E6%99%AF%E9%87%8D%E5%BB%BA%E6%88%90%E5%8F%AF%E4%BA%A4%E4%BA%92%E7%A8%8B%E5%BA%8Fp0">2. SimNet++：把全部 ScanNet++ 场景重建成可交互程序｜P0</a><a class="toc-level-2" href="#3-twin-in-the-loop%E6%8A%8A%E8%A7%86%E9%A2%91%E4%B8%AD%E7%9A%84%E5%8F%98%E5%8C%96%E5%86%99%E5%9B%9E%E4%B8%A4%E4%BA%BA%E5%85%B1%E4%BA%AB%E5%AD%AA%E7%94%9Fp0">3. Twin-in-the-Loop：把视频中的变化写回两人共享孪生｜P0</a><a class="toc-level-2" href="#4-what-memory-do-world-models-need%E6%8C%89%E6%B3%A8%E6%84%8F%E5%8A%9B%E5%A4%B4%E5%88%86%E9%85%8D%E7%B2%BE%E7%BB%86%E5%8E%86%E5%8F%B2%E4%B8%8E%E6%91%98%E8%A6%81p1">4. What Memory Do World Models Need?：按注意力头分配精细历史与摘要｜P1</a><a class="toc-level-2" href="#5-touchcompass-touchatlas%E8%A7%A6%E8%A7%89%E5%90%8C%E6%97%B6%E8%BF%9B%E5%85%A5%E5%BD%93%E5%89%8D%E6%89%A7%E8%A1%8C%E4%B8%8E%E4%B8%8B%E4%B8%80%E5%9D%97%E9%A2%84%E6%B5%8Bp0">5. TouchCompass / TouchAtlas：触觉同时进入当前执行与下一块预测｜P0</a><a class="toc-level-2" href="#6-mobridge%E6%8A%8A%E8%BA%AB%E4%BD%93%E8%BF%90%E5%8A%A8%E7%9B%B8%E6%9C%BA%E4%B8%8E%E7%9B%AE%E6%A0%87%E5%A4%96%E8%A7%82%E6%8B%86%E5%BC%80%E8%BF%81%E7%A7%BBp1">6. MoBridge：把身体运动、相机与目标外观拆开迁移｜P1</a><a class="toc-level-2" href="#7-kairos-data-kairos-32%E6%9C%AC%E6%AC%A1%E6%96%B0%E5%A2%9E%E6%98%AF%E5%88%86%E5%B1%82%E6%8C%87%E4%BB%A4%E6%95%B0%E6%8D%AE%E4%B8%8E%E8%B5%84%E6%BA%90%E5%90%8C%E6%AD%A5p1">7. Kairos-Data / Kairos 3.2：本次新增是分层指令数据与资源同步｜P1</a><a class="toc-level-2" href="#8-skild-flowdpg%E6%97%A7%E7%AE%97%E6%B3%95%E8%8E%B7%E5%BE%97%E7%AA%97%E5%8F%A3%E5%86%85%E7%9C%9F%E5%AE%9E%E9%83%A8%E7%BD%B2%E6%8A%AB%E9%9C%B2p1">8. Skild / FlowDPG：旧算法获得窗口内真实部署披露｜P1</a><a class="toc-level-2" href="#9-worldaa-worldaakit%E6%8A%8A%E7%90%86%E8%A7%A3%E7%94%9F%E6%88%90%E5%93%8D%E5%BA%94%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%88%86%E5%BC%80%E8%AF%84%E6%B5%8Bp1">9. WorldAA / WorldAAKit：把理解、生成、响应与执行分开评测｜P1</a><a class="toc-level-2" href="#10-when-solver-progress-outruns-selection%E5%80%99%E9%80%89%E6%9B%B4%E5%A5%BD%E6%9C%80%E7%BB%88%E7%AD%94%E6%A1%88%E5%8D%B4%E6%B2%A1%E8%B7%9F%E4%B8%8Ap0">10. When Solver Progress Outruns Selection：候选更好，最终答案却没跟上｜P0</a><a class="toc-level-2" href="#11-weride-genesis-20%E4%BB%8E%E5%8D%95%E5%9C%BA%E6%99%AF%E5%9B%9E%E6%94%BE%E8%B5%B0%E5%90%91%E5%88%86%E6%94%AF%E4%BD%93%E9%AA%8C%E7%94%9F%E4%BA%A7p1">11. WeRide GENESIS 2.0：从单场景回放走向分支体验生产｜P1</a><a class="toc-level-2" href="#spatial-intelligence-frontier-%E6%89%AB%E6%8F%8F">Spatial Intelligence / Frontier 扫描</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E5%9C%B0%E5%9B%BE">今日研究地图</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E6%9C%BA%E4%BC%9A%E4%B8%8E%E8%BD%BB%E9%87%8F%E9%AA%8C%E8%AF%81">今日研究机会与轻量验证</a><a class="toc-level-2" href="#%E8%AF%81%E6%8D%AE%E7%8A%B6%E6%80%81%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0%E6%80%A7">证据状态与可复现性</a></nav></details><div class="reader-actions"><button type="button" id="copy-link">复制本期链接 ↗</button><a href="../../raw/2026-12-10.md" download>下载 Markdown ↓</a></div></aside><div class="article-column"><div class="original-title">空间智能与通用 AI 科研晨报 <span>｜</span> 2026-12-10</div><article class="prose"><p>本期检索窗口为 <strong>2026-12-07 09:00—2026-12-10 09:00（Asia/Shanghai）</strong>，与 12 月 9 日成稿、候选和资源记录去重。七篇重点新稿均为 <strong>8 日 UTC 提交、9 日公告</strong>；另纳入 Vega、GENESIS 2.0、Kairos-Data 资源更新，以及 Skild 的新部署研究发布。FlowDPG 论文原稿在 6 月、最新修订在 9 月，本次依据是 <strong>9 日官方部署披露</strong>，不把它重记成新论文。Atlas、GEN-1.6、Spirit、HappyWan 等昨日重点无新增证据则不重复。</p>
+<p>今天最重要的新增判断是：<strong>空间智能正在同时解决“世界怎样被测量”“变化怎样被记住”“接触怎样进入控制”三个不同问题；三者的进步需要分别验收。</strong> Vega 的重建／定位接口、SimNet++ 的可执行场景、Twin-in-the-Loop 的共享状态和 TouchCompass 的实时接触反馈各有价值，但都不能单凭演示推导出通用物理可靠性。Vega 与 Kairos 的此前遗漏，以及本轮初扫漏掉的 Skild 发布，均明确记为 <strong>Retrieval Failure 回补</strong>；下文另列已检索但未展开的 Selection。</p>
+<h2 id="今日精读顺序">今日精读顺序</h2>
+<p><strong>今天我建议的精读顺序是：SimNet++ → Twin-in-the-Loop → TouchCompass → When Solver Progress Outruns Selection → Skild / FlowDPG。</strong></p>
+<ul>
+<li><strong>SimNet++</strong>：先看真实场景如何获得可操作结构，再核对推断物理参数与真实测量的差距。</li>
+<li><strong>Twin-in-the-Loop</strong>：把“记住旧画面”推进到“把变化写回共享世界”，但实验仍只有有限次数的更新。</li>
+<li><strong>TouchCompass</strong>：理解触觉怎样同时修正当前动作、改变下一块动作的预测。</li>
+<li><strong>When Solver Progress Outruns Selection</strong>：固定候选池拆开生成能力与选择能力，最适合低成本先验证。</li>
+<li><strong>Skild / FlowDPG</strong>：结合旧技术论文与新部署记录，检查真实 RL 的重置、人力、保留旧技能和吞吐收益。</li>
+</ul>
+<p>P0/P1 表示阅读优先级，不表示结论已被独立证实。本轮读取论文、官方页面、仓库和 Hub 文件目录；<strong>未进行训练、GPU 推理、付费 API 调用、仿真／真机复跑或大规模数据与权重下载</strong>。</p>
+<h2 id="重点论文-模型-项目">重点论文 / 模型 / 项目</h2>
+<h2 id="1-vega把重建与定位连接到同一真实空间地图p0">1. Vega：把重建与定位连接到同一真实空间地图｜P0</h2>
+<p><strong>作者与发布。</strong> Niantic Spatial 团队，官方博客与定位技术介绍均标注 <strong>12 月 8 日</strong>；性质是模型／产品研究发布，本轮未见完整训练论文或同行评审记录。<a href="https://www.nianticspatial.com/blog/vega" target="_blank" rel="noopener noreferrer">官方发布</a>｜<a href="https://www.nianticspatial.com/blog/vega-localization" target="_blank" rel="noopener noreferrer">定位机制</a>。它解决的是从手机、360°、无人机等观测建立米制空间，并让后来的相机定位到这个空间，而非只生成视觉上合理的场景。</p>
+<p>Vega 将建图图像编译为紧凑 <strong>neural map</strong>，查询时结合模型先验估计相机位姿；可处理未知相机姿态／内参，另输出 splat 与对齐 mesh，探索三维位置的语义查询。官方称训练覆盖数十万地点、数亿张带地理信息图像；<strong>网络细节、具体损失和完整训练集未公开</strong>。相对 ACE 的场景专属地图，它强调跨地点预训练；相对昨天的 Atlas，它更强调测量、定位与部署场地的一致接口。</p>
+<p><strong>官方结果。</strong> 常规重建声称超过此前方法 <strong>15 倍</strong>，城市级超过 <strong>500 倍</strong>；定位平均低于 <strong>100 ms</strong>。这些是不同任务和尺度的指标，不能拼为统一速度优势。博客报单图 map-free 平移误差 <strong>0.29 m</strong>，但本轮读取<a href="https://www.nianticspatial.com/research/map-free/leaderboard" target="_blank" rel="noopener noreferrer">公共榜单</a>未检出 Vega 条目，故“榜首”仍保留为官方主张，没有升级成第三方验证。</p>
+<p><strong>值得优先跟踪接口，方法精读需等报告。</strong> 目前是定制集成，通用可用时间计划 2027 年 1 月；未见可下载模型实现、权重或完整数据。米制重建也不等于质量、摩擦和关节参数已被识别。轻量验证可先用同一地点日／夜与改动物体后的图像，对 ACE／公开定位基线测平移、旋转、拒识和地图更新错误；Vega 接口可用后再加入同一协议。</p>
+<h2 id="2-simnet把全部-scannet-场景重建成可交互程序p0">2. SimNet++：把全部 ScanNet++ 场景重建成可交互程序｜P0</h2>
+<p><strong>作者与发布。</strong> Quan Meng、Snehal Jauhri、Angela Dai，慕尼黑工业大学；<strong>8 日 18:09 UTC 提交，9 日公告，预印本</strong>。<a href="https://arxiv.org/html/2612.13621v1" target="_blank" rel="noopener noreferrer">论文全文</a>｜<a href="https://kaldir.vc.cit.tum.de/simnetpp/" target="_blank" rel="noopener noreferrer">项目</a>。目标是保留真实房间中的杂乱摆放、小物体和活动部件，同时提供可编辑、可运行的物理结构。</p>
+<p>多模态编码 Agent 将观测转成可复用的物体／部件程序；几何对齐依次拟合刚体位姿、关节状态和局部形变。视觉、几何与仿真检查共同指导修订，接触 QP 尽量少移动物体以消除穿透，再检查重力稳定和关节扫掠。这主要是 <strong>程序生成与约束优化管线，不是端到端学习一个物理预测模型</strong>。数据声称覆盖 <strong>1,006 场景、189K 实例、277K 部件、224,147 活动关节</strong>；未观测结构、质量与摩擦为推断值，非逐件实测真值。</p>
+<p><strong>作者结果与冲突。</strong> 九个共同评测场景上，物体 Chamfer Distance 为 <strong>2.03 cm</strong>，直接 Agent 提示为 2.88 cm。物理表 3 报对象稳定 <strong>89.8%</strong>、穿透 <strong>0.9%</strong>、关节碰撞 <strong>6.8%</strong>；紧邻正文却写 81.6%／0.2%／5.7%，版本内不一致，需作者澄清，不能选有利数字下结论。补充材料用约 180 个 picking episode、35 场景、三随机种子测 MolmoBot，成功约 <strong>一成</strong>；两条成功演示不是整个数据集的成功率。</p>
+<p><strong>值得精读验证器。</strong> 相对 ProcTHOR 的生成布局、Articulate3D 的扫描部件及昨日 RoboCodeVerse 的生成资产，本作强调实景约束下的场景级装配。但“稳定不穿透”尚不能证明真实接触响应正确，且场景拟合、复杂度和物理比较需分开。<a href="https://github.com/quan-meng/simnetpp" target="_blank" rel="noopener noreferrer">仓库</a>当前只有 README、LICENSE 和素材，代码写明 Coming soon，项目的数据也待发布；不能称完整可复现。</p>
+<p>轻量验证先取五个可获得的类似场景／资产，对支持关系、关节扫掠、轻推响应分别检查；固定输入比较只做几何对齐、只做穿透修复和联合修复。材料不确定性用多个参数假设报告，不以通过单一仿真器检查当成物理参数真值。</p>
+<h2 id="3-twin-in-the-loop把视频中的变化写回两人共享孪生p0">3. Twin-in-the-Loop：把视频中的变化写回两人共享孪生｜P0</h2>
+<p><strong>作者与发布。</strong> Byungjun Kim、Hyunsoo Cha、Shengze Wang、Alex Trevithick、Shalini De Mello、Hanbyul Joo；首尔大学、NVIDIA、RLWRLD。<strong>8 日 18:59 UTC 提交，9 日公告，预印本</strong>。<a href="https://arxiv.org/html/2612.13701v1" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://twin-in-the-loop.github.io/" target="_blank" rel="noopener noreferrer">项目</a>。问题是：A 把椅子挪走时 B 没看见，B 稍后回头，能否看到共同世界中更新后的椅子？</p>
+<p>视频生成器联合生成两个第一视角；Geometry Interpreter 预测物体 ID、NOCS 与深度，将生成像素对应回已知几何；Pose Reader 汇合两视角证据，以 RANSAC 拟合、置信检查和已知关节约束更新孪生，再渲染给下一块视频。生成器与解释器分别从 Cosmos3-Nano 微调，用 rectified-flow 目标；解释器训练使用八张 H100。相对 EgoSim／MultiWorld，它显式保存已知对象的位姿和关节状态。</p>
+<p><strong>作者结果。</strong> 62 条两块序列中，跨人重观察的正确状态比例 <strong>18.2→40.0%</strong>，陈旧状态 <strong>29.1→3.6%</strong>；正确状态条件的诊断上限也只有 45.5%，说明“孪生正确”仍不保证视频正确。人工盲审保持方法排序，但与自动 CRS 标签一致率仅 <strong>54.9%，κ＝0.34</strong>；这是作者组织的审核，非外部复现。</p>
+<p><strong>值得精读，暂不宜外推无限持久性。</strong> 实验给定整块身体／相机轨迹和参考字幕，主要测一次更新后的重观察；不是自主多 Agent 策略闭环。系统依赖已知几何，不能表示液体或一般形变，视频幻觉也可能被写回状态。<a href="https://github.com/twin-in-the-loop/twin-in-the-loop" target="_blank" rel="noopener noreferrer">仓库</a>仍为说明与素材，代码待发，未见权重与完整训练资源。轻量验证先在两个房间构造“移动—遮挡—另一人重访”，分开测位姿写入、错误更新和渲染呈现，并增加连续五次变化检验错误积累。</p>
+<h2 id="4-what-memory-do-world-models-need按注意力头分配精细历史与摘要p1">4. What Memory Do World Models Need?：按注意力头分配精细历史与摘要｜P1</h2>
+<p><strong>作者与发布。</strong> Mingxuan Cui、Shihua Zhang、Haiquan Lu、Xinchao Wang，新加坡国立大学；<strong>8 日 16:59 UTC 提交，9 日公告，预印本</strong>。<a href="https://arxiv.org/html/2612.13504v1" target="_blank" rel="noopener noreferrer">论文</a>。它研究长视频世界模型怎样减少历史 KV 成本，同时在重访时保留纹理与空间结构。</p>
+<p><strong>AptMem</strong> 用 Exemplar Selector 保留原始 KV 细节，用 Summary Codec 学习长历史摘要；通过与全历史教师的注意力响应、全模型输出误差匹配训练 codec，再为每个注意力头选择 exemplar、summary 或二者组合。主干冻结；分配经校准后在推理中固定。与 WorldKV／Relax Forcing 的历史选择相比，重点是不同头需要不同信息，简单把摘要和原始历史到处拼接并不最优。</p>
+<p><strong>作者结果。</strong> WBench Navigation158 上 Overall <strong>78.30</strong>，全历史为 78.13，更适合解读为相近综合质量；交互项仍略低。独立 B200 性能测试为 <strong>149.48 对 210.81 秒</strong>，峰值显存 <strong>89.32 对 155.60 GiB</strong>，历史 KV 为原来的 24.76%。Relax Forcing 在同一性能表更快，故不能宣称本作所有配置最快；质量测试与性能测试的历史驻留位置也应区分。</p>
+<p><strong>值得读压缩与选择的控制实验。</strong> 摘要 bank 随历史增长，非严格常数内存；主要证据来自同一 14B 主干和导航设置，综合分不证明状态变化被正确更新。论文披露 189.4M 训练 codec 参数、最终使用 59.19M，本轮未核实到正式代码／权重入口。轻量替代先在小模型的固定查询上比较全 KV、随机保留、摘要和混合，测响应误差与占用；再用少量重访片段检查“旧外观保存”和“新状态覆盖”是否冲突，无需重训 14B。</p>
+<h2 id="5-touchcompass-touchatlas触觉同时进入当前执行与下一块预测p0">5. TouchCompass / TouchAtlas：触觉同时进入当前执行与下一块预测｜P0</h2>
+<p><strong>作者与发布。</strong> Moyang Liu、Chen Gao、Yuhang Zheng 等；北航、NUS、TARS Robotics、复旦、中科院自动化所。<strong>8 日 17:13 UTC 提交，9 日公告，预印本及数据／模型项目</strong>。<a href="https://arxiv.org/html/2612.13532v1" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://bl9cksheep.github.io/touch-in-the-loop/" target="_blank" rel="noopener noreferrer">项目</a>。它解决动作块生成期间发生接触变化、但下一动作块仍基于旧触觉预测的问题。</p>
+<p>慢速 WAM 以 flow 类目标联合预测视觉、触觉和动作；快速 <strong>CRAC</strong> 根据实时与预测触觉纠正当前动作；中速 <strong>SIM</strong> 将触觉与已施加修正汇成 Interaction State，持续调制下一动作块的去噪。训练依次学习 WAM、接触修正、SIM 与 WAM 协调。TouchAtlas 包含 <strong>32,081 轨迹、105 任务、26 接触行为</strong>，有成功、恢复、部分成功和失败；相对只在块开始输入触觉或只加快速残差，它把反馈接入预测过程。</p>
+<p><strong>作者结果。</strong> 八任务、每方法每任务 20 次，平均任务分 <strong>73.75</strong>，最强基线 50.75；额外 TouchAtlas 预训练后 79.75。五个任务计成功率，三个任务计进度分，<strong>平均分不是统一任务成功率</strong>。执行 15 Hz，触觉 30 Hz，CRAC 约 33 ms 更新；A100 上下一动作块约一秒生成，不能写成每 33 ms 生成一次完整策略预测。</p>
+<p><strong>值得精读多时序闭环。</strong> 实验依赖 xArm7、特定夹爪与双触觉传感器，跨传感器／本体和长期漂移尚未建立。<a href="https://github.com/bl9cksheep/touch-in-the-loop-code" target="_blank" rel="noopener noreferrer">代码仓库</a>目前仅文档；<a href="https://huggingface.co/datasets/bl9cksheep/TouchAtlas" target="_blank" rel="noopener noreferrer">数据</a>为人工审批入口及外部下载指引，<a href="https://huggingface.co/bl9cksheep/TouchCompass" target="_blank" rel="noopener noreferrer">模型</a>目录尚无权重文件。本轮没有审批或核验外部全量数据。轻量验证可离线重放触觉与动作日志，对比只纠正执行、只更新预测和两者协调，先测块边界跳变，再做小规模插入任务。</p>
+<h2 id="6-mobridge把身体运动相机与目标外观拆开迁移p1">6. MoBridge：把身体运动、相机与目标外观拆开迁移｜P1</h2>
+<p><strong>作者与发布。</strong> Henglei Lv、Bailin Deng、Xiaoqiang Liu、Yan Zhou、Pengfei Wan、Lin Gao；中科院计算所／国科大、Cardiff、KlingAI。<strong>8 日 11:51 UTC 提交，9 日公告，预印本</strong>。<a href="https://arxiv.org/html/2612.13011v1" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://sagileo.github.io/MoBridge/" target="_blank" rel="noopener noreferrer">项目</a>。研究问题是潜动作怎样保留人／机器人运动，而不顺带复制源场景、相机晃动或手型。</p>
+<p>双掩码与受限注意力将身体、相机路径分离；目标条件 latent expert 根据首帧、初始状态与本体解释源运动，再用预训练视频模型解码。视频、动作、相机共同做 flow matching，跨配对动作监督保留 TCP 相对位移并调整夹爪／手指。使用 400 小时公开人类及机器人数据；<strong>无需成对迁移视频，不等于无需运动、相机或手部标签</strong>。相对 AdaWorld／DreamDojo-LAM，它更直接约束潜动作的可组合运动语义。</p>
+<p><strong>作者结果。</strong> 61 帧双向 Human2Robot 视频平均 PSNR <strong>26.315 dB</strong>，对比基线最高为 25.453；24 个固定目标的独立身体／相机组合中，人类目标 TCP ADE <strong>18.95 mm</strong>，FlexAM 为 27.93。更强自重建不总带来更强迁移，这一消融有研究价值；上述结果仍是视频／运动指标，<strong>没有证明生成示范提高真实机器人任务成功率</strong>。</p>
+<p><strong>值得深入读监督边界。</strong> <a href="https://github.com/sagileo/MoBridge" target="_blank" rel="noopener noreferrer">源码</a>含训练／推理结构与配置，<a href="https://huggingface.co/sagileo/MoBridge" target="_blank" rel="noopener noreferrer">Hub</a>有约 <strong>38.58 GB</strong> 实际组件权重，Apache 2.0；另需 Wan、DINO-Video、V-JEPA 等上游资源，400 小时完整处理集未核实为统一下载。轻量验证优先用三类场景、少量运动做相机互换，测动作保持和控制被忽略的情况；训练替代可使用论文的 1.3B 消融设置，而非复现完整 14B 与多节点流程。</p>
+<h2 id="7-kairos-data-kairos-32本次新增是分层指令数据与资源同步p1">7. Kairos-Data / Kairos 3.2：本次新增是分层指令数据与资源同步｜P1</h2>
+<p><strong>作者与发布。</strong> Shan You、Fei Wang 等，ACE ROBOTICS 的 Kairos 团队；论文 <strong>12 月 1 日提交</strong>，模型并非本期首发。纳入依据是仓库 <strong>7 日数据发布公告、8 日资源同步提交</strong>，9 日媒体报道不重置发布日期。<a href="https://github.com/kairos-agi/kairos32" target="_blank" rel="noopener noreferrer">仓库</a>｜<a href="https://arxiv.org/html/2612.00978v1" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://huggingface.co/datasets/ACERobotics/Kairos-Data" target="_blank" rel="noopener noreferrer">数据卡</a>。此前没有入候选池，属于 Retrieval Failure 回补。</p>
+<p>Kairos 以分层 instruction tree 对齐原子动作、子任务和长目标；32D 潜动作与 256D OmniUAS 物理动作经嵌套 MoT 协同建模，视频提供单次前向的空间提示，latent／physical action 共同去噪。预训练语料声称 200K 小时，本次数据卡列 <strong>16 个来源、6.6M 片段、26K+ 小时、66.9M 剪枝树节点</strong>，两种规模不能互换；与 OXE 的动作数据对齐相比，新增重点是同一行为的多层指令接口。</p>
+<p><strong>作者／官方证据。</strong> 原论文中 50K→200K 小时预训练对应真机 few-shot <strong>46.4→75.0%</strong>；这是模型实验，非刚发布数据集单独带来的因果收益。LIBERO-Plus 的 96.5% 包含高层 Agent，不能当独立 WAM 分数。本轮 Hub 元数据列 <strong>1,480 个 Parquet 分片、约 29.32 TB</strong>，另实际读取了小型指令树 JSON；没有下载或审核全量视频与标签。</p>
+<p><strong>值得读数据格式并做局部检查。</strong> Base／Generalist 有约 21.17／21.61 GB 权重文件，代码和权重卡标 Apache 2.0，仍需外部 Qwen／VAE；数据原始视频按上游许可证，新增树标注为 <strong>CC BY-NC 4.0</strong>，不能套用模型许可证。轻量验证抽取少量树节点，检查时间区间、不同层指令是否同义且可执行，再在固定初始观察下测试指令更新；先检验 steerability，不从大预训练规模直接推导通用性。</p>
+<h2 id="8-skild-flowdpg旧算法获得窗口内真实部署披露p1">8. Skild / FlowDPG：旧算法获得窗口内真实部署披露｜P1</h2>
+<p><strong>作者与发布。</strong> 9 日官方文章署名 Skild Team；FlowDPG 作者为 Kexin Shi、Junyao Shi、Poorvi Hebbar 等，Skild AI、CMU、宾大。<strong>论文 6 月 21 日首稿、9 月 30 日 v2，作者标注 CoRL 2026 接收</strong>；今天追踪新官方部署文章及仓储吞吐记录，不把旧论文当新稿。<a href="https://www.skild.ai/blogs/self-improvement-physical-world" target="_blank" rel="noopener noreferrer">9 日官方发布</a>｜<a href="https://arxiv.org/html/2606.22303v2" target="_blank" rel="noopener noreferrer">论文 v2</a>。初扫只读主页漏掉博客，已在兜底回补。</p>
+<p>FlowDPG 在 flow-matching 动作生成的中间点估计最终动作，用 critic 给出的价值梯度修正监督速度场，避开对整个 ODE 去噪过程反向传播；部署仍沿用多步动作生成。训练从示范开始，在线阶段混合新尝试与旧示范，由进度／成功奖励指导更新。相对纯 BC、DAgger 和需要完整反传的 RL，它利用机器人自身试错，但<strong>不使用 DAgger 不等于没有示范、奖励模型或人力重置成本</strong>。</p>
+<p><strong>官方新披露与既有结果。</strong> 文章展示一小时不剪辑运行：双 Franka 连续处理 25 盒、50 个耳机且无人工干预。旧论文对照中 BC／离线 RL／在线 RL 为 <strong>64／88／92%</strong>，每方法只有 25 盒；88→92 只是一个样本差，不能宣称显著优势。仓储八轮更新后，三种物品吞吐约为客户目标 <strong>94／109／100%</strong>；这不是绝对件／小时，也不是受控随机比较。连续演示、对照试验和部署曲线是三种证据。</p>
+<p><strong>值得结合论文与部署记录读。</strong> 旧技能保留、任务外泛化、全流程人力／硬件时间和奖励失真仍需独立测量。本轮核对的项目入口未提供完整代码、权重与部署数据，未见第三方复现。轻量替代先在一个低失败成本任务上，用同样示范与固定交互预算比较 BC、离线与在线改进；同时报告重置次数、冻结旧任务成绩和单位时间成功数，而非只挑成功率。</p>
+<h2 id="9-worldaa-worldaakit把理解生成响应与执行分开评测p1">9. WorldAA / WorldAAKit：把理解、生成、响应与执行分开评测｜P1</h2>
+<p><strong>作者与发布。</strong> Junshu Pan、Zhixiang Zhou、Xingyu Hu、Wenhan Wang 等；MassLab@SII、上海创智学院、香港大学。<strong>8 日 14:19 UTC 提交，9 日公告，预印本与评测工具</strong>。<a href="https://arxiv.org/html/2612.13258v1" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://worldaa.sii.sh.cn/" target="_blank" rel="noopener noreferrer">榜单</a>｜<a href="https://github.com/MassLab-SII/WorldAAKit" target="_blank" rel="noopener noreferrer">源码</a>。它解决不同 world-model 路线接口和协议分裂、无法按共同问题分类比较的困难。</p>
+<p>框架将任务分为世界理解、生成／预测、交互响应、动作／规划／用途四类，另标八个能力维度；模型与 benchmark 声明协议，匹配后在隔离环境执行并保存证据。它没有新模型训练目标，贡献在协议组织、执行与分析。20 模型、24 benchmark 的 Index 区分已覆盖任务的专长、覆盖全部任务的广度与两者组合；相对单视频评分，更明确检验下游执行。</p>
+<p><strong>作者结果。</strong> Cosmos 3 Super 在该版本的 Balanced／Versatility 排名第一，Claude-fable-5.2 的 Specialization 第一；这依赖覆盖范围和权重，非统一物理智能定论。以表中结果为例，Cosmos 3 Super 的 LIBERO <strong>98.25%</strong>，CALVIN 连续五任务却为 <strong>0.0%</strong>；InternW0-Δ 的相应值为 99.40%／76.4%。它提醒我们标准短任务、长链条和动态用途不能互相替代，数字也不能外推真机。</p>
+<p><strong>值得读协议及结果附录。</strong> 当前 Apache 2.0 仓库有实际 engine、模型／评测适配与示例；各上游模型、数据和仿真环境需另备，完整 20×24 矩阵并非都兼容。部分评测改用开放 judge，论文已标注，不能与原官方裁判的历史分数直接混排。本轮未复跑全套。轻量验证先用 mock 检查证据／恢复流程，再选两个模型、一个感知题和一个闭环任务，保存原始结果；不要先优化一个覆盖权重敏感的总分。</p>
+<h2 id="10-when-solver-progress-outruns-selection候选更好最终答案却没跟上p0">10. When Solver Progress Outruns Selection：候选更好，最终答案却没跟上｜P0</h2>
+<p><strong>作者与发布。</strong> ZhenDong Zhang、Ziqian Wang、Zhaorong Wang、Yu Jing、Zhen Shen、Gang Xiong；Phancy Group、北理工珠海、浙大、天大、中科院自动化所。<strong>8 日 10:40 UTC 提交，9 日公告；作者标注 AAAI 2027 接收，本轮未独立核对会议录</strong>。<a href="https://arxiv.org/html/2612.12902v1" target="_blank" rel="noopener noreferrer">论文</a>。它研究 Agent 改进候选生成器后，为何最终实际正确率提高很少。</p>
+<p>作者将每题八个候选固定保存，区分“至少一个正确”的 oracle coverage 与验证器选出的 realized accuracy。<strong>RVD</strong> 用任务提交后的执行、测试、状态与工具证据生成池内排序监督，训练 Qwen3-8B 上的 rank-16 LoRA 验证器；推理只读提交前轨迹。含糊证据不标，每次更新通过一次性新 gate 才保留。相对 GEPA／Reflexion 改生成过程，它直接改选择能力，同时隔离训练后证据与测试答案。</p>
+<p><strong>作者结果。</strong> AppWorld 十轮 solver 改进后，coverage <strong>39.0→57.6%</strong>，实际正确率仅 <strong>30.3→33.8%</strong>。相同冻结池中，RVD 比 pairwise prompted selector 在 AppWorld <strong>40.1→44.8%</strong>、LiveCodeBench <strong>58.9→63.0%</strong>；SWE-bench Verified 仅 33.6→34.4%，<strong>未达显著</strong>。不同改进路线的 GPU-hours 和候选池不同，不能当等预算速度胜出；一次训练已取得大部分静态池收益，也不等于证明无限自进化。</p>
+<p><strong>今天最适合低成本先验证的 Agent 论文。</strong> 限制是必须有正确候选和可审计反馈，主观专业质量不在当前证据范围；每个 benchmark 需单独的证据策略。本轮未核实到正式代码、adapter 与完整冻结池下载，实验尚无外部复现。最小实验用 <strong>20 任务×8 候选×两个生成阶段</strong>，固定候选回放多个选择器，先画 coverage 与实际正确率；若二者已一起饱和，继续训练验证器未必有价值。</p>
+<h2 id="11-weride-genesis-20从单场景回放走向分支体验生产p1">11. WeRide GENESIS 2.0：从单场景回放走向分支体验生产｜P1</h2>
+<p><strong>作者与发布。</strong> 文远知行团队，官方 <strong>12 月 9 日</strong>发布，性质为专有世界模型／仿真平台升级，非公开论文。<a href="https://ir.weride.ai/news-releases/news-release-details/weride-unveils-genesis-20-advancing-world-models-reconstructing" target="_blank" rel="noopener noreferrer">官方说明</a>。研究问题是怎样高效生成长尾交通互动，并比较同一起点下不同决策的后果。</p>
+<p>公开机制包括世界变量控制 WVCS、多分支自回归推演、每分支最长两分钟闭环、分级对抗测试；Smart Agent 2.0 生成交通参与者行为，WRVS 对比仿真与真实行为分布。平台声称支持最多 11 摄像头与四 LiDAR 的多模态输出。相对 Cosmos／传统日志回放，其官方重点是可控变量、分支和数据工厂；<strong>具体网络、训练损失与分支随机性控制未披露</strong>。</p>
+<p><strong>官方结果。</strong> 4,084 对真实／仿真行为样本被用于行为一致性比较；数字世界生成效率提升 100%、长尾生成成本下降 50%，新城适配由 8—10 月到最快 3—4 月。公开材料没有完整抽样、置信区间、可复跑基准或独立归因，不能把商业研发周期全部归因于世界模型，也不能把行为分布相似当成逐例反事实正确。</p>
+<p><strong>值得跟踪工业评价方法。</strong> 本轮未见对应完整技术论文、开放代码、权重或数据；外部媒体转述不算第三方实验验证。轻量替代可用公开交通仿真器固定初始状态、随机种子，只改变行人出现时间或前车速度，检查非目标变量漂移与策略排序稳定性；此测试验证反事实协议，不声称复现 GENESIS 2.0。</p>
+<h2 id="spatial-intelligence-frontier-扫描">Spatial Intelligence / Frontier 扫描</h2>
+<p>本轮并行覆盖 arXiv Robotics／CV／AI／ML 最新批次、官方发布、GitHub／Hugging Face、独立 Spatial Intelligence／3D-4D／real-to-sim、VLA／WAM／RL、Agent／self-evolution，并在筛选前用 broader web 交叉核对。<strong>非 arXiv 重大新增已纳入 Vega、GENESIS 2.0 与 Skild 部署更新；不因缺论文而丢出候选，也不因官方发布而把能力视为已独立验证。</strong></p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>扫描范围</th>
+<th>本轮判断</th>
+<th>证据边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World Labs、Generalist AI</td>
+<td>Atlas 8 日技术报告、GEN-1.6 已在昨日重点，无新证据不重复</td>
+<td>官方页面可读；不把转载视为新版本</td>
+</tr>
+<tr>
+<td>Niantic Spatial、Skild、文远知行、ACE ROBOTICS</td>
+<td>Vega、Skild 9 日部署披露、GENESIS 2.0 与 Kairos 数据更新进入重点</td>
+<td>Vega／Kairos 回补此前漏检；Skild 初扫主页漏博客，兜底纠正</td>
+</tr>
+<tr>
+<td>Physical Intelligence、Google DeepMind／Robotics、NVIDIA Robotics／Cosmos／GR00T</td>
+<td>未核实到比既有记录更新、足以另列重点的窗口内机器人／世界模型发布</td>
+<td>PI 直接访问 429，使用官方索引回退；不能把未发的权重计划当下载完成</td>
+</tr>
+<tr>
+<td>Figure、Field AI、1X、Meta FAIR、Toyota Research Institute</td>
+<td>已扫主要新闻／研究入口，未发现足以进入 Top Papers 的重大新增</td>
+<td>Meta 返回较旧索引，保留覆盖限制；TRI 本轮可读</td>
+</tr>
+<tr>
+<td>Stanford、Berkeley、MIT、CMU、Princeton</td>
+<td>会议清单／旧研究与论文、项目交叉查验</td>
+<td>CMU TLS、Princeton 403；对应作者论文可读不代表机构新闻完整可读</td>
+</tr>
+<tr>
+<td>中国团队</td>
+<td>清华 AIR、上海 AI Lab、智源、BIGAI、腾讯、百度、Qwen、小米及作者项目／资源入口</td>
+<td>上海主页可读但新闻存在模板占位；智源／腾讯／百度部分入口为空壳，不宣称完整扫描</td>
+</tr>
+<tr>
+<td>Anthropic、OpenAI 与 Agent</td>
+<td>扫描研究入口，保留方法／安全／科研工具发布</td>
+<td>讨论文章和案例不自动等于新模型或完整可复现研究</td>
+</tr>
+</tbody>
+</table></div>
+<p>两条补充跟踪值得记住：OpenAI <strong>8 日</strong>的<a href="https://openai.com/safety-alignment/update-aware-reasoning/" target="_blank" rel="noopener noreferrer">update-aware reasoning 报告</a>在约 50 万条内部 RL rollout 中找到约 40 条相关推理，约 0.008%；作者称未见 alignment faking，这不等于对所有轨迹或模型的排除证明，也没有发布对应模型。Reflection Robotics <strong>9 日</strong>发布 RM-1，<a href="https://reflectionrobotics.co/" target="_blank" rel="noopener noreferrer">官方入口</a>及公司<a href="https://www.webwire.com/ViewPressRel.asp?aId=365298" target="_blank" rel="noopener noreferrer">新闻稿</a>主张单示范与高可靠装配；本轮缺训练方法、试验分母与外部验证，进入候选后留在观察栏。</p>
+<p><strong>Selection 与 Retrieval Failure 分开。</strong> StateWAM、JanusWorld、RayMem、GeoCompass、CoEvoDAgger、VLA-HIL、WholeDex、RSI-Exam 1.0、SkillOpt-GDP、机器人代码可复现性审计等已进入候选，今天因重复主题、资源／版本问题或篇幅未展开。RSI-Exam 新论文写 80 任务，而当前仓库仍写 88，需先固定版本；Scale2Act 摘要仍含数据量／结果占位符，证据不足暂不推重点。Mistral Crashtral 官方视频为 <strong>3 日</strong>发布，8—9 日报道没有变成窗口内首发；作为窗口外历史追踪，不借转载刷新日期。<a href="https://arxiv.org/abs/2612.12838" target="_blank" rel="noopener noreferrer">RSI-Exam 新稿</a>｜<a href="https://arxiv.org/abs/2612.13357" target="_blank" rel="noopener noreferrer">Scale2Act</a>｜<a href="https://www.youtube.com/watch?v=mx3PYbXOKj8" target="_blank" rel="noopener noreferrer">Crashtral 官方视频</a>。</p>
+<h2 id="今日研究地图">今日研究地图</h2>
+<p>持续地图保留 World Models／Dreamer、JEPA、NeRF／3DGS／VGGT、ACE、OXE／DROID、DAgger、actor-critic、Reflexion／GEPA 和 RE-Bench 为参照。今天新增的连接是：<strong>可测量空间 → 可操作场景 → 可更新共享状态 → 接触闭环 → 可迁移动作 → 经验证的改进</strong>。每篇工作只覆盖若干环节，尚无整条链已成立的证据。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题分类</th>
+<th>今日工作与趋势</th>
+<th>尚未解决的 gap</th>
+<th>可形成论文的机会</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空间重建／定位</td>
+<td>Vega 将 neural map 与定位／重建连接</td>
+<td>米制几何与材料、变化更新未统一</td>
+<td>同地图定位、变化检测与接触参数不确定性评价</td>
+</tr>
+<tr>
+<td>real-to-sim／生成仿真</td>
+<td>SimNet++ 程序化实景，GENESIS 分支场景</td>
+<td>通过检查不等于真实动力学；反事实可能漂移</td>
+<td>独立激励、跨求解器、单变量分支一致性</td>
+</tr>
+<tr>
+<td>持久空间世界</td>
+<td>Twin 显式状态；AptMem 历史信息压缩</td>
+<td>幻觉写入、旧状态覆盖、长期累积错误</td>
+<td>将状态真值、记忆读取与渲染错误逐层归因</td>
+</tr>
+<tr>
+<td>接触与异步控制</td>
+<td>TouchCompass 协调快速反馈和慢预测</td>
+<td>传感器／本体迁移，反馈延迟与恢复数据混杂</td>
+<td>固定数据预算，对时延和控制频率做交叉实验</td>
+</tr>
+<tr>
+<td>人机／跨本体对齐</td>
+<td>MoBridge 分离身体与相机；Kairos 指令树</td>
+<td>视频运动保持是否变成可执行策略收益</td>
+<td>冻结视频／动作预算，测迁移语义、可达性与任务收益</td>
+</tr>
+<tr>
+<td>RL／部署自改</td>
+<td>Skild 从真实尝试改进 flow policy</td>
+<td>重置／奖励／旧技能成本不清，缺外部复核</td>
+<td>以每小时净成功量和旧技能保留评价在线学习</td>
+</tr>
+<tr>
+<td>Agent／验证器</td>
+<td>RVD 显示生成进步可能被选择瓶颈吞掉</td>
+<td>没有可审计反馈时如何学习选择</td>
+<td>冻结候选池、一次性 gate、留出任务迁移</td>
+</tr>
+<tr>
+<td>评测基础设施</td>
+<td>WorldAA 区分四类用途与覆盖范围</td>
+<td>总分受协议、judge、覆盖和权重影响</td>
+<td>协议敏感性、成本与可靠性共同报告</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="今日研究机会与轻量验证">今日研究机会与轻量验证</h2>
+<ol>
+<li><strong>共享状态的错误传播。</strong> 两场景、两个视角、五次连续物体移动。分别记录几何估计错、错误写入、拒绝有效更新和渲染错，增加“B 看见旧状态后覆盖 A 新状态”的冲突条件。先做无训练的确定性状态管线，再研究视频模型接口，避免将好看的重访当成状态正确。</li>
+<li><strong>真实场景的物理可辨识性。</strong> 五个对象同时保留多个质量／摩擦假设，使用未参与拟合的轻推／关节激励验证。主结果是可区分参数集合及下游策略排序变化；静态照片无法唯一决定的量应报告区间。</li>
+<li><strong>触觉反馈的时间贡献。</strong> 固定成功／恢复数据量，比较只改执行、只调预测和协调两者；同时注入 0／100／300 ms 观测延迟。先在日志中测块边界跳变、过度修正与触觉误差，再用少量硬件试验测完整任务。</li>
+<li><strong>潜动作的“可迁移”验收。</strong> 少量身体运动×两种相机运动×两本体，保留初始状态与标签来源。除了视频／TCP 指标，增加可达性、碰撞和固定预算下的小策略学习测试，验证收益是否超出视频重建本身。</li>
+<li><strong>验证器是否成为自改瓶颈。</strong> 20 任务×8 候选×两个生成阶段，先固定池比较规则、self-judge 与轻量排序器；把提交后反馈严格留在训练侧，用新任务验收。报告 coverage、实际正确率、选择遗憾和全成本；没有 headroom 时转向改生成或任务覆盖。</li>
+</ol>
+<p>这些机会是待证假设与最小实验设计，不是本轮已运行的结果，也不要求先具备大型训练集群。</p>
+<h2 id="证据状态与可复现性">证据状态与可复现性</h2>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>工作</th>
+<th>已核实</th>
+<th>尚未验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vega</td>
+<td>两篇官方介绍、产品状态与公共榜单入口</td>
+<td>架构／loss、公开权重、榜单 Vega 条目、独立速度／准确性</td>
+</tr>
+<tr>
+<td>SimNet++</td>
+<td>全文、项目、仓库仅说明／素材，数据待发</td>
+<td>物理表文冲突、全量可下载性、真实材料、跨引擎独立验证</td>
+</tr>
+<tr>
+<td>Twin-in-the-Loop</td>
+<td>全文、项目、待发代码仓库</td>
+<td>完整权重／数据、长期多次写入、真实闭环策略</td>
+</tr>
+<tr>
+<td>AptMem</td>
+<td>论文与补充配置、不同历史驻留协议</td>
+<td>正式代码／codec、跨主干、独立性能复跑</td>
+</tr>
+<tr>
+<td>TouchCompass</td>
+<td>全文／项目、文档仓库、审批资源目录</td>
+<td>实现、模型权重、外部完整数据与许可证、跨传感器</td>
+</tr>
+<tr>
+<td>MoBridge</td>
+<td>实际源码、38.58 GB 权重目录、上游依赖</td>
+<td>全训练集复建、GPU 复跑、真实策略收益</td>
+</tr>
+<tr>
+<td>Kairos</td>
+<td>数据目录／小型 JSON、实际模型文件元数据</td>
+<td>全量 29.32 TB 内容与标签质量、论文分数独立复跑</td>
+</tr>
+<tr>
+<td>Skild / FlowDPG</td>
+<td>9 日官方新部署说明、旧论文 v2／项目</td>
+<td>完整实现／部署数据、全成本、泛化与独立复现</td>
+</tr>
+<tr>
+<td>WorldAA</td>
+<td>论文、榜单、实际 Apache 源码与适配结构</td>
+<td>全兼容矩阵复跑、judge 替换影响、总分权重敏感性</td>
+</tr>
+<tr>
+<td>RVD</td>
+<td>完整论文与限制、固定池／gate 协议</td>
+<td>代码、adapter、冻结池、外部重复实验</td>
+</tr>
+<tr>
+<td>GENESIS 2.0</td>
+<td>官方 9 日发布与公开机制／数字</td>
+<td>完整论文、代码／权重／数据、逐例反事实及独立因果收益</td>
+</tr>
+</tbody>
+</table></div>
+<p>“仓库存在”“有文件目录”“可申请”“完整可运行”和“复现论文结果”是不同状态；本期全部性能数字均来自作者／官方，未由本轮实验复现。地图已增添今日快照并保留历史；Markdown、Word、PDF 与网页使用同一成稿。</p>
+<p><strong>今天先读 SimNet++ 与 Twin-in-the-Loop，重点圈出观察真值、推断状态和判分器之间的边界；先做 20×8 冻结候选回放或两场景五次更新测试，拿到可归因失败再决定训练什么。</strong></p></article><nav class="issue-pagination" aria-label="相邻日报"><a class="older" href="../2026-12-09/"><span>← 上一期 · 2026-12-09</span><strong>Atlas · RoboCodeVerse · RoboWorld100</strong></a><span></span></nav><p class="article-end">读到这里，留一个问题给明天。<a href="../../map/">查看持续研究地图 ↗</a></p></div></div></main>
+<footer class="site-footer wrap"><div><strong>Yunhe / 科研日报</strong><p>把每天的发现，留给下一次思考。</p></div><div class="footer-right"><span>以原始来源为依据 · 证据状态见各期正文</span><a href="../../feed.xml">RSS 订阅 ↗</a></div></footer><button class="back-top" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
+</body></html>
