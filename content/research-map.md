@@ -2,7 +2,7 @@
 
 ## 2026-12-11 地图快照
 
-窗口2026-12-08 12:50—2026-12-11 12:50，Asia/Shanghai。最新可读取arXiv公告为10日。WorldCal／HWM-0以及Steer-S1／VR4WAM此前资源未入池，本次明确作Retrieval Failure回补；昨日重点无新证据不重复。今天连接现象校准、渲染迁移、WAM表征、人类视频、ICL与独立验收。
+窗口2026-12-08 12:50—2026-12-11 12:50，Asia/Shanghai。最新可读取arXiv公告为10日。WorldCal／HWM-0以及Steer-S1此前资源未入池，本次明确作Retrieval Failure回补；VR4WAM昨日已在候选池，未展开为Selection；昨日重点无新证据不重复。今天连接现象校准、渲染迁移、WAM表征、人类视频、ICL与独立验收。
 
 ### 领域连接与问题分类
 
