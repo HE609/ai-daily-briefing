@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f8f3">
+<title>2026-12-11｜WorldCal · RobotDLSS · Lend Me Your Hands · Yunhe</title><meta name="description" content="世界模型的价值，需要同时经过“现象是否真实、表征是否有用、动作是否完成”三层检验。">
+<link rel="canonical" href="https://he609.github.io/ai-daily-briefing/reports/2026-12-11/"><meta property="og:type" content="article"><meta property="og:title" content="2026-12-11｜WorldCal · RobotDLSS · Lend Me Your Hands"><meta property="og:description" content="世界模型的价值，需要同时经过“现象是否真实、表征是否有用、动作是否完成”三层检验。"><meta property="og:url" content="https://he609.github.io/ai-daily-briefing/reports/2026-12-11/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="alternate" type="application/atom+xml" title="Yunhe 科研日报" href="../../feed.xml">
+<link rel="stylesheet" href="../../assets/site.css?v=9f1bc03d04"><script defer src="../../assets/site.js?v=9f1bc03d04"></script></head>
+<body data-root="../../"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../" aria-label="Yunhe 科研日报首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h10v20H5zM17 6h10v20H17z"/><path d="M9 11h2m-2 5h2m10-5h2m-2 5h2"/></svg><span>Yunhe <span class="brand-divider">/</span> 科研日报<small>RESEARCH, DAY BY DAY</small></span></a>
+<nav aria-label="主导航"><a href="../../latest/">最新一期</a><a href="../../#archive">历史归档</a><a href="../../map/">研究地图</a><a class="github-nav" href="https://github.com/HE609/ai-daily-briefing" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main" class="wrap reader"><a class="breadcrumb" href="../../#archive">← 返回日报归档</a><header class="article-header"><p class="eyebrow">空间智能与通用 AI <span> / </span> RESEARCH DAILY</p><h1>WorldCal · RobotDLSS · Lend Me Your Hands</h1><p class="article-deck">世界模型的价值，需要同时经过“现象是否真实、表征是否有用、动作是否完成”三层检验。</p><div class="article-meta"><time datetime="2026-12-11">2026 / 12 / 11</time><span>约 25 分钟阅读</span><div class="tags"><span class="tag">世界模型</span><span class="tag">空间智能</span><span class="tag">具身智能</span></div></div></header>
+<div class="reader-layout"><aside class="toc"><details open><summary>本期目录 <span aria-hidden="true">⌄</span></summary><nav aria-label="本期目录"><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%B2%BE%E8%AF%BB%E9%A1%BA%E5%BA%8F">今日精读顺序</a><a class="toc-level-2" href="#%E9%87%8D%E7%82%B9%E8%AE%BA%E6%96%87-%E6%A8%A1%E5%9E%8B-%E9%A1%B9%E7%9B%AE">重点论文 / 模型 / 项目</a><a class="toc-level-2" href="#1-worldcal%E7%BB%88%E7%82%B9%E5%83%8F%E7%9C%9F%E5%AE%9E%E4%B8%8D%E4%BB%A3%E8%A1%A8%E8%B7%AF%E5%BE%84%E5%83%8F%E7%9C%9F%E5%AE%9Ep0">1. WorldCal：终点像真实，不代表路径像真实｜P0</a><a class="toc-level-2" href="#2-robotdlss%E7%94%A8%E5%8F%82%E8%80%83%E5%9B%BE%E9%A9%B1%E5%8A%A8%E5%8D%95%E6%AD%A5-sim-to-real-%E6%B8%B2%E6%9F%93%E5%B9%B6%E6%B5%8B%E7%9C%9F%E6%9C%BA%E6%94%B6%E7%9B%8Ap0">2. RobotDLSS：用参考图驱动单步 sim-to-real 渲染，并测真机收益｜P0</a><a class="toc-level-2" href="#3-worldscape-30%E5%85%B1%E4%BA%AB%E5%8F%AF%E6%89%A7%E8%A1%8C%E7%8A%B6%E6%80%81%E6%8C%81%E7%BB%AD%E7%BC%96%E8%BE%91%E5%B9%B6%E6%B5%81%E5%BC%8F%E7%94%9F%E6%88%90%E4%B8%96%E7%95%8Cp1">3. WorldScape 3.0：共享可执行状态，持续编辑并流式生成世界｜P1</a><a class="toc-level-2" href="#4-aha-3d%E8%AE%A9%E5%87%A0%E4%BD%95%E5%B7%A5%E5%85%B7%E5%AE%9A%E4%BD%8D%E9%94%99%E8%AF%AF%E8%AE%A9-agent-%E5%86%B3%E5%AE%9A%E5%A6%82%E4%BD%95%E4%BF%AEp1">4. AHa-3D：让几何工具定位错误，让 Agent 决定如何修｜P1</a><a class="toc-level-2" href="#5-vr4wamwam-%E5%BA%94%E9%A2%84%E6%B5%8B%E4%BB%80%E4%B9%88%E8%A7%86%E8%A7%89%E7%8A%B6%E6%80%81%E4%B8%8D%E8%83%BD%E5%8F%AA%E6%8C%89%E9%87%8D%E5%BB%BA%E6%8D%9F%E5%A4%B1%E9%80%89%E6%8B%A9p0">5. VR4WAM：WAM 应预测什么视觉状态，不能只按重建损失选择｜P0</a><a class="toc-level-2" href="#6-lend-me-your-hands%E4%BA%BA%E7%B1%BB%E8%A7%86%E9%A2%91%E7%9A%84%E6%94%B6%E7%9B%8A%E6%9D%A5%E8%87%AA%E6%80%8E%E6%A0%B7%E4%BD%BF%E7%94%A8%E6%95%B0%E6%8D%AEp0">6. Lend Me Your Hands：人类视频的收益来自怎样使用数据｜P0</a><a class="toc-level-2" href="#7-bridge%E7%A4%BA%E8%8C%83%E8%BE%93%E5%85%A5%E4%B8%8E%E5%8A%A8%E4%BD%9C%E7%BB%91%E5%AE%9A%E5%86%8D%E8%AE%AD%E7%BB%83%E7%AD%96%E7%95%A5%E8%AF%BB%E5%8F%96%E4%B8%8A%E4%B8%8B%E6%96%87p0">7. BRIDGE：示范输入与动作绑定，再训练策略读取上下文｜P0</a><a class="toc-level-2" href="#8-dataset-as-policy%E6%8A%8A%E7%A4%BA%E8%8C%83%E5%8F%98%E6%88%90%E6%8E%A5%E8%A7%A6%E7%89%87%E6%AE%B5%E4%BA%A4%E7%BB%99%E7%BC%96%E7%A0%81-agent-%E7%BB%84%E5%90%88p1">8. Dataset as Policy：把示范变成接触片段，交给编码 Agent 组合｜P1</a><a class="toc-level-2" href="#9-steer-s1%E6%8A%8A%E5%81%9A%E4%BB%80%E4%B9%88%E6%93%8D%E4%BD%9C%E8%B0%81%E6%80%8E%E6%A0%B7%E7%A7%BB%E5%8A%A8%E5%81%9A%E6%88%90%E9%A2%84%E8%AE%AD%E7%BB%83%E6%8E%A5%E5%8F%A3p1">9. Steer-S1：把“做什么、操作谁、怎样移动”做成预训练接口｜P1</a><a class="toc-level-2" href="#10-hwm-0%E5%AE%98%E6%96%B9%E7%BB%9F%E4%B8%80%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B8%83%E8%BF%9B%E5%BA%A6%E4%BC%98%E5%8A%BF%E4%B8%8E%E5%AE%8C%E6%88%90%E7%8E%87%E9%A1%BB%E5%88%86%E5%BC%80p1">10. HWM-0：官方统一世界模型发布，进度优势与完成率须分开｜P1</a><a class="toc-level-2" href="#11-robot-daily-exam%E8%BF%9E%E7%BB%AD%E5%B7%A5%E4%BD%9C%E5%8D%81%E5%A4%A9%E8%AE%B0%E5%BF%86%E6%8F%90%E5%8D%87%E6%98%AF%E5%90%A6%E9%80%9A%E8%BF%87%E7%89%A9%E7%90%86%E9%AA%8C%E6%94%B6p0">11. Robot Daily Exam：连续工作十天，记忆提升是否通过物理验收｜P0</a><a class="toc-level-2" href="#12-anthropic-ai-%E7%A0%94%E5%8F%91%E6%8A%A5%E5%91%8A%E5%8A%A0%E9%80%9F%E8%A7%82%E6%B5%8B%E5%A2%9E%E5%8A%A0%E5%AE%8C%E5%85%A8%E8%87%AA%E4%B8%BB-rsi-%E4%BB%8D%E6%9C%AA%E5%BB%BA%E7%AB%8Bp1">12. Anthropic AI 研发报告：加速观测增加，完全自主 RSI 仍未建立｜P1</a><a class="toc-level-2" href="#spatial-intelligence-frontier-%E6%89%AB%E6%8F%8F">Spatial Intelligence / Frontier 扫描</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E5%9C%B0%E5%9B%BE">今日研究地图</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E6%9C%BA%E4%BC%9A%E4%B8%8E%E8%BD%BB%E9%87%8F%E9%AA%8C%E8%AF%81">今日研究机会与轻量验证</a><a class="toc-level-2" href="#%E8%AF%81%E6%8D%AE%E7%8A%B6%E6%80%81%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0%E6%80%A7">证据状态与可复现性</a></nav></details><div class="reader-actions"><button type="button" id="copy-link">复制本期链接 ↗</button><a href="../../raw/2026-12-11.md" download>下载 Markdown ↓</a></div></aside><div class="article-column"><div class="original-title">空间智能与通用 AI 科研晨报 <span>｜</span> 2026-12-11</div><article class="prose"><p>本期检索窗口为 <strong>2026-12-08 12:50—2026-12-11 12:50，Asia/Shanghai</strong>。并行覆盖 arXiv Robotics／CV／AI／ML、公司与高校官方发布、GitHub／Hugging Face、独立的 Spatial Intelligence 主线，以及机器人学习和 Agent／自进化。可读取的 arXiv 最新公告仍标为 <strong>12 月 10 日</strong>；下文保留提交、公告与资源日期，不把旧稿重新标成今天首发。相对 12 月 10 日晨报，Vega、SimNet++、Twin-in-the-Loop、TouchCompass、Kairos 等昨日重点没有新增证据就不重复展开。</p>
+<p>今天最重要的判断是：<strong>世界模型的价值，需要同时经过“现象是否真实、表征是否有用、动作是否完成”三层检验。</strong> WorldCal 把终点和路径的真实性拆开；RobotDLSS 直接检验渲染变化是否改善真机策略；VR4WAM 与人类视频预训练研究则提醒我们，视觉损失、数据小时数和任务泛化不是同一个量。WorldCal、HWM-0，以及 Steer-S1／VR4WAM 的早期资源证据未进入此前候选池，属于 <strong>Retrieval Failure 的回补</strong>；本期不以“筛选”解释漏检。今天保留 12 项重点，其他已检索候选在后文注明取舍。</p>
+<h2 id="今日精读顺序">今日精读顺序</h2>
+<p>今天我建议的精读顺序是：<strong>WorldCal → RobotDLSS → Lend Me Your Hands → BRIDGE → Robot Daily Exam</strong>。</p>
+<ol>
+<li><strong>WorldCal</strong>：先建立评测边界，理解为什么终点分布正确仍可能产生不真实的运动路径。</li>
+<li><strong>RobotDLSS</strong>：观察同一批动作、同一训练配方只改变图像，能否带来真实控制收益。</li>
+<li><strong>Lend Me Your Hands</strong>：精读正文和附录的差异，尤其是学习率、相机运动、手部标签和机器人后训练。</li>
+<li><strong>BRIDGE</strong>：理解示范如何进入策略，并用模态破坏实验证明模型确实在使用上下文。</li>
+<li><strong>Robot Daily Exam</strong>：把持续改进放回重复工作、隐藏约束和独立物理验收中，避免只看 Agent 的自我反馈。</li>
+</ol>
+<p>P0 表示优先精读，P1 表示值得沿专题深入，P2 表示观察性发布；等级衡量阅读优先级，不代表结果已被独立验证。</p>
+<h2 id="重点论文-模型-项目">重点论文 / 模型 / 项目</h2>
+<h2 id="1-worldcal终点像真实不代表路径像真实p0">1. WorldCal：终点像真实，不代表路径像真实｜P0</h2>
+<p><strong>作者与发布。</strong> Thomas W. Mitchel，Reactor；官方博客标 <strong>12 月 9 日</strong>，代码仓库创建于 9 日 18:32 UTC，公开介绍跨到北京时间 10 日。性质是<strong>官方研究博客与代码发布，论文仍待发</strong>。<a href="https://www.reactor.inc/blog/world-calibration" target="_blank" rel="noopener noreferrer">官方方法与结果</a>｜<a href="https://github.com/reactor-team/reactor-world-calibration" target="_blank" rel="noopener noreferrer">代码</a>。这是非 arXiv 的实质研究新增，也补回上一期检索遗漏。</p>
+<p>它研究真实与生成 rollout 在某种现象上有多大分布差异。先用编码器提取末端执行器轨迹、去相机运动的点轨迹或运动掩码，再训练二分类器区分真实与生成。分类交叉熵相对随机猜测的改善给出 <strong>Jensen–Shannon 散度下界</strong>；加入初始画面、历史或指令，可以检查条件分布。相对 FVD、Physics-IQ 或单一结果分数，它把“在哪个现象上不像真实”明确化，但没有一个通用物理总分。</p>
+<p><strong>Reactor 报告。</strong> DROID 上 Cosmos3-Policy 的无条件终点分数仅 <strong>3.8%</strong>，完整路径却为 <strong>78.5%</strong>；DreamZero 对应 <strong>16.5%／61.2%</strong>，排序反转。这里的百分比是归一化散度下界，<strong>越低越难区分，并非任务成功率</strong>。Cosmos3-Policy 动作换向比例为 56.8%，真实命令为 3.5%；改变采样器能减轻差异。该评测对上游模型属于外部测试，但本方法尚无独立复核；这些机器人模型都训练过 DROID，不能据此宣称分布外泛化。</p>
+<p><strong>值得精读评测设计。</strong> Apache 2.0 仓库有实际数据划分、编码、搜索与评估实现；模型生成需接入运行服务，上游权重和数据另备。完整实验每种现象约需 3.6 万训练样本及数千测试样本，成本不低。弱分类器、失真的编码器都可能给出虚假的低下界；不同动作输出还采用 commanded、achieved 或逆动力学参照，不能简单跨行排名。轻量验证先对同一批真实轨迹植入抖动、时间错位及上下文打乱，验证分类器能否检出；只做这个负对照，不把小样本低分当成校准完成。</p>
+<h2 id="2-robotdlss用参考图驱动单步-sim-to-real-渲染并测真机收益p0">2. RobotDLSS：用参考图驱动单步 sim-to-real 渲染，并测真机收益｜P0</h2>
+<p><strong>作者与发布。</strong> Xinyu Zhang、Tobias Jülg、Naman Shah 等，Ai2、纽伦堡工业大学、Stanford、新加坡国立大学；<strong>8 日 21:56 UTC 提交，10 日公告，预印本及资源发布</strong>。<a href="https://arxiv.org/html/2612.14021v1" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://allenai.github.io/RobotDLSS/" target="_blank" rel="noopener noreferrer">项目</a>｜<a href="https://github.com/allenai/RobotDLSS" target="_blank" rel="noopener noreferrer">代码</a>。它解决仿真图像与真实部署场景的外观差距，同时要求保留动作所依赖的像素几何。</p>
+<p>模型以 DINOv3 图像特征为基础，在视图内、跨视图与参考图之间交替注意力，用射线和实例身份引导外观读取；FLUX.2 klein 4B 渲染头通过 LoRA 与附加模块做单步生成，历史锚点和自身输出训练减少漂移。训练直接监督单步解码图像，使用同几何不同渲染器的配对、真实照片的“仿真化”增强和目标／参考同步改色。它承接参考条件生成与神经渲染，但把图像布局交给仿真、外观交给参考，避免重新生成整个运动场景。</p>
+<p><strong>作者实验。</strong> 单 H100、batch 1、输入短边 256 像素时为 <strong>14.5 FPS</strong>，不等于完整机器人闭环频率。保持示范、动作与训练步骤一致，π0.5 在真实 stack／flip／rotate 上，纹理增强基线为 <strong>63／56／75%</strong>，RobotDLSS 为 <strong>77／69／94%</strong>；每任务分别只有 30／16／16 次真机测试。SIMPLER 策略评估的成功率 MAE 从手工视觉匹配的 <strong>12.5 降至 9.5 个百分点</strong>。这些是作者真机与仿真实验，没有独立复现，也没有证明物理参数正确。</p>
+<p><strong>值得深入读配对控制。</strong> 实际 Hub 检查到约 <strong>4.85 GB</strong> 的可训练部分权重，仍需另取冻结 FLUX 主干；当前发布覆盖推理，未覆盖完整重训练。模型遵循 DINOv3 许可证，公开再渲染数据卡为 ODC-BY，不能统一写成 Apache。局限包括长序列背景漂移、参考不足、速度不足以低成本支持大规模在线 RL。轻量验证固定两条场景轨迹与碰撞几何，只替换三种渲染，先查物体边界和策略动作是否改变，再做少量配对真机测试；不要先重做约亿帧训练。</p>
+<h2 id="3-worldscape-30共享可执行状态持续编辑并流式生成世界p1">3. WorldScape 3.0：共享可执行状态，持续编辑并流式生成世界｜P1</h2>
+<p><strong>作者与发布。</strong> Jianjie Fang、Xin Zhang、Peizhi Tang 等，清华、Manifold AI、中关村学院、哈工大、浙大；<strong>9 日提交，10 日公告，预印本与 Preview 项目</strong>。<a href="https://arxiv.org/html/2612.15307v1" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://manifoldai-research.github.io/worldscape-V3-preview/" target="_blank" rel="noopener noreferrer">官方项目</a>。研究问题是：从照片、视频或语言构造的世界，能否在多人探索、物体编辑和关节交互时维持共同状态。</p>
+<p>核心是带版本的白盒 Scene IR：几何、碰撞体、关节、事件和实体身份由权威仿真管理；Agent 调用感知与确定性检查来建场景。渲染侧以深度／法线为条件，通过门控潜空间 flow matching 和少步因果蒸馏生成外观；每个玩家有独立视觉缓存，共享分层 JSON 记忆和实体身份。相对 Code World Model、Matrix-Game 与 State World Models，它扩展了运行中编辑、世界延展、多视角外观与版本协调。</p>
+<p><strong>作者证据以定性展示为主。</strong> 报告称流式生成超过 <strong>30 FPS</strong>，展示单照片世界、实时编辑和多参与者交互；不能从这一吞吐数字推出端到端操作延迟或多人硬件成本。实视频白盒重建的一个小对照仅用三段 81 帧视频，资产复用使平均建模时间从 <strong>58.8 降至 38.5 分钟</strong>。论文没有给出足以支持“长期物理真实性、任意时长零漂移”的统一定量基准。</p>
+<p><strong>值得读架构，暂缓完整复现。</strong> 本轮未确认整套运行时源码、训练权重与完整语料的公开下载；项目展示不能替代资源发布。仿真保持内部状态一致，也不保证从真实观察推断的质量、摩擦、遮挡结构正确。轻量替代采用小型确定性场景与两个视角，连续移动五次物体，记录版本冲突、旧外观写回和编辑至两端可见的延迟，再研究神经渲染带来的误差。</p>
+<h2 id="4-aha-3d让几何工具定位错误让-agent-决定如何修p1">4. AHa-3D：让几何工具定位错误，让 Agent 决定如何修｜P1</h2>
+<p><strong>作者与发布。</strong> Congrong Xu、Siyuan Bian、Jun Gao，密歇根大学安娜堡；<strong>9 日提交，10 日公告，预印本</strong>。<a href="https://arxiv.org/html/2612.15487v1" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://kevinxu02.github.io/real2sim-indoor-site/aha3d/" target="_blank" rel="noopener noreferrer">项目</a>｜<a href="https://github.com/KevinXu02/aha-3d" target="_blank" rel="noopener noreferrer">源码</a>。仓库早于论文存在，今天的新证据是系统研究及对照，不把旧仓库当作首次开源。</p>
+<p>它将 Agentic Real2Sim 的失败拆为“没有看到错误”和“靠猜数字修得慢”。3D 优先队列选出碰撞、悬空与未解释区域，帧提议找到合适视角，X-Ray 同时叠加深度差与边界；位姿优化器和线性光源功率求解器做数值拟合，由 Agent 接受或拒绝。这里没有新大模型训练目标，几何／光度残差和可检查工具才是主要贡献；它与 VIGA、HARMONY、LiteReality-Agent 的差异在反馈和修复接口。</p>
+<p><strong>作者结果。</strong> HARMONY300 的主表中，CD 从 HARMONY 的 <strong>0.049 降至 0.039</strong>，光度损失 <strong>0.053→0.025</strong>；受控找错实验为 <strong>84%→94%</strong>。另一个 50 场景纯 Agent 对照的费用为 <strong>3.93→2.63 美元／场景</strong>，不是完整 HARMONY300 的统一账单。部分位姿实验提供准确深度，整体视频流程则依赖 Pi3X 等估计；应区分工具收益与外部几何信息收益。</p>
+<p><strong>值得读消融并做局部复现。</strong> 当前默认 1.0 分支有实际 CLI／管线，项目代码为 Apache 2.0；Blender、SAM3、Pi3X、GPU 和已认证模型调用另备。小物体多时开销增长，静态可编辑房间也没有完成材料辨识或接触动力学验收。最小实验固定十个已知位姿扰动，比较普通并排图、X-Ray、求解器、求解器加审核四组，同时报告漏检、错误修复和调用成本。</p>
+<h2 id="5-vr4wamwam-应预测什么视觉状态不能只按重建损失选择p0">5. VR4WAM：WAM 应预测什么视觉状态，不能只按重建损失选择｜P0</h2>
+<p><strong>作者与发布。</strong> Jiacheng Dong、Lin-Zhuo Chen、Fangyi Xu 等，港科大、南京大学、诺丁汉大学、蚂蚁 Robbyant；<strong>8 日 v1，9 日 v2，8 日官方资源发布</strong>。<a href="https://arxiv.org/html/2612.12528v2" target="_blank" rel="noopener noreferrer">论文 v2</a>｜<a href="https://github.com/robbyant-research/VR4WAM" target="_blank" rel="noopener noreferrer">代码</a>｜<a href="https://huggingface.co/Robbyant-Research/VR4WAM" target="_blank" rel="noopener noreferrer">模型</a>。此前候选池漏掉这一资源研究，今天补入；未将 v2 的所有内容都宣称为新改动。</p>
+<p>研究固定 WAM 架构并从头训练策略主干，比较 Wan／FLUX 重建潜空间与 DINOv3、SigLIP 2、V-JEPA、VGGT-Ω 表征，再比较两个空间的五类耦合。世界状态和动作均做 flow matching；Feature Forcing 先预测辅助空间，再把预测作为动作条件，辅助编码器只在训练时提供目标。它连接 JEPA 表征与生成式 WAM，研究的不是“视频预测越清晰，策略越强”。</p>
+<p><strong>作者结果。</strong> 相同设置下 LIBERO-Plus 域外成功率，Wan VAE 为 <strong>64.0%</strong>，VGGT-Ω 为 <strong>75.2%</strong>；但机器人外观扰动单项上 Wan 为 74.1%、VGGT-Ω 仅 44.5%，不能说表征路线逐项占优。RoboTwin 的 V-JEPA＋Wan 配对，Feature Forcing 将随机场景成功率从主空间的 <strong>20.5 提至 33.0%</strong>，动作块延迟 <strong>427→467 ms</strong>。另有约 2.4 万小时预训练扩展，不能与从头训练小对照混用；部分辅助损失降低并不对应成功率提高。</p>
+<p><strong>值得深入读接口与成本定义。</strong> 代码 MIT，上游视觉编码器各有许可，V-JEPA 2.1 属非商业研究许可；私有大规模预训练混合未发布。Hub 实际列有 16 个权重／接口文件、约 180.7 GB，但不代表全部实验组合已逐一验证可运行。本轮未复跑。轻量替代在小动作预测器上固定数据、主干与输入，比较一个重建空间、一个表征空间及辅助预测，保留域外扰动和真实编码成本；训练损失仅作诊断，不代替闭环验收。</p>
+<h2 id="6-lend-me-your-hands人类视频的收益来自怎样使用数据p0">6. Lend Me Your Hands：人类视频的收益来自怎样使用数据｜P0</h2>
+<p><strong>作者与发布。</strong> Kaiwen Song、Tenghui Wang、Kerui Ren 等，上海人工智能实验室、中科大、上交、浙大等；<strong>9 日提交，10 日公告，预印本及代码／权重／部分标注发布</strong>。<a href="https://arxiv.org/html/2612.15069v1" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://github.com/kevin2000A/LendMeYourHands" target="_blank" rel="noopener noreferrer">代码</a>｜<a href="https://huggingface.co/kevin0002/LendMeYourHands-pretrain" target="_blank" rel="noopener noreferrer">预训练权重</a>。它研究人类第一视角数据的价值究竟来自手部动作、视频、相机处理还是机器人外观转换。</p>
+<p>固定 Wan 视频专家、动作专家与机器人后训练，逐项比较动作坐标系、人体关节监督、video-only、替换人手外观及相机运动条件。逐帧相机坐标保持视觉与动作对齐；人体关节补充监督；PRoPE 把头部相机运动与场景运动拆开。视频和动作联合 flow matching，部署时只预测动作、不生成未来视频。与 WE-Dream、EgoWAM、Open-HumanWAM 等相比，价值主要在受控配方研究。</p>
+<p><strong>作者结果与关键限定。</strong> 17,500 小时人类数据预训练后，LIBERO-Plus 从零训练的 <strong>70.83%→80.99%</strong>，机器人预训练为 <strong>81.64%</strong>；人类数据取得的是机器人预训练“增益”的约 <strong>94%</strong>。RoboTwin 随机场景对应约 <strong>83%</strong>，不是统一 90% 绝对成功率。这里“零机器人数据”只指预训练，后训练仍用机器人示范；放大实验还改变动作损失权重和主相机 masking。尤其应读附录 F.1：video-only 在默认学习率下无收益，降到 <strong>1e-5</strong> 后 LIBERO-Plus 有收益，只是仍比联合训练低 3.2–4.6 点，不能泛化成“纯视频预训练无用”。</p>
+<p><strong>值得精读附录。</strong> MIT 代码及两份各约 <strong>12.42 GB</strong> 的预训练／LIBERO 权重实际可见；数据不是完整 17.5K 小时，公开的是 OpenAoE、Gen-HumanEgo 两部分派生标注，约 <strong>3,153 小时</strong>，需配上游视频并分别遵循许可证。本轮核实到 229 个 Parquet 分片约 47.0 GB，未下载全量。轻量验证先用小子集交叉学习率与动作监督，再加入同等预算的相机条件和 masking 对照，把预训练收益与后训练修补收益分开。</p>
+<h2 id="7-bridge示范输入与动作绑定再训练策略读取上下文p0">7. BRIDGE：示范输入与动作绑定，再训练策略读取上下文｜P0</h2>
+<p><strong>作者与发布。</strong> Taewook Kang、Minjae Lee、Minjae Lee、Jonghyun Choi，首尔大学、Georgia Tech；<strong>9 日提交，10 日公告，预印本</strong>。<a href="https://arxiv.org/html/2612.14355v1" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://twkang43.github.io/projects/bridge" target="_blank" rel="noopener noreferrer">项目</a>。它解决 VLA 接上若干示范后，仍可能只读动作、忽略图像与指令映射的问题。</p>
+<p>DemoBind 让每个示范的动作 token 交叉注意其自身图像与指令，门控残差保留原初始化；DARE 用共享动作头从上下文特征重建示范动作，再与 query 动作损失共同训练。直接动作 token 被排除在重建头读取范围之外，但信息仍可通过上下文注意力传播，目标是学习使用示范。相对 RICL、ReCAP、MimIC，它改变了后训练目标与信息通路；<strong>测试时不更新参数，不代表此前无需训练</strong>。</p>
+<p><strong>作者结果。</strong> GR00T N1.7 上，LIBERO 留出任务平均成功率 <strong>61.5%</strong>，RICL 为 <strong>40.1%</strong>，提升 <strong>21.4 个百分点</strong>；π0.5 对应 35.0% 对 31.4%，增益并不等幅。真机三任务为 <strong>63.2 对 45.5 的平均进度分</strong>，每任务 24 次，不是完整任务成功率。把示范图像置黑，BRIDGE 从 61.5 降至 43.0，而 RICL 保持 40.1；这比注意力热图更直接地支持它使用了视觉上下文。</p>
+<p><strong>值得深入读机制和破坏实验。</strong> 项目明确 <strong>Code Coming Soon</strong>，本轮未确认可用源码、权重和真机原始轨迹。高分仍依赖示范检索、任务分布、上下文长度和已有主干能力；新增通路的部署成本不能只按“推理不做重建”忽略。轻量替代先对一个现成 ICL 策略保留／打乱示范图像、指令、动作与配对，建立模态依赖和错误配对曲线，再决定是否值得新增重建训练。</p>
+<h2 id="8-dataset-as-policy把示范变成接触片段交给编码-agent-组合p1">8. Dataset as Policy：把示范变成接触片段，交给编码 Agent 组合｜P1</h2>
+<p><strong>作者与发布。</strong> Jingliang Li、Daoyuan Zhu、Jindou Jia 等，Sharpa Robotics、南洋理工大学；<strong>9 日提交，10 日公告，预印本与项目展示</strong>。<a href="https://arxiv.org/html/2612.14378v1" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://jingliangli.com/DaP/" target="_blank" rel="noopener noreferrer">项目</a>｜<a href="https://huggingface.co/datasets/Sharpa-Robotics/SharpaDex-v1.0" target="_blank" rel="noopener noreferrer">上游 SharpaDex 数据</a>。它寻找端到端模仿学习之外，复用昂贵灵巧手数据的办法。</p>
+<p>300 小时、59 任务的双 22 自由度手示范按接触变化切分为抓取、操作、释放片段；初末手状态形成兼容图。Agent 选图路径，用视觉调整对象相对位姿、触觉检查实际接触，并为片段间运动和缺失技能补写代码。没有新策略优化目标，关键是分割、可组合约束和闭环适配；相对 Code as Policies，它把接触运动先验显式放进可检索库。</p>
+<p><strong>作者真机结果。</strong> 五种测试情形合计 <strong>40/50 成功</strong>，不带片段的编码 Agent 为 <strong>9/50</strong>，同数据微调 π0.5 为 <strong>0/50</strong>；其中八阶段新任务为 <strong>8/10</strong>，最难的一个新瓶子仅 4/10。程序在正式评测前已在真机生成和修订，所以“无新示范、无策略训练”不等于没有任务开发或试错。另用 50 条验证执行微调 VLA，获得 9/10，属于单个新任务的数据引擎证据。</p>
+<p><strong>值得读接触接口。</strong> 本轮确认论文、项目和上游数据，未确认完整 DaP 控制源码与可重放程序包。图上的手状态兼容也不保证运动可达、安全接触或跨手型迁移；开发时长和重试成本仍需纳入对照。轻量实验先在同一夹爪或同一手型上做二十段接触片段的离线拼接，检查错误兼容边；硬件阶段只做一个新组合任务，固定开发时间并报告所有重试。</p>
+<h2 id="9-steer-s1把做什么操作谁怎样移动做成预训练接口p1">9. Steer-S1：把“做什么、操作谁、怎样移动”做成预训练接口｜P1</h2>
+<p><strong>作者与发布。</strong> Hanyang Yu、Haitao Lin、Qijin She 等，港科大、腾讯 Robotics X、吉林大学；<strong>8 日初始代码／权重发布，9 日提交论文，10 日公告</strong>。<a href="https://arxiv.org/html/2612.15277v1" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://github.com/hanyangyu1021/Steer-S1" target="_blank" rel="noopener noreferrer">代码</a>｜<a href="https://huggingface.co/Hanyangyu/Steer-S1-ckpt" target="_blank" rel="noopener noreferrer">权重</a>。8 日资源此前未入池，本期明确回补。</p>
+<p>6,500 小时 SteerData 将示范配成子任务文字、目标框和 2D 末端轨迹。Wan 视频专家与动作专家联合 flow matching，Guidance Progress Modeling 联合学习动作及未来视觉状态；外部 VLM 给稀疏空间指导，WAM 执行细动作。它与纯文本层级 VLA、直接 VLM 写低层控制的区别，是把可操控接口本身作为预训练能力。</p>
+<p><strong>作者结果。</strong> RoboTwin 清洁／随机场景下，S1 的总平均成功率 <strong>73.0%</strong>，VLM＋S1 为 <strong>80.1%</strong>；随机场景单项 <strong>55.6→69.4%</strong>。RoboDojo 的 <strong>41.67 是进度分，34.24% 才是 SR</strong>，且并非所有子类领先。一个效率对照中 Astra 直接控制与指导式执行为 <strong>179→18.7 分钟／episode</strong>，Terra 为 118→5.3；“最高 22 倍”只适用于相应配置，不能泛化到所有模型。</p>
+<p><strong>值得读接口和规模消融。</strong> MIT 源码具有实际训练／服务／评测结构，Hub 三份 checkpoint 合计约 <strong>74.44 GB</strong>，另列出后训练指导数据；没有据此确认全部 6.5K 小时预训练语料均可重建。VLM 目标框与轨迹质量、原语覆盖及推理成本仍是边界。轻量验证冻结 S1，在少量留出布局比较文字、框、轨迹、两者组合，并加入偏框／错轨迹，检验真实 steerability 和误指导恢复，而不是重训大模型。</p>
+<h2 id="10-hwm-0官方统一世界模型发布进度优势与完成率须分开p1">10. HWM-0：官方统一世界模型发布，进度优势与完成率须分开｜P1</h2>
+<p><strong>作者与发布。</strong> Horizon Robotics World Model Team；地平线 <strong>9 日官方发布</strong>，本轮已能读取技术报告预览版，尚未确认同行评审。<a href="https://horizonrobotics.github.io/HWM/" target="_blank" rel="noopener noreferrer">官方项目</a>｜<a href="https://horizonrobotics.github.io/HWM/assets/hwm-0-technical-report-preview.pdf" target="_blank" rel="noopener noreferrer">技术报告预览</a>｜<a href="https://github.com/HorizonRobotics/HWM" target="_blank" rel="noopener noreferrer">仓库</a>。此前遗漏属于 Retrieval Failure，不能因为尚无 arXiv 条目而跳过。</p>
+<p>系统把具身理解、指令条件视频预测与动作生成分为三阶段；理解特征条件化视频与动作，动作分支读取预测视觉特征，视频分支不读动作 token。跨本体使用共享末端任务空间，缺失动作监督用 mask 处理，视频／动作联合 flow matching。报告版本列约 <strong>108.2K 小时、5.68M episodes</strong>，其中 <strong>98.9K 小时为人类视频</strong>；应使用这一版本数字，而不是把早期媒体的约 107K 混写。路线与 Lend Me Your Hands、Steer-S1 相邻，但加入理解和指令遵循训练，数据组成与协议不同，分数不能直接横排。</p>
+<p><strong>官方结果。</strong> 八项 DROID 设置真机任务，平均进度 <strong>75.75%</strong>，完整成功 <strong>28/80＝35.0%</strong>；GR00T 1.7 为 <strong>30/80＝37.5%</strong>，所以它并非完整成功率最高。Object Sorting 达 72% 进度却没有完整成功；另一个灵巧任务集合为 60 次测试、65% 成功，不能混成同一指标。报告提供多基准、数据规模和指令消融，但均为团队报告，未见独立验证。</p>
+<p><strong>值得读预览报告，复现仍有缺口。</strong> RoboTwin／RoboDojo Hub 条目实际有约 <strong>17.31／24.50 GB</strong> 权重及组件文件；当前 GitHub 仅 README、图和报告，模型卡未声明许可证，不能称为完整可自由复现开源。补充实现与协议仍计划后续修订。轻量验证先固定八任务评分规则，同时记录每阶段进度与终局成功，再比较相同初始状态下不同指令的视频预测和动作；优先检查高进度失败是否源于组合、停止或错误奖励。</p>
+<h2 id="11-robot-daily-exam连续工作十天记忆提升是否通过物理验收p0">11. Robot Daily Exam：连续工作十天，记忆提升是否通过物理验收｜P0</h2>
+<p><strong>作者与发布。</strong> Jiaji Deng、Hao Chen、Yue Wu、Zhaoyang Liu、Bolin Ding，Alibaba Token Foundry、腾讯、国科大；<strong>9 日提交，10 日公告，预印本与 benchmark 发布</strong>。<a href="https://arxiv.org/html/2612.15352v1" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://github.com/tapeo-ai/robot-daily-exam" target="_blank" rel="noopener noreferrer">代码</a>｜<a href="https://hub.harborframework.com/orgs/robot-daily-exam" target="_blank" rel="noopener noreferrer">任务包</a>。六个场所各十个工作日，让机器人处理重复请求、隐藏习惯与人类移动物体造成的状态变化。</p>
+<p>系统区分低层 motors 与提供导航／末端运动辅助的 nav，Agent 只在自己的文件中累积笔记和程序，验证器独立读取物理状态。<strong>每天早上物理场景和对话重置，文件与模拟用户记忆跨天保留</strong>，不是物理世界无重置连续运行十天。没有模型权重学习目标；自改主要来自代码与记忆复用，承接 Voyager／技能库与机器人 Agent harness 的评测问题。</p>
+<p><strong>作者结果。</strong> motors 下 Astra／Sol 的平均物理得分为 <strong>31.7／31.5%</strong>，置信区间明显重叠，不能据 0.2 点差宣称稳定领先；nav 为 44.1／36.0%。跨日记忆消融只覆盖两个模型、两个场所的 nav，报告 Astra ＋2.7 点、DeepSeek ＋13.2 点，不能把 13.2 当全模型通用增益。用户模拟器与物理验收的模型排序相关达 <strong>r＝0.998</strong>，却系统性高估逐项完成：排序一致不代表验收一致。</p>
+<p><strong>值得精读验收与成本。</strong> MIT 仓库有 Harbor 任务示例、评估／校验接口，完整仿真依赖预构建容器；资产另有来源和许可清单。仓库称可 CPU 运行，普通场所需约 16 GB 内存，医院／超市更高；本轮未拉镜像或执行任务。重复场所可能促进特定脚本记忆，尚未证明迁移到新场所。最小实验做单场所三天、保留／清空工作区的配对对照，再增加一天未见布局，检查规则记忆、动作改进和过拟合各占多少。</p>
+<h2 id="12-anthropic-ai-研发报告加速观测增加完全自主-rsi-仍未建立p1">12. Anthropic AI 研发报告：加速观测增加，完全自主 RSI 仍未建立｜P1</h2>
+<p><strong>作者与发布。</strong> Anthropic <strong>10 日官方 AI R&amp;D Risk Update</strong>；配套经济工作论文由 Charles I. Jones、Johannes Hermle、Benjamin F. Jones、Anton Korinek、Christopher Tonetti、Peter McCrory 撰写，Anthropic Institute／Stanford GSB。<a href="https://www.anthropic.com/dec-2026-aird-risk-update" target="_blank" rel="noopener noreferrer">官方研发报告</a>｜<a href="https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf" target="_blank" rel="noopener noreferrer">经济工作论文</a>。它们不是新公开模型，也不是已同行评审的完整自主研发实验。</p>
+<p>研发报告依据内部模型能力趋势、研究者访谈和部分自主贡献，判断内部 Model 7 已跨过公司定义的关键领域自动研发门槛；经济论文把研究投入增长、AI 自动化反馈和“新想法更难发现”组合成动态模型。它们与 RE-Bench、FantasticML、RSI4S 及 HarnessWorld 的联系，在于解释局部实验改进如何转化为整个研发组织的进步，证据尺度并不相同。</p>
+<p><strong>官方观测与模型推演须分开。</strong> 工作论文的指数斜率示例为 <strong>15.3→32.3 点／年</strong>，取自截至 4 日的内部趋势，不等于程序或科研速度普遍翻倍；报告明确认为早期 Slack 调查的平均 <strong>12 倍</strong> 自报加速高估且口径不可靠。经济模型中“69% 的情形在 2028 年底指数超过 300”是参数情景占比，<strong>不是经过校准的现实事件概率</strong>。报告也明确称完全自主贡献目前仍不是总体进展的大部分，尚不能自主构建继任模型。</p>
+<p><strong>值得读归因方法与附录，避免仅读标题。</strong> Model 5–7、内部研发记录和完整反事实不可公开复现，本轮没有独立验证最新内部结论。报告同时披露至少六周推迟下一轮大规模预训练及实验性等待安排，属于公司治理事实，不是能力证明。轻量研究应在两个可冻结验收的小研发任务上，比较无助手、固定助手、可修改 harness 三组，统计全成本与留出任务质量；将代码生成变快、实验吞吐变快和最终有效发现分开。</p>
+<h2 id="spatial-intelligence-frontier-扫描">Spatial Intelligence / Frontier 扫描</h2>
+<p><strong>本轮确有重大官方新增，不能写成“只有 arXiv 更新”。</strong> WorldCal、HWM-0、Anthropic 研发报告已进入重点。空间智能按持久世界、3D／4D、可编辑仿真、重建和定位独立检索，没有以是否包含 robot action 作为入池门槛。</p>
+<ul>
+<li><strong>Black Forest Labs，10 日</strong>：官方宣布收购 mimic，组建机器人部门，并提出完整部署系统及 FLUX world-action 模型的开放权重／API／企业路线。这是组织与部署方向的重要新增；7 月 FLUX-mimic 和既有 Audi／榜单结果不能改写为 10 日新模型结果。另有 <strong>9 日 FLUX 3.1 Video</strong> 参考视频发布，属于生成能力更新，缺少机器人闭环和物理因果验证，本期列观察而未扩写为 Top Paper。<a href="https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics" target="_blank" rel="noopener noreferrer">收购公告</a>｜<a href="https://bfl.ai/blog/flux-3-1-video" target="_blank" rel="noopener noreferrer">视频模型官方发布</a>。</li>
+<li><strong>腾讯 Hy3D PolyGen 3.0，9 日</strong>：官方入口与发布视频展示图片／高模到原生四边形低模、自动部件拆分，最高 6 万面、Flash 最快 15 秒；这是可用资产生产方向的新增，但没有公开训练目标、误差协议和动力学验证，本轮未确认代码或开放权重。轻量验收应比较薄结构、拓扑、碰撞代理与部件关节可用性，不能把美术拓扑等同于物理资产。<a href="https://cloud.tencent.com/act/pro/hy3d" target="_blank" rel="noopener noreferrer">腾讯云官方入口</a>｜<a href="https://www.youtube.com/watch?v=Z3fNaHPbAlo" target="_blank" rel="noopener noreferrer">腾讯官方发布视频</a>。</li>
+<li><strong>World Mechanics，9 日</strong>：官方启动信主张物理世界模型的可解释性，属于研究方向与机构发布，不是已验证的新模型。<strong>Fujitsu，9 日</strong>发布 Kozuchi Physical OS V1.0 集成平台，保留为工作场所世界状态与多机器人协同观察；没有据新闻稿推断可复现的新控制算法。<a href="https://worldmechanics.ai/" target="_blank" rel="noopener noreferrer">World Mechanics</a>｜<a href="https://global.fujitsu/en-global/pr/news/2026/12/09-01" target="_blank" rel="noopener noreferrer">Fujitsu 官方公告</a>。</li>
+<li><strong>高校与其他公司</strong>：MIT <strong>10 日 Meridian</strong> 新闻介绍地面／航空视图定位，保留新闻日期，不据此宣称论文也是当天首发；Aion 连续时间 4D、RobotArena∞ 360、Agentic Progress Estimation、DejaWorld、AMODE、Atom-0.5、Phycoder、Efficient Real-World RL 与 HarnessWorld 均进入候选池。本期优先展开有代表性的控制变量、验收与官方发布，未展开属于 <strong>Selection</strong>。DexWAM 首稿为 6 日，未核到窗口内新增工件，不因 10 日转述而重新标成新稿。<a href="https://news.mit.edu/2026/no-gps-no-problem-1210" target="_blank" rel="noopener noreferrer">MIT 官方新闻</a>。</li>
+</ul>
+<p><strong>固定官方入口核查范围。</strong> 已访问／交叉检索 World Labs、Generalist AI、Physical Intelligence、Google DeepMind／Robotics、NVIDIA Robotics／Cosmos／GR00T、Figure、Skild AI、Field AI、1X、Meta FAIR、Anthropic、Toyota Research Institute，以及 Stanford、Berkeley、MIT、CMU、Princeton；中国入口包括清华 AIR、上海 AI Lab、BAAI／BIGAI、腾讯、百度、小米、Qwen，并扩展到地平线与 Manifold。World Labs 8 日 Atlas 报告、Generalist 8 日 GEN-1.6、Skild 9 日 FlowDPG 已在此前报告展开，本轮未发现需要机械重复的新证据。其余可核实的命名入口未发现强于本期重点的窗口内新增；DeepMind／OpenAI 的生命科学内容不因日期新就强行纳入具身 Top Papers。</p>
+<p><strong>访问与遗漏边界。</strong> PI 直连 429、TRI TLS 受限、Princeton 403；BAAI／百度／腾讯部分页是空壳，Meta 页面可提取信息有限，已用官方项目、论文、资源与索引交叉检查，不能称为完整直连核验。broader web 交叉搜索覆盖 Spatial Intelligence、World Model、Physical AI、Embodied／Robot Foundation Model、Real-to-Sim、3D／4D World Generation、Human-to-Robot、Agent／Self-Evolution。它帮助补回 HWM-0，并核到 PolyGen、BFL 与 WorldCal；检索失败与主动筛掉的候选在本期分开记载。</p>
+<h2 id="今日研究地图">今日研究地图</h2>
+<p>持续参照包括 World Models／Dreamer、JEPA、NeRF／3DGS／VGGT、Open X-Embodiment／DROID、Code as Policies、DAgger、Reflexion／GEPA、RE-Bench。今天的联系是：<strong>真实现象分布 → 可编辑场景与外观 → 控制相关表征 → 人机对齐 → 可用上下文 → 独立验收的持续改进</strong>。各工作只支持其中部分环节，没有一个系统已经证明整条链成立。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题分类</th>
+<th>今日工作与近期趋势</th>
+<th>尚未解决的 gap</th>
+<th>可形成论文的机会</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>物理／运动校准</td>
+<td>WorldCal 将终点、路径和条件分布分开</td>
+<td>低下界可能是弱判别器；编码器决定可见现象</td>
+<td>用已知干预校准检测力，再研究分布分数与策略风险的联系</td>
+</tr>
+<tr>
+<td>生成渲染与 sim-to-real</td>
+<td>RobotDLSS 固定动作只变外观；PolyGen 走向可用拓扑</td>
+<td>视觉改善不自动修复动力学，长时外观仍漂移</td>
+<td>外观／几何／动力学分层控制，测策略排序和真实收益</td>
+</tr>
+<tr>
+<td>持久空间与 real-to-sim</td>
+<td>WorldScape 版本状态；AHa 工具反馈；Aion 连续时间</td>
+<td>内部一致不等于真实，外部几何误差会传递</td>
+<td>对更新冲突、遮挡几何、异步观测做独立真值验收</td>
+</tr>
+<tr>
+<td>WAM 视觉状态</td>
+<td>VR4WAM 比较重建、语义、几何与视频空间</td>
+<td>域内损失与域外成功不一致，编码成本不同</td>
+<td>固定接口／预算，测分布变化与辅助预测的净收益</td>
+</tr>
+<tr>
+<td>人类／机器人数据</td>
+<td>Lend Me Your Hands 与 HWM-0 扩大人类来源</td>
+<td>标注质量、相机、损失权重及后训练相互混杂</td>
+<td>按有效接触和信息覆盖计量数据，报告标签成本与后训练贡献</td>
+</tr>
+<tr>
+<td>ICL 与可指导执行</td>
+<td>BRIDGE 绑定示范；Steer-S1 对齐空间指导</td>
+<td>上下文错误、检索相似度和低层覆盖仍制约泛化</td>
+<td>以配对破坏、错指导和新任务迁移检验实际信息使用</td>
+</tr>
+<tr>
+<td>接触与技能复用</td>
+<td>DaP 将示范转成可组合片段</td>
+<td>符号兼容不保证接触可达，开发预算尚未统一</td>
+<td>比较片段库、策略与 Agent 的接触覆盖及全成本</td>
+</tr>
+<tr>
+<td>Agent／自进化</td>
+<td>RDE 检验跨日文件；Anthropic披露组织加速</td>
+<td>重复任务记忆与迁移不同，内部归因缺反事实</td>
+<td>冻结验收、留出场所、阶段交接和净有效发现评价</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="今日研究机会与轻量验证">今日研究机会与轻量验证</h2>
+<ol>
+<li><strong>终点保持、路径变化的评测负对照。</strong> 从二十条真实轨迹开始，植入路径抖动而保持终点，再独立打乱上下文。测试终点指标、路径判别和任务执行是否给出不同结论，记录样本量与分类器容量曲线。先证实评测能发现已知错误，再评价模型。</li>
+<li><strong>渲染收益是否来自“更像部署场景”。</strong> 固定两场景、同一仿真动作、同一策略训练预算，比较原图、纹理随机化、参考重渲染；增加错误参考条件。先测边界偏移、遮挡与动作变化，再做配对真机验收，独立保留动力学参数。</li>
+<li><strong>人类数据的最低有效监督。</strong> 在小子集中交叉两档学习率、手部动作有／无、相机运动条件有／无；后训练再统一 masking。统计留出动作误差、域外任务收益、标签成本，避免把 17.5K 小时的总量直接当成因果变量。</li>
+<li><strong>ICL 是否真的使用示范映射。</strong> 二十任务各提供正确配对、同任务错配、跨任务图像、错动作四类上下文，固定检索与 token 数。把“看到了相关任务”与“利用输入—动作对应”分开，再测试新增训练目标是否扩大可迁移能力。</li>
+<li><strong>持续改进是否可迁移。</strong> 单场所三天保留／清空工作区，再接一天新布局，用独立状态验收统计旧任务、新任务、误记规则和单位成本成功数。HarnessWorld 的多步候选编辑预测也可作为候选选择器，但先用冻结任务与真实执行验证预测排序，不能只相信它预测的分数。</li>
+</ol>
+<p>上述是待检验的通用研究设计，本轮没有运行这些实验。优先做第 1 或第 4 项；两者无需先重训大模型。</p>
+<h2 id="证据状态与可复现性">证据状态与可复现性</h2>
+<ul>
+<li><strong>论文与验证。</strong> 本期 arXiv 工作按预印本处理，未确认同行评审；HWM-0 是官方预览报告，WorldCal 仍为博客／代码，Anthropic 是内部报告与工作论文。本文明确标注的实验均来自作者／官方；WorldCal 对上游模型是外部评测，不代表本轮复跑，也不是该方法已获独立复现。</li>
+<li><strong>实际资源检查。</strong> 核查了公开仓库文件树、模型卡与 Hub 实际文件：RobotDLSS 有推理代码和约 4.85 GB 组件权重；AHa 有 CLI；Lend 有约 12.42 GB 单份权重和两来源标注；Steer 有三份实际 checkpoint；RDE 有任务与容器接口。HWM 有权重而缺执行代码及明确许可证；BRIDGE 待发；WorldScape 完整运行栈未确认。VR4WAM 有实际权重，须按具体文件和上游许可使用，私有 24K 小时语料未开放。</li>
+<li><strong>本轮执行边界。</strong> 已阅读主要正文、相关实验与附录，并核对资源元数据；未训练模型、运行 GPU 推理、调用付费生成 API、重跑仿真／真机实验或下载大型权重与全量数据。仓库可见、文件可下载、环境可运行、论文结论可复现是四个不同状态。</li>
+<li><strong>后续跟进。</strong> WorldCal 正式论文与未见数据；RobotDLSS 完整训练配方和长序列；WorldScape 延迟／多人／状态真值基准；AHa 有噪几何下的公平工具对照；VR4WAM 扰动类别与总成本；Lend 全混合标注与后训练控制；BRIDGE 源码；DaP 开发预算；Steer 错指导恢复；HWM 执行代码、许可与成功率；RDE 新场所迁移；Anthropic 可外部审核的最新研发证据。</li>
+</ul>
+<p><strong>今天先读 WorldCal，再看 RobotDLSS 的固定数据真机对照。先做一个“终点不变、路径加抖”的负对照，或一组示范错配测试，拿到清楚的失败证据后再决定是否扩大训练。</strong></p></article><nav class="issue-pagination" aria-label="相邻日报"><a class="older" href="../2026-12-10/"><span>← 上一期 · 2026-12-10</span><strong>SimNet++ · Twin-in-the-Loop · TouchCompass</strong></a><span></span></nav><p class="article-end">读到这里，留一个问题给明天。<a href="../../map/">查看持续研究地图 ↗</a></p></div></div></main>
+<footer class="site-footer wrap"><div><strong>Yunhe / 科研日报</strong><p>把每天的发现，留给下一次思考。</p></div><div class="footer-right"><span>以原始来源为依据 · 证据状态见各期正文</span><a href="../../feed.xml">RSS 订阅 ↗</a></div></footer><button class="back-top" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
+</body></html>
