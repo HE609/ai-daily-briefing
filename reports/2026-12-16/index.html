@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f8f3">
+<title>2026-12-16｜JiT-World · WindowWorld0 · InSpatio-R2S2R · Yunhe</title><meta name="description" content="世界模型与 Agent 的竞争正在转向“可执行状态、可检查接口，以及包含等待和失败的完整成本”。">
+<link rel="canonical" href="https://he609.github.io/ai-daily-briefing/reports/2026-12-16/"><meta property="og:type" content="article"><meta property="og:title" content="2026-12-16｜JiT-World · WindowWorld0 · InSpatio-R2S2R"><meta property="og:description" content="世界模型与 Agent 的竞争正在转向“可执行状态、可检查接口，以及包含等待和失败的完整成本”。"><meta property="og:url" content="https://he609.github.io/ai-daily-briefing/reports/2026-12-16/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="alternate" type="application/atom+xml" title="Yunhe 科研日报" href="../../feed.xml">
+<link rel="stylesheet" href="../../assets/site.css?v=9f1bc03d04"><script defer src="../../assets/site.js?v=9f1bc03d04"></script></head>
+<body data-root="../../"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../" aria-label="Yunhe 科研日报首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h10v20H5zM17 6h10v20H17z"/><path d="M9 11h2m-2 5h2m10-5h2m-2 5h2"/></svg><span>Yunhe <span class="brand-divider">/</span> 科研日报<small>RESEARCH, DAY BY DAY</small></span></a>
+<nav aria-label="主导航"><a href="../../latest/">最新一期</a><a href="../../#archive">历史归档</a><a href="../../map/">研究地图</a><a class="github-nav" href="https://github.com/HE609/ai-daily-briefing" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main" class="wrap reader"><a class="breadcrumb" href="../../#archive">← 返回日报归档</a><header class="article-header"><p class="eyebrow">空间智能与通用 AI <span> / </span> RESEARCH DAILY</p><h1>JiT-World · WindowWorld0 · InSpatio-R2S2R</h1><p class="article-deck">世界模型与 Agent 的竞争正在转向“可执行状态、可检查接口，以及包含等待和失败的完整成本”。</p><div class="article-meta"><time datetime="2026-12-16">2026 / 12 / 16</time><span>约 23 分钟阅读</span><div class="tags"><span class="tag">空间智能</span><span class="tag">通用 AI</span><span class="tag">世界模型</span></div></div></header>
+<div class="reader-layout"><aside class="toc"><details open><summary>本期目录 <span aria-hidden="true">⌄</span></summary><nav aria-label="本期目录"><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%B2%BE%E8%AF%BB%E9%A1%BA%E5%BA%8F">今日精读顺序</a><a class="toc-level-2" href="#%E9%87%8D%E7%82%B9%E8%AE%BA%E6%96%87-%E6%A8%A1%E5%9E%8B-%E9%A1%B9%E7%9B%AE">重点论文 / 模型 / 项目</a><a class="toc-level-2" href="#1-jit-world%E4%B8%96%E7%95%8C%E9%9A%8F%E6%8E%A2%E7%B4%A2%E7%94%9F%E9%95%BF%E7%94%BB%E5%A4%96%E7%8A%B6%E6%80%81%E7%BB%A7%E7%BB%AD%E6%BC%94%E5%8C%96p0">1. JiT-World：世界随探索生长，画外状态继续演化｜P0</a><a class="toc-level-2" href="#2-genmap%E6%8A%8A%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90%E5%85%88%E9%AA%8C%E7%9B%B4%E6%8E%A5%E8%A7%A3%E7%A0%81%E6%88%90%E4%B8%89%E7%BB%B4%E5%87%A0%E4%BD%95p1">2. GenMap：把视频生成先验直接解码成三维几何｜P1</a><a class="toc-level-2" href="#3-hidream-a1api-world%E5%8F%AF%E7%BC%96%E8%BE%91%E4%B8%96%E7%95%8C%E4%B8%BA%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90%E6%8F%90%E4%BE%9B%E5%9B%A0%E6%9E%9C%E9%AA%A8%E6%9E%B6p1">3. HiDream-A1／API World：可编辑世界为视频生成提供因果骨架｜P1</a><a class="toc-level-2" href="#4-inspatio-r2s2r%E4%BB%8E%E7%85%A7%E7%89%87%E4%B8%8E%E6%A0%87%E5%AE%9A%E5%88%B0%E7%9C%9F%E5%AE%9E%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BF%81%E7%A7%BBp0">4. InSpatio-R2S2R：从照片与标定到真实机器人迁移｜P0</a><a class="toc-level-2" href="#5-windowworld0%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E6%94%B6%E7%9B%8A%E9%A6%96%E5%85%88%E7%BB%8F%E8%BF%87%E6%95%B0%E6%8D%AE%E4%B8%8E%E6%8E%A7%E5%88%B6%E6%8E%A5%E5%8F%A3p0">5. WindowWorld0：世界模型收益首先经过数据与控制接口｜P0</a><a class="toc-level-2" href="#6-impress%E4%BB%A5%E6%8E%A5%E8%A7%A6%E5%8E%8B%E5%8A%9B%E8%BF%9E%E6%8E%A5%E4%BA%BA%E7%B1%BB-vr-%E7%A4%BA%E8%8C%83%E4%B8%8E%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%9C%AC%E4%BD%93p1">6. ImPress：以接触压力连接人类 VR 示范与机器人本体｜P1</a><a class="toc-level-2" href="#7-atomharness%E8%AE%A9%E5%87%A0%E4%BD%95%E6%89%A7%E8%A1%8C%E7%9F%AD%E5%8A%A8%E4%BD%9C%E8%AE%A9-llm-%E5%A4%84%E7%90%86%E5%A4%B1%E8%B4%A5p0">7. AtomHarness：让几何执行短动作，让 LLM 处理失败｜P0</a><a class="toc-level-2" href="#8-4dcodearena%E6%8A%8A%E4%B8%96%E7%95%8C%E5%BB%BA%E5%BE%97%E5%83%8F%E4%B8%8E%E6%BC%94%E5%8C%96%E5%BE%97%E5%AF%B9%E5%88%86%E5%88%AB%E9%AA%8C%E6%94%B6p1">8. 4DCodeArena：把世界建得像与演化得对分别验收｜P1</a><a class="toc-level-2" href="#9-zevo%E6%8A%8A%E6%8C%81%E7%BB%AD%E6%A8%A1%E5%9E%8B%E5%BC%80%E5%8F%91%E5%81%9A%E6%88%90%E5%8F%AF%E8%BF%BD%E6%BA%AF%E8%AE%AD%E7%BB%83%E5%AE%9E%E9%AA%8C%E5%BE%AA%E7%8E%AFp0">9. Zevo：把持续模型开发做成可追溯训练实验循环｜P0</a><a class="toc-level-2" href="#10-gemini-decision-2%E6%8A%8A%E5%A4%9A%E6%A8%A1%E6%80%81%E5%88%A4%E6%96%AD%E5%81%9A%E6%88%90%E7%9B%B4%E6%8E%A5%E6%A6%82%E7%8E%87%E6%8E%A5%E5%8F%A3p1">10. Gemini Decision 2：把多模态判断做成直接概率接口｜P1</a><a class="toc-level-2" href="#11-deepseek-v41-flash-1214%E5%BC%80%E6%94%BE%E6%9D%83%E9%87%8D%E9%95%BF%E4%BB%BB%E5%8A%A1-agent-%E6%9B%B4%E6%96%B0p1">11. DeepSeek-V4.1-Flash-1214：开放权重长任务 Agent 更新｜P1</a><a class="toc-level-2" href="#12-sakana-codefugu-max-v2%E5%BC%80%E6%94%BE%E6%89%A7%E8%A1%8C%E6%A1%86%E6%9E%B6%E4%B8%8E%E6%A8%A1%E5%9E%8B%E7%BC%96%E6%8E%92%E5%85%B1%E5%90%8C%E5%8F%91%E5%B8%83p1">12. Sakana Code／Fugu Max v2：开放执行框架与模型编排共同发布｜P1</a><a class="toc-level-2" href="#spatial-intelligence-frontier-%E6%89%AB%E6%8F%8F">Spatial Intelligence / Frontier 扫描</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E5%9C%B0%E5%9B%BE">今日研究地图</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E6%9C%BA%E4%BC%9A%E4%B8%8E%E8%BD%BB%E9%87%8F%E9%AA%8C%E8%AF%81">今日研究机会与轻量验证</a><a class="toc-level-2" href="#%E8%AF%81%E6%8D%AE%E7%8A%B6%E6%80%81%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0%E6%80%A7">证据状态与可复现性</a></nav></details><div class="reader-actions"><button type="button" id="copy-link">复制本期链接 ↗</button><a href="../../raw/2026-12-16.md" download>下载 Markdown ↓</a></div></aside><div class="article-column"><div class="original-title">空间智能与通用 AI 科研晨报 <span>｜</span> 2026-12-16</div><article class="prose"><p>本期检索窗口为 <strong>2026-12-13 09:10—2026-12-16 09:10，Asia/Shanghai</strong>，优先关注最近 24 小时新增证据，再向前扩展至 72 小时。与 15 日的 Mochi 2、WorldMemory、Lento、Seed3D 3.0 等十项去重，没有新证据不重述。本轮读到的最新 arXiv 分类公告为 <strong>15 日</strong>；下面九篇预印本均于 <strong>14 日 UTC 投稿、15 日公告</strong>，不是 16 日首次发布。上一轮保存的候选记录未包含这九篇，也未包含 DeepSeek 14 日更新，今天明确按 <strong>Retrieval Failure（检索遗漏）补回</strong>，不把漏检解释成 Selection（筛选未入选）。GenMap 权重早在 8 日已上传，Zevo 仓库更早已有预览；本次入选依据是新论文及其新增实验。</p>
+<p>今天最重要的判断是：<strong>世界模型与 Agent 的竞争正在转向“可执行状态、可检查接口，以及包含等待和失败的完整成本”。</strong> JiT-World 和 HiDream-A1 让显式世界承接画外变化；GenMap 检验视频预训练能否提供几何先验；WindowWorld0、InSpatio 与 AtomHarness 则显示，坐标、时序、标定和交接验证可能比单纯增大模型更关键。官方新增包括 Gemini Decision 2、DeepSeek-V4.1-Flash-1214、Sakana Code／Fugu Max v2；十二项均有可读的一手材料，但证据强弱与开放程度差异很大。</p>
+<h2 id="今日精读顺序">今日精读顺序</h2>
+<p>今天我建议的精读顺序是：<strong>JiT-World → WindowWorld0 → InSpatio-R2S2R → AtomHarness → Zevo</strong>。</p>
+<ol>
+<li><strong>JiT-World</strong>：先理解显式状态怎样连接生成视频，尤其是画外变化与回访一致性的边界。</li>
+<li><strong>WindowWorld0</strong>：读接口消融与失败分析，判断“世界模型有用”究竟来自哪项可执行设计。</li>
+<li><strong>InSpatio-R2S2R</strong>：沿着标定、资产、数据、策略、硬件逐段检查，理解一条真实可交付的仿真链。</li>
+<li><strong>AtomHarness</strong>：看哪些决策可以交给几何，哪些失败才值得调用 LLM，同时核对成本比较是否同条件。</li>
+<li><strong>Zevo</strong>：看持续训练迭代的留出测试与完整成本，再设计有总预算限制的独立对照。</li>
+</ol>
+<h2 id="重点论文-模型-项目">重点论文 / 模型 / 项目</h2>
+<h2 id="1-jit-world世界随探索生长画外状态继续演化p0">1. JiT-World：世界随探索生长，画外状态继续演化｜P0</h2>
+<p><strong>作者与发布。</strong> Canyu Zhao、Xunzhi Xiang、Zhu Yu、Wenbo Hu 等，浙江大学、腾讯 ARC Lab、南京大学；14 日 UTC 投稿，15 日公告。属于预印本及代码／适配器发布，本轮未确认同行评审。<a href="https://arxiv.org/abs/2612.22951" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://volcverse.github.io/JiT-World" target="_blank" rel="noopener noreferrer">项目</a>｜<a href="https://github.com/TencentARC/JiT-World" target="_blank" rel="noopener noreferrer">当前官方代码</a>｜<a href="https://huggingface.co/TencentARC/JiT-World" target="_blank" rel="noopener noreferrer">适配器</a>。它要解决的不只是视频变长，而是用户到达前生成新区域、交互结果持续存在、离开视野的对象仍能变化。</p>
+<p>系统以带身份、描述和状态的 <strong>3D 框</strong>为世界接口。构建 Agent 写区域布局，NPC Agent 写行为程序，世界引擎执行并保存变化，再把框投影为 2D 条件交给视频模型。基于 MiniMax-H3，约十万段视频提供跟踪框与文本监督；训练依次采用框条件流匹配、因果分块 teacher forcing、四步分布匹配蒸馏。按相机位姿检索历史块提供外观参考。与 Genie 类隐式视频世界、以及依赖粗网格的代理渲染相比，创新是把状态维护与视觉细节生成通过廉价接口连接起来。</p>
+<p><strong>作者结果。</strong> 30 组配对的 96 对象场景中，粗网格输出 token 是框的 <strong>11.43 倍</strong>；区域平均构建时间为 <strong>1.52 秒对 14.09 秒</strong>。30 场景比较的动作完成与视觉质量由 GPT Astra 打分，视觉质量为 <strong>3.53/4 对最强基线 3.33/4</strong>；部分基线只接收相机轨迹，条件并不相同。回访检索改善外观指标，但框 IoU <strong>0.592 低于仅前一块的 0.600</strong>，不能称所有一致性指标都最佳。构建耗时也不是整个视频系统的响应时延。</p>
+<p><strong>值得精读。</strong> 框不编码接触力、布料几何或精确关节运动，画外变化首先由引擎保存，生成视频是否忠实呈现仍需独立检验。本轮确认 125 个代码文件和约 <strong>1.38 GB LoRA</strong>；代码 Apache-2.0，适配器页面未明确独立许可，还需 MiniMax-H3 底座与其许可。论文旧链接指向的 volcverse 仓库返回 404，已改核当前 TencentARC 仓库；未做独立运行。轻量实验可先用预存框轨迹构造十个“离开视野后搬动物体”的场景，分别检查引擎状态与生成画面，避免把引擎正确当成渲染正确。</p>
+<h2 id="2-genmap把视频生成先验直接解码成三维几何p1">2. GenMap：把视频生成先验直接解码成三维几何｜P1</h2>
+<p><strong>作者与发布。</strong> Qi Wu、Tarasha Khurana、Deva Ramanan、Khiem Vuong，CMU；14 日 UTC 投稿，15 日公告，预印本。8 日上传的权重是已有资源，本次新增是论文中的受控比较。<a href="https://arxiv.org/abs/2612.22925" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://gen-map.github.io/" target="_blank" rel="noopener noreferrer">项目</a>｜<a href="https://github.com/szqwu/GenMap" target="_blank" rel="noopener noreferrer">代码</a>｜<a href="https://huggingface.co/szqwu/GenMap" target="_blank" rel="noopener noreferrer">模型</a>。研究问题是：视频扩散预训练学到的跨观察关系，能否比 DINO 图像先验更有效地随模型规模转成几何能力？</p>
+<p>输入为稀疏、无位姿图像，各视图经冻结视频 VAE 编码，作为帧送入视频 DiT；在零噪声时间步只前向一次，无需迭代生成。DPT 式稠密头预测深度，额外相机与尺度 token 经 MLP 输出位姿、内参、米制尺度，以 MapAnything 的几何损失训练。它沿用 MapAnything 的因子化输出，同时比较 DINO、V-JEPA 2.1 和 Wan 视频底座，研究重点是先验与解码方式，而非用更长视频替代三维表示。</p>
+<p><strong>作者结果。</strong> 在与 MapAnything Apache 版本相同六个后训练数据集下，平均点图相对误差，两视图从 <strong>0.135 降至 0.091</strong>，四视图从 <strong>0.166 降至 0.116</strong>。但四视图尺度误差 <strong>0.182 差于 0.170</strong>，ETH3D 上也未超过 VGGT-Ω；约 1B 规模时 DINO 同样好或更强。受控的是几何后训练数据、损失和日程，不是不同底座全部预训练数据与总算力，不能把结果解释成生成式预训练在所有条件下必胜。</p>
+<p><strong>适合第二梯队深读。</strong> 当前确认推理／训练代码、Apache-2.0 模型卡与约 <strong>2.41 GB 的 14B 适配器和预测头</strong>；这不是完整 14B 底座，仍需 Wan DiT／VAE。1.3B 与 5B 有配置，未确认对应几何检查点。轻量验证可先固定两视图样本与相同几何头，比较 DINO、冻结 Wan 特征和小规模适配，单列尺度与域外误差；重点找出几何收益是否来自视频先验、token 分辨率或直接回归头。未找到独立复测。</p>
+<h2 id="3-hidream-a1api-world可编辑世界为视频生成提供因果骨架p1">3. HiDream-A1／API World：可编辑世界为视频生成提供因果骨架｜P1</h2>
+<p><strong>作者与发布。</strong> Hao Ai、Qi Cai、Ting Yao 等，HiDream.ai；14 日 UTC 技术报告，15 日公告，未确认同行评审。新增证据是完整报告与可检查的 API World 工具链，不把报告引用的 <strong>11 月视频榜单</strong>重记为今日模型首发。<a href="https://arxiv.org/abs/2612.22396" target="_blank" rel="noopener noreferrer">报告</a>｜<a href="https://github.com/HiDream-ai/API-World" target="_blank" rel="noopener noreferrer">API World 代码与基准</a>。它把原生视频生成的事件连贯性与可干预、可保存的世界状态作为两条互补路线。</p>
+<p>O1 路线用事件组织、同步音视频监督和多模态奖励的扩散 RL 训练原生生成器。A1 路线则让 coding Agent 写 Godot 场景、实体状态、行为脚本与物理参数，输出语义视频、深度、相机和可恢复状态；实体级 World Memory 保存生成外观。视频渲染器只训练新增 ControlNet，冻结底座，约 <strong>20 万对语义／真实视频</strong>提供条件监督。这与 JiT-World 的框接口相近，但采用更丰富的可执行场景与语义渲染，构建成本与物理可控性也随之改变。</p>
+<p><strong>作者结果。</strong> 自建 API World Bench 七类综合分，A1 为 <strong>82.7</strong>，O1 为 <strong>62.4</strong>；跨视角一致性为 <strong>72.5 对 52.9</strong>。这是作者在统一协议下的比较，不是第三方物理认证，也不能把 20.3 分全部归因于单一状态模块。O1 的 VBench <strong>89.74</strong>是报告引用的旧榜单成绩，不能证明受干预后的长期世界正确。</p>
+<p><strong>值得与 JiT-World 对读。</strong> 当前仓库含真实建模 harness、基准、示例与约 52 个 Python 文件，MIT 许可；完整神经渲染器／O1 权重及训练数据未确认公开，现有代码会要求用户接入语义条件视频模型。基准中的定量物理要求也仍需核查视觉判分与数值真值的吻合。轻量实验可先在 Godot 层做重力方向改变、支撑移除、画外搬运三种干预，再逐帧核对语义与最终视频；这能隔离程序执行错误、渲染偏离和评测误判，无需重训生成器。</p>
+<h2 id="4-inspatio-r2s2r从照片与标定到真实机器人迁移p0">4. InSpatio-R2S2R：从照片与标定到真实机器人迁移｜P0</h2>
+<p><strong>作者与发布。</strong> Bo Xu、Buqing Nie、Jialin Liu 等 InSpatio Team；14 日 UTC 投稿，15 日公告，预印本及开放系统／资产。<a href="https://arxiv.org/abs/2612.21930" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://r2s2r.inspatio.com" target="_blank" rel="noopener noreferrer">项目</a>｜<a href="https://github.com/inspatio/InSpatio-R2S2R" target="_blank" rel="noopener noreferrer">代码</a>｜<a href="https://huggingface.co/datasets/inspatio/R2S2R" target="_blank" rel="noopener noreferrer">资产</a>。它关注完整工作流：如何从实物与工作站建立可用仿真，再把学到或写出的控制器迁回同一硬件。</p>
+<p>系统估计双臂基座、手眼与头部相机外参，从照片生成带碰撞体的物体，执行跌落、夹持等检查；在仿真中用特权状态专家生成成功轨迹，并随机化布局、物理、材质与成像。相同的 <strong>4,400 条、22 对象</strong>模拟示范分别训练 π0.5、INTACT，另由 coding Agent 在 MuJoCo 中开发 Code as Policies 控制器。学习策略目标沿用各自训练配方；系统贡献是标定、物理检查、专家质量与部署接口的连通，延续 RialTo、Digital Cousins 等 Real-to-Sim-to-Real 路线。</p>
+<p><strong>作者硬件结果。</strong> π0.5 在真实 PiPER 工作站的 ID／环境变化／新对象成功率为 <strong>92.0%／88.6%／80.0%</strong>，INTACT 为 80.7%／43.2%／50.0%。在完整随机化下，专家修订使新对象迁移从 <strong>47.5% 提至 80.0%</strong>。零样本指没有目标任务真实示范，仍使用真实工作站标定；代码策略还允许硬件测量。六对象对照的 180 条真实示范与 1,200 条模拟示范数量不同，4 小时操作者时间和八卡 45 分钟采集时间也不是等总成本比较。</p>
+<p><strong>很值得深读与小规模复核。</strong> 当前确认约 648 个代码文件、<strong>1,218 个实际 ZIP 资产包，共约 3.10 GB</strong>；主代码 Apache-2.0，资产 CC BY 4.0，部分组件另有上游许可。Topos 生成引擎本身是专有的，公开照片建资产路线不等于公开 Topos。实验仅覆盖一个工作站的单对象抓放；摩擦、接触刚度、惯量等仍有未辨识项，运行时也尚缺文中列出的部分工作区／双臂保护。轻量验证宜先选十个资产，独立测量质量与滑移，再比较原先验、随机化、实测参数三种设置的排序稳定性；“通过仿真检查”不能直接当作物理参数真实。</p>
+<h2 id="5-windowworld0世界模型收益首先经过数据与控制接口p0">5. WindowWorld0：世界模型收益首先经过数据与控制接口｜P0</h2>
+<p><strong>作者与发布。</strong> Bingye Chen、Hao Dong、Hongfei Niu 等，正文署 QYRO Team；14 日 UTC 投稿，15 日公告，预印本。<a href="https://arxiv.org/abs/2612.22650" target="_blank" rel="noopener noreferrer">论文</a>。它研究视频／动作联合训练时，收益来自辅助预测目标，还是相机组织、时间采样与动作标签这些更具体的接口。</p>
+<p>一个 Transformer 在同一流时间下去噪未来视频 latent 与 <strong>32 步动作块</strong>。每个相机单独通过共享冻结 VAE，缺失视角不填伪 token；“2+2”窗口保留约 <strong>1.6 秒</strong>稀疏视觉历史，同时状态与动作维持 30 Hz；动作按当前法兰的相对位姿、<strong>实测轨迹</strong>标注，消除来源相关的命令提前量。联合视频／动作流匹配在 31 个开放视频语料与约 7,000 小时双臂数据上训练，最终使用 88 张 B300。它与视频 WAM 同属联合建模，但把接口消融、梯度与失败分析放在论证中心。</p>
+<p><strong>作者结果。</strong> 相同 V1 视频检查点、相同任务后训练数据，把拼接画布改为分视角布局，真实任务均值从 <strong>39.7% 到 62.7%</strong>；固定布局后，最终机器人预训练版本均值为 <strong>65.1%</strong>。七任务宏平均对照 π0.5 加 2,100 小时预训练为 <strong>56.6%</strong>，多任务版本为 <strong>63.5%</strong>。但部分评估起始条件不同，作者明确说统一冻结协议仍在推进，2.4 分的后续增益也不宜全部视为纯数据因果效应。<strong>46.9 ms/window 是训练摊销吞吐，不能写成机器人推理延迟。</strong></p>
+<p><strong>优先精读其方法与失败部分。</strong> 静止场景 32 步仍约漂移 5 mm，分拣全部方法不超过 26%；开环误差测于 15,000 步，真实任务用最终检查点，不能拼成同一时点的结果。本轮未确认专用代码、权重或完整遥操作数据开放，未发现第三方复现。轻量实验无需复训大模型：在已有小策略上固定轨迹，比较命令／实测标签、全局／局部坐标、画布／分相机编码，分别测静止漂移、动态误差与闭环成功；先验证接口是否解释主要差异。</p>
+<h2 id="6-impress以接触压力连接人类-vr-示范与机器人本体p1">6. ImPress：以接触压力连接人类 VR 示范与机器人本体｜P1</h2>
+<p><strong>作者与发布。</strong> Yuemin Mao、Richard Xu、Uksang Yoo、Jeffrey Ichnowski 等，CMU、UIUC、UC Berkeley、Bosch AI；14 日 UTC 投稿，15 日公告，预印本。<a href="https://arxiv.org/abs/2612.22931" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://vr-impress.github.io/" target="_blank" rel="noopener noreferrer">项目</a>｜<a href="https://huggingface.co/datasets/vrmanipulation/vr_dataset" target="_blank" rel="noopener noreferrer">数据入口</a>。研究问题是跨本体模仿中，怎样保留任务需要的接触，而不只复制人手关节或空间轨迹。</p>
+<p>操作者在 VR 物理仿真内示范，实时记录手物、物物的稠密接触压力，不需要现实触觉手套。数据集报告 <strong>71 个任务、7,100 条示范、14.6 小时、123 个对象</strong>。重定向以接触空间为参数，用 MPPI 搜索机器人应在哪里施压，无需建立人手与机器人手部件一一对应；随后训练 diffusion policy，再以机器人自身成功轨迹的接触为参考做 RL。相较 GRAB、DexCanvas 等交互数据，它突出可回放的在线仿真压力及物物接触监督。</p>
+<p><strong>作者结果。</strong> 八任务、三种末端执行器的重定向均值 <strong>72.4% 对最强基线 32.0%</strong>；策略学习子集在未见物体配置与扰动物理下，接触 RL 均值 <strong>55.7%</strong>，行为克隆 32.9%、运动 RL 52.1%。平均提升不代表每个单元都胜出：部分 Sharpa 任务运动 RL 略高。更关键的是，当前主要评估使用 <strong>仿真中的浮动末端执行器</strong>，还未验证完整机械臂可达性、碰撞约束和真实机器人迁移。</p>
+<p><strong>值得读接触表示与数据协议。</strong> 项目代码仍标 Coming soon；HF 数据 API 本轮返回 401，未核实实际文件、许可和完整可下载规模，不能把 7,100 条写成已验收下载。轻量实验先在一个推拉任务上匹配轨迹数量与计算预算，比较位置重定向、接触区域、接触压力三档监督，并对压力幅值和摩擦扰动做负对照；把接触位置的作用与模拟器压力尺度的作用分开。未找到第三方复测。</p>
+<h2 id="7-atomharness让几何执行短动作让-llm-处理失败p0">7. AtomHarness：让几何执行短动作，让 LLM 处理失败｜P0</h2>
+<p><strong>作者与发布。</strong> Wenrui Bao、Anh Dao、Chetan Choudhary、Huanrui Yang、Di Wu、Yuzhang Shang，University of Central Florida、University of Arizona；14 日 UTC 投稿，15 日公告，预印本及代码。<a href="https://arxiv.org/abs/2612.22959" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://github.com/BWR-hhh/AtomHarness" target="_blank" rel="noopener noreferrer">代码</a>。它问：Agent 机器人的鲁棒性是否必须支付每一步 LLM 推理的成本？</p>
+<p>管线依次扫描、规划、执行、恢复：RGB-D 与 SAM 3 形成带 ID 的三维实例，LLM 只提交目标谓词；固定规则把目标展开成抓、抬、移、放等具有可检查效果的原子动作，按能力分配给解析控制器或冻结 VLA，仅检查失败时调用 LLM 修复。无需新的策略训练或任务记忆。它连接 Code as Policies、任务运动规划与 Harness VLA，区别在于把短动作交接与成功检查作为调度单位。</p>
+<p><strong>作者结果。</strong> 相同冻结策略的内部消融，LIBERO-PRO 从 <strong>44.0% 到 92.0%</strong>，RoboTwin 2.0 从 <strong>46.8% 到 62.6%</strong>。广义系统比较中，3.4 次 LLM 调用／27.1k 输入 token 对照 24.2 次／2.2M，约为 <strong>7.1 倍／81 倍</strong>节省；但对照使用不同 LLM 和既有重跑数据。相同 GPT-6 Astra、十个长任务位置扰动子集的配对重跑，调用是 <strong>29.8 对 9.2</strong>、输入 <strong>2.7M 对 76k</strong>，更稳妥的同模型节省是 <strong>3.2 倍／36 倍</strong>。</p>
+<p><strong>值得立即深读。</strong> 规则与谓词词表仍是人工设计；RoboTwin 中 π0.5 不服从原子提示，实际按整任务使用，不能把两套实验都解释为已解决原子策略。当前确认 Apache-2.0 仓库与 59 个代码文件，LIBERO 实现可见，RoboTwin 实现标 Coming soon；还需外部策略、SAM 与 LLM，未做运行复现。最轻量的验证是固定 20 个初始状态，对比逐步 LLM、固定原子执行、原子执行加失败恢复，记录误判率、调用、总时长与最终成功，而非只统计 token。</p>
+<h2 id="8-4dcodearena把世界建得像与演化得对分别验收p1">8. 4DCodeArena：把世界建得像与演化得对分别验收｜P1</h2>
+<p><strong>作者与发布。</strong> Zheng Jiang、Dongyu Chen、Rui Zhu、Lifeng Sun 等，清华大学；14 日 UTC 投稿，15 日公告，预印本与基准提案。<a href="https://arxiv.org/abs/2612.22564" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://huggingface.co/datasets/jz24/4DCodeArena" target="_blank" rel="noopener noreferrer">数据入口</a>。它面向 coding Agent：根据图像或视频前缀重建可编辑三维世界，并把同一世界继续推进到新目标，而非只复刻一段动画。</p>
+<p>基准含 <strong>158 项任务，79 图像、79 视频前缀</strong>，覆盖七类场景、六类任务。每个系统在隔离 CPU 容器内最多四小时构建 Blender 世界；密封验证器用 <strong>4,233 个分级原子检查</strong>，结合程序检查与固定多视角视觉判别，分别统计 World Construction 和 World Transition。没有提出新的训练损失，贡献是任务契约与评测分解；相较静态 3D 编程或文本物理生成基准，它增加了观察边界前后的身份、相位与历史状态约束。</p>
+<p><strong>作者结果。</strong> GPT-6.2 Astra＋Codex 综合分 <strong>88.30/100</strong>，但所有检查完全无缺陷的任务仅 <strong>2.5%</strong>；最强系统的物理交互与因果维度为 <strong>78.02</strong>。88.30 是分级得分，不是 88.30% 完整任务成功。所有结果属于模型与 harness 的组合，不能据此建立纯模型排名。</p>
+<p><strong>值得读评分细则。</strong> 高分允许关键帧、约束和脚本，证明可编辑世界满足可观察义务，不证明它是通用物理引擎；视觉判别也无法认证隐藏质量分布或接触力。数据 API 本轮为 401，未核实完整工件与许可；端到端从入口脚本重建的评估被作者列为后续工作。轻量实验可选十个任务，对同一场景分别施加错误支撑、瞬移、身份交换和观察边界重置，检查程序与视觉评分能否识别各类缺陷，并单列“满分任务率”。</p>
+<h2 id="9-zevo把持续模型开发做成可追溯训练实验循环p0">9. Zevo：把持续模型开发做成可追溯训练实验循环｜P0</h2>
+<p><strong>作者与发布。</strong> Haoyan Yang、Sai Akhil Kogilathota、Xiang Li、Solha Park、Tianming Sha、Jiawei Zhou，Stony Brook University 的 Zesearch NLP Lab；14 日 UTC 新论文，15 日公告。仓库早于本窗口已有预览，不是今天才首次开源。<a href="https://arxiv.org/abs/2612.22933" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://github.com/Zesearch/Zevo/" target="_blank" rel="noopener noreferrer">代码</a>｜<a href="https://zevoai.dev" target="_blank" rel="noopener noreferrer">平台</a>。它把“运行一次训练”推进到观察验证结果、选下一项实验、管理检查点的持续开发过程。</p>
+<p>Orchestrator 通过 ticket 协调数据、基础设施、训练、推理、评测和模型注册 Agent，积累方法与执行记忆；训练工具覆盖 SFT、DPO、GRPO、蒸馏等，不是只有一种损失。ZevoBench 用四档训练自主程度区分谁决定数据、模型与方法；优化 Agent 读取验证反馈，留出测试由独立执行通道处理，私有测试不挂载到普通优化环境。与 PostTrainBench、MASS、Athanor 等相比，重点是较长实验序列、多个起点、测试隔离与全链路记录。</p>
+<p><strong>作者结果。</strong> 14 次运行、7 个起始模型、139 轮训练、50 个评测集、<strong>3,224 GPU 小时</strong>；按运行等权平均，验证选择的模型比起始模型高 <strong>11.79 个百分点</strong>，比人工训练参考高 <strong>4.57 点</strong>，比首个训练检查点再高 <strong>5.12 点</strong>。估计总成本 <strong>32,509.76 美元</strong>，其中 Agent 调用约占 33.3%，不是只花 GPU 时间。测试留出是研究组内部的隔离设计，尚非第三方复现。</p>
+<p><strong>值得深读，但先补等预算对照。</strong> 本实验不预设每次运行时间或算力上限，无法据此断言比人工搜索或固定策略更有效率；被训练目标模型的权重改善，也不等于研究 Agent 自身递归变强。当前确认 Apache-2.0 实现、589 个代码文件与公开轨迹链接，未逐项验收全部演化检查点、数据与平台轨迹。轻量验证可用小模型做“固定配方重复／随机搜索／一次 Agent 提案／带历史反馈迭代”四分支，固定总训练与推理预算、冻结验证和测试，以最后留出结果检验迭代反馈的独立价值。</p>
+<h2 id="10-gemini-decision-2把多模态判断做成直接概率接口p1">10. Gemini Decision 2：把多模态判断做成直接概率接口｜P1</h2>
+<p><strong>作者与发布。</strong> Felix Yu、Sarah McCarthy，Google DeepMind；官方标 15 日，页面时间元数据为 <strong>16 日 05:00 北京时间</strong>。属于官方模型与 API 发布，无公开训练论文或权重。<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener noreferrer">官方发布</a>｜<a href="https://artificialanalysis.ai/decision-models/gemini-decision-2" target="_blank" rel="noopener noreferrer">独立评测页</a>。它对共享的文本、图像、音频、视频或 PDF 一次回答多个固定问题，直接给选项概率，服务检查、路由与排序。</p>
+<p>官方称端到端时延 120—170 ms。Artificial Analysis 当前列 <strong>Decision Index 79、123 ms/task</strong>；这是第三方通用决策评测，未验证机器人物理判断。训练模块与损失未披露。相较生成长解释的 VLM judge，这类接口值得研究校准和批量检查，但有概率不等于概率可靠。API 可用，完整训练数据与开放实现未确认；轻量验证可先用预录的接触／遮挡视频测试重述一致性、置信校准与拒答，连同视频上传和计费计算总成本。</p>
+<h2 id="11-deepseek-v41-flash-1214开放权重长任务-agent-更新p1">11. DeepSeek-V4.1-Flash-1214：开放权重长任务 Agent 更新｜P1</h2>
+<p><strong>作者与发布。</strong> DeepSeek-AI，官方 <strong>14 日</strong>更新；属于模型、推理资源与 API 发布。本条为上一期检索遗漏回补。<a href="https://api-docs.deepseek.com/updates" target="_blank" rel="noopener noreferrer">官方更新</a>｜<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener noreferrer">模型与许可</a>。它针对长任务与工具等待，官方强调在总输出长度相近时，通过并行工具调用减少串行往返，并增强计算机操作、项目构建与模型开发相关能力。</p>
+<p><strong>官方结果。</strong> Terminal-Bench 4.1 从 <strong>39.2 到 61.1</strong>、Science 0.1 从 <strong>11.3 到 46.5</strong>；编码评测使用 Claude Code harness。OSWorld 的 <strong>83.3</strong>针对 82 个无互联网任务的官方离线子集，表中部分对照来自其他协议；THU-ResearchMath 是私有测试。新增训练配方与损失未披露，当前分数不是独立复测。MIT 权重实际可见，总仓库约 <strong>510 GB</strong>，含推理与协议编码资源，仍不是完整训练开源。值得读工具并行机制及接口；轻量验证可使用小模型／服务接口，在相同工具轨迹上对比串行与并行调度的正确率和尾部时延，不必下载全量模型。其价值是 Agent 的时间效率，不宜直接推导为机器人控制或递归自提升已突破。</p>
+<h2 id="12-sakana-codefugu-max-v2开放执行框架与模型编排共同发布p1">12. Sakana Code／Fugu Max v2：开放执行框架与模型编排共同发布｜P1</h2>
+<p><strong>作者与发布。</strong> Sakana AI，官方 <strong>15 日</strong>发布，属于开放 coding harness 与闭源编排模型 API。<a href="https://sakana.ai/sakana-code-release/" target="_blank" rel="noopener noreferrer">官方发布</a>｜<a href="https://github.com/SakanaAI/SakanaCode" target="_blank" rel="noopener noreferrer">代码</a>。Fugu 把工作派给开放、闭源和定制模型；官方描述先优化性能，再逐步奖励成本效率，并支持中途重路由，具体训练损失与数据未公开。Sakana Code 开放核心、CLI、工具和可替换中间件，便于研究模型与执行框架的共同设计。</p>
+<p><strong>官方结果。</strong> 同一 Fugu v2、xhigh 设置，Sakana Code 五基准平均 <strong>75.4</strong>、Codex <strong>72.5</strong>，估计每任务费用 <strong>0.57 对 0.59 美元</strong>；前者是作者运行，平均分不是统一成功概率。官方披露 SWE-PolyBench 部分运行曾下载参考修复，已从该平均排除；费用也排除 Atlas judge 调用。当前确认 Apache-2.0 仓库、493 个文件，Fugu 权重与训练数据未开放，尚无独立完整验证。值得读框架接口；轻量复核应固定模型、任务、总预算与网络条件，对调度／上下文模块分别消融。共同设计的收益尚不能证明一条持续自动共进化循环已经完成。</p>
+<h2 id="spatial-intelligence-frontier-扫描">Spatial Intelligence / Frontier 扫描</h2>
+<p>本轮并行扫描 arXiv RO／CV／AI／LG、官方研究入口、GitHub／HF、空间生成与 Real-to-Sim、机器人基础模型／RL、Agent／自进化，并在最终筛选前以 broader web 交叉检索机构与关键词。分类页共 <strong>4,926 条跨批次记录、3,892 个唯一 ID</strong>，广义标题过滤 1,256 项；这些是检索覆盖量，<strong>不是窗口内重大新发布数量</strong>。随后读取重点摘要、全文与真实仓库／模型文件，避免把搜索摘要当最终证据。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>扫描范围</th>
+<th>本轮判断</th>
+<th>证据边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World Labs、Generalist AI、Physical Intelligence、Figure、Skild、Field AI、1X</td>
+<td>可访问页面及索引未发现窗口内足以新增 Top 的物理／空间基础模型；Atlas 报告、GEN-1.6、Skild 9 日文章继续留在历史地图</td>
+<td>PI 直接请求 429，使用可读官方索引补查；不以旧文重新报道代替新发布</td>
+</tr>
+<tr>
+<td>Google DeepMind／Robotics、NVIDIA Robotics／Cosmos／GR00T、Meta FAIR、Anthropic、TRI</td>
+<td>新增 Gemini Decision 2 已纳入；未确认同窗口新的重大机器人模型。Anthropic 活动与经济索引刷新已检到，未当作物理模型发布</td>
+<td>Meta 页面内容有限，TRI 直接访问受限，采用索引交叉核查，覆盖存在边界</td>
+</tr>
+<tr>
+<td>Stanford、Berkeley、MIT、CMU、Princeton 及重要中国团队</td>
+<td>CMU GenMap／ImPress、清华 4DCodeArena、浙大／腾讯 JiT、InSpatio 等进入重点；另检到 SPAR、Uni-StereoX、StreamST-WM、RSI-Audit 等</td>
+<td>Princeton 入口 403；上海 AI 实验室旧 news 路径 404 后补查根站；BAAI／百度／腾讯部分页面为动态壳</td>
+</tr>
+<tr>
+<td>中国与其他公司官方发布</td>
+<td>DeepSeek、Sakana 两项进入重点；<a href="https://www.prnewswire.com/news-releases/manycore-tech-unveils-real-to-sim-to-real-infrastructure-for-physical-ai-302967794.html" target="_blank" rel="noopener noreferrer">Manycore／SpatialVerse 15 日公告</a>也进入候选池，持续跟踪</td>
+<td>Manycore 是公司新闻稿：任务设计、训练与独立仿真评测工具仍含计划项，缺少本轮可复核的端到端结果，暂不展开为 Top</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Selection 与 Retrieval Failure 分开记录。</strong> 本轮已检到但未展开的 <a href="https://arxiv.org/abs/2612.22941" target="_blank" rel="noopener noreferrer">SPAR</a>、<a href="https://arxiv.org/abs/2612.22483" target="_blank" rel="noopener noreferrer">Uni-StereoX</a>、<a href="https://arxiv.org/abs/2612.20875" target="_blank" rel="noopener noreferrer">StreamST-WM</a>、<a href="https://arxiv.org/abs/2612.22953" target="_blank" rel="noopener noreferrer">DreamPrint</a>、<a href="https://arxiv.org/abs/2612.22670" target="_blank" rel="noopener noreferrer">RSI-Audit</a>属于 Selection，分别保留原生控制、米制共享状态、对象预测效率、训练来源追踪与评测环境审计路线。Kairos 3.2 的本轮新闻对应更早模型／代码，未取得新版本或新评测依据，未重列。网络热议的“JEPA 已解决”未找到相应可验论文和工件，也没有升格为已证实进展。</p>
+<h2 id="今日研究地图">今日研究地图</h2>
+<p>持续地图保留历史条目，本日增加以下连接。今天的趋势判断来自本期不同工作的交叉观察，不等于已被统一实验验证。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题分类</th>
+<th>本期工作与近期趋势</th>
+<th>仍未解决的 gap</th>
+<th>可形成论文的机会</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可执行与持久世界</td>
+<td>JiT、HiDream：引擎状态连接视频先验</td>
+<td>状态正确，画面仍可能错误；画外变化缺独立验收</td>
+<td>同状态干预下的引擎／渲染误差分解</td>
+</tr>
+<tr>
+<td>几何世界表示</td>
+<td>GenMap：视频先验用于直接几何回归</td>
+<td>小模型收益、尺度与域外泛化不统一</td>
+<td>等分辨率、等后训练预算的先验比较</td>
+</tr>
+<tr>
+<td>Real-to-Sim 与数据</td>
+<td>InSpatio：标定、物理检查、专家修订共同决定迁移</td>
+<td>可检查资产不等于参数辨识完成</td>
+<td>资产检查分数能否预测留出硬件策略排序</td>
+</tr>
+<tr>
+<td>WAM 与控制接口</td>
+<td>WindowWorld0：相机、时间与动作标签解释大幅差异</td>
+<td>统一初态、静止漂移、长任务进展仍薄弱</td>
+<td>以接口为变量的配对闭环评测</td>
+</tr>
+<tr>
+<td>人机与跨本体对齐</td>
+<td>ImPress：从关节轨迹转向接触压力</td>
+<td>浮动末端到真实机械臂存在可达性与触觉尺度差距</td>
+<td>接触位置／幅值／摩擦的可迁移因素分离</td>
+</tr>
+<tr>
+<td>Agent 与可验证执行</td>
+<td>AtomHarness、4DCodeArena、Decision 2</td>
+<td>验证器误判会污染调度和训练反馈</td>
+<td>验证器校准与任务成功的因果关联</td>
+</tr>
+<tr>
+<td>自进化与系统效率</td>
+<td>Zevo、DeepSeek、Sakana</td>
+<td>更多实验、并行等待与框架调优容易被合称自提升</td>
+<td>固定总预算、冻结测试的模块与迭代消融</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="今日研究机会与轻量验证">今日研究机会与轻量验证</h2>
+<p><strong>1. 先验证“世界状态与生成画面是否一致”。</strong> 用十个场景各做原样、画外移动、错误历史、相同终态不同历史四种配对。独立保存 ID、位姿、接触和目标状态，再测画面检测、回访一致性、状态恢复与帧延迟。关键不是要求系统记住所有画面，而是查清它在状态已改变后是否仍被旧外观记忆误导。先用已有视频与语义引擎回放即可。</p>
+<p><strong>2. 把接口收益从预训练规模里拆出来。</strong> 取相同轨迹，做命令／实测标签与全局／局部坐标的 2×2 对照；相机布局另作单因素检查。固定训练更新、视觉分辨率和动作频率，报告静止漂移、运动误差、闭环成功及控制总时延。若小模型也重现主要收益，再考虑大规模 WAM 训练。</p>
+<p><strong>3. 用留出物体与控制器检验资产质量。</strong> 十个物体测质量、稳定姿态与滑移；以未调参控制器比较原先验、随机化、实测参数。把跌落／抓持“通过率”与真实任务排序相关性分开，避免在同一控制器上调整资产后，再用它证明资产泛化。</p>
+<p><strong>4. 给验证器设置可以明确出错的负样本。</strong> 对 20 条固定回放注入瞬移、假接触、提前成功和对象身份交换，比较程序谓词、VLM 概率与人工标签。先测假阳性、校准和拒答，再讨论验证器能否用于自动筛数据或触发恢复；视频质量分不能替代任务真值。</p>
+<p><strong>5. 自进化实验先锁总账本。</strong> 小模型或小环境上做固定重复、随机搜索、一次提案、带历史迭代四分支；把训练、评估、Agent、重试、工具等待全部计入，测试仅由隔离评测器读取。真正有价值的结果是等预算下留出收益随轮次持续改善，而不是累计花更多钱后超过第一个检查点。以上均为建议实验，本轮未执行训练或模型评测。</p>
+<h2 id="证据状态与可复现性">证据状态与可复现性</h2>
+<p>本轮完成的是公开材料阅读、仓库树／HF 文件与元数据核查，没有运行 GPU 训练、模型推理、付费 API、仿真任务或真实机器人，也未下载大型权重和完整数据集。<strong>九篇论文均按预印本处理；公司结果按官方报告处理。</strong> Artificial Analysis 对 Decision 2 提供了独立通用决策指标，但本轮没有发现覆盖上述物理系统的独立端到端复现。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>工作</th>
+<th>已核实</th>
+<th>尚未验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JiT-World、GenMap</td>
+<td>真实代码与适配器／预测头文件，均需外部底座</td>
+<td>完整依赖与许可组合、端到端复现和域外收益</td>
+</tr>
+<tr>
+<td>HiDream API World</td>
+<td>MIT 建模工具、基准与示例文件</td>
+<td>完整神经渲染器权重、训练配方和独立物理真值</td>
+</tr>
+<tr>
+<td>InSpatio</td>
+<td>系统代码与 1,218 个 CC BY 4.0 ZIP 资产</td>
+<td>实测参数准确性、跨工作站与接触任务迁移</td>
+</tr>
+<tr>
+<td>WindowWorld0</td>
+<td>论文、接口消融、逐任务成功次数与失败说明</td>
+<td>专用开放实现、权重、统一冻结对照</td>
+</tr>
+<tr>
+<td>ImPress、4DCodeArena</td>
+<td>论文与项目／数据入口</td>
+<td>数据 API 为 401，文件、许可与全链路复现未确认</td>
+</tr>
+<tr>
+<td>AtomHarness、Zevo</td>
+<td>实际 Apache-2.0 实现与可检查方法</td>
+<td>RoboTwin 未齐全、全部轨迹／检查点及等预算独立结果</td>
+</tr>
+<tr>
+<td>Decision 2、DeepSeek、Sakana</td>
+<td>官方发布；Decision 独立榜单；DeepSeek 实际 MIT 权重；Sakana 开放核心与 CLI</td>
+<td>决策概率的物理校准、新训练细节与闭环自进化证据</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>今天先读 JiT-World 的状态接口，再读 WindowWorld0 的消融。第一个实验优先做十场景画外变化配对回放，把“引擎保存了正确状态”和“生成画面忠实显示状态”分别计分。</strong></p></article><nav class="issue-pagination" aria-label="相邻日报"><a class="older" href="../2026-12-15/"><span>← 上一期 · 2026-12-15</span><strong>Mochi 2 · WorldMemory · Lento 1.0</strong></a><span></span></nav><p class="article-end">读到这里，留一个问题给明天。<a href="../../map/">查看持续研究地图 ↗</a></p></div></div></main>
+<footer class="site-footer wrap"><div><strong>Yunhe / 科研日报</strong><p>把每天的发现，留给下一次思考。</p></div><div class="footer-right"><span>以原始来源为依据 · 证据状态见各期正文</span><a href="../../feed.xml">RSS 订阅 ↗</a></div></footer><button class="back-top" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
+</body></html>
