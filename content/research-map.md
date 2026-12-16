@@ -1,5 +1,84 @@
 # 研究地图：空间智能与通用 AI（持续更新）
 
+## 2026-12-16 地图快照
+
+窗口 2026-12-13 09:10—2026-12-16 09:10，Asia/Shanghai。十二项：JiT-World、GenMap、HiDream-A1／API World、InSpatio-R2S2R、WindowWorld0、ImPress、AtomHarness、4DCodeArena、Zevo、Gemini Decision 2、DeepSeek-V4.1-Flash-1214、Sakana Code／Fugu Max v2。九篇14日UTC预印本、15日公告，以及DeepSeek14日更新，均不在上一轮保存的候选记录中，按 Retrieval Failure 回补；本轮已检到而未展开的SPAR、Uni-StereoX、StreamST-WM、DreamPrint、RSI-Audit是Selection。GenMap8日权重、Zevo更早代码不改写为新资源首发。15日十项无新证据不机械重复。
+
+持续参照 Dreamer／JEPA、NeRF／3DGS／VGGT／MapAnything、RialTo／Digital Cousins、Code as Policies、VLA／WAM、层级RL、PostTrainBench／MASS等路线。今天新增的连接是：显式状态与生成画面分别验收，几何先验与控制接口分别归因，迭代收益与总预算分别报告。这是研究问题地图，不规定统一架构或实验顺序。
+
+持续地图保留历史条目，本日增加以下连接。今天的趋势判断来自本期不同工作的交叉观察，不等于已被统一实验验证。
+
+| 问题分类 | 本期工作与近期趋势 | 仍未解决的 gap | 可形成论文的机会 |
+|---|---|---|---|
+| 可执行与持久世界 | JiT、HiDream：引擎状态连接视频先验 | 状态正确，画面仍可能错误；画外变化缺独立验收 | 同状态干预下的引擎／渲染误差分解 |
+| 几何世界表示 | GenMap：视频先验用于直接几何回归 | 小模型收益、尺度与域外泛化不统一 | 等分辨率、等后训练预算的先验比较 |
+| Real-to-Sim 与数据 | InSpatio：标定、物理检查、专家修订共同决定迁移 | 可检查资产不等于参数辨识完成 | 资产检查分数能否预测留出硬件策略排序 |
+| WAM 与控制接口 | WindowWorld0：相机、时间与动作标签解释大幅差异 | 统一初态、静止漂移、长任务进展仍薄弱 | 以接口为变量的配对闭环评测 |
+| 人机与跨本体对齐 | ImPress：从关节轨迹转向接触压力 | 浮动末端到真实机械臂存在可达性与触觉尺度差距 | 接触位置／幅值／摩擦的可迁移因素分离 |
+| Agent 与可验证执行 | AtomHarness、4DCodeArena、Decision 2 | 验证器误判会污染调度和训练反馈 | 验证器校准与任务成功的因果关联 |
+| 自进化与系统效率 | Zevo、DeepSeek、Sakana | 更多实验、并行等待与框架调优容易被合称自提升 | 固定总预算、冻结测试的模块与迭代消融 |
+
+### 新证据与不能合并的口径
+
+- [JiT-World](https://arxiv.org/abs/2612.22951)：区域构建1.52s对14.09s不是视频系统响应；姿态检索改善外观，但框IoU .592低于前块.600。真实125代码文件与1.38GB LoRA，需MiniMax-H3，适配器许可未单列。
+- [GenMap](https://arxiv.org/abs/2612.22925)：平均点图误差.135→.091／.166→.116，四视图尺度.182差于.170；2.41GB是适配器与头，需Wan。小规模DINO并未普遍落后，总预训练数据不受控。
+- [API World](https://arxiv.org/abs/2612.22396)：自建分数82.7对62.4，不能归于单一模块或当独立物理认证；MIT工具与benchmark实际可见，完整神经渲染器和原生模型未验收。
+- [InSpatio](https://arxiv.org/abs/2612.21930)：4,400模拟示范，pi0.5真实ID／环境／新对象92／88.6／80%；648代码文件和1,218 ZIP约3.10GB，资产CC BY4，Topos专有；参数尚有未辨识项，单工作站单物体抓放。
+- [WindowWorld0](https://arxiv.org/abs/2612.22650)：同V1接口39.7→62.7，最终65.1；部分初态不同、静止漂移5mm、分拣≤26%；46.9ms是训练window吞吐，非推理延迟，完整工件未确认。
+- [ImPress](https://arxiv.org/abs/2612.22931)：71任务7,100示范为作者规模；72.4对32重定向，55.7对52.1策略接触／运动RL均值；浮动末端仿真，非真机。数据API401，代码Coming soon。
+- [AtomHarness](https://arxiv.org/abs/2612.22959)：同策略44→92与46.8→62.6；7.1x调用／81x输入为跨系统，匹配同LLM子集3.2x／36x。Apache实际LIBERO实现，RoboTwin pending。
+- [4DCodeArena](https://arxiv.org/abs/2612.22564)：158任务4,233检查，88.30分但全部检查满分仅2.5%；观察义务不等于通用物理引擎，数据API401。
+- [Zevo](https://arxiv.org/abs/2612.22933)：14运行139轮3,224GPUh，11.79／4.57／5.12百分点的参照不同；总估计$32,509.76，Agent33.3%，无每运行预设预算，留出隔离不是第三方复现。
+- [Decision2](https://artificialanalysis.ai/decision-models/gemini-decision-2)：第三方通用Decision Index79／123ms，不外推物理验证。官方15日，元数据16日05:00CST。
+- [DeepSeek1214](https://api-docs.deepseek.com/updates)：TB4.1 61.1与Science46.5为官方Claude Code结果；OSWorld83.3仅82离线任务，MIT实权重约510GB，协议实现非完整训练开源。
+- [Sakana](https://sakana.ai/sakana-code-release/)：同Fugu xhigh框架五基准75.4对72.5，费用.57对.59，judge排除；部分PolyBench参考修复下载污染被作者披露并排除平均，不能把共设计当已验证长期RSI。
+
+### 下一次优先核验
+
+1. JiT／API World：引擎状态与渲染的独立干预一致性、总响应、神经模型与许可。
+2. GenMap：等token与等后训练预算下小模型、外域、尺度误差；检查点实际依赖。
+3. InSpatio／ImPress：物理测量、资产跨控制器排序、接触表示到完整机械臂的迁移。
+4. WindowWorld／AtomHarness：冻结初态、接口消融、交接假阳性、任务进展与总成本。
+5. Zevo／Sakana／DeepSeek：固定总预算和测试、网络隔离、完整账本、迭代反馈的额外收益。
+
+## 2026-12-15 地图快照
+
+窗口2026-12-12 12:20—2026-12-15 12:20，Asia/Shanghai。十项：Mochi 2、WorldMemory、Lento 1.0、Seed3D 3.0、LiveSpace、Mosaic4D、Echo-RoboWorld、VTA、CoGrow、SenseNova 6.9 Flash。七篇预印本11日UTC提交、14日公告；Lento与WorldMemory窗口内权重／实码另行核验。Genmo正文仅标December2026，精确首发时刻未披露，14日日期有同期报道支持。Seed3D官方14日，初轮入口遗漏经本轮broader-web补齐；其余入池未展开为Selection，不机械重发14日五项。
+
+
+持续地图保留 World Models／Dreamer、JEPA、NeRF／3DGS／VGGT、TRELLIS、OXE／DROID、VLA／WAM、层级 RL 与 Agent 经验学习等参照。今天的共同链条是：**观测证据 → 空间／事件记忆 → 可控结构或潜变量 → 动作接口 → 独立物理验收 → 经验更新**。以下是问题分类，不是规定所有系统都必须走同一架构。
+
+| 问题分类 | 今日工作与近期趋势 | 未解决的 gap | 可形成论文的机会 |
+|---|---|---|---|
+| 通用动力学与控制 | Mochi 2 用共享预测特征服务模拟、动作和价值 | 内部判定、阶段提示、接触与真实迁移 | 冻结模型的反事实预测和外部状态一致性检验 |
+| 持久记忆与空间证据 | WorldMemory 重建过去；LiveSpace 显式关联物体 | 错误写入、过时位置、有限记忆与长期存储 | 可撤销、带置信度且保留来源的混合空间记忆 |
+| 可控 3D／4D 内容 | Seed3D 部件化；Mosaic4D 射线盒；SenseNova 代码创作 | 绝对尺度、部件接触、编辑后的物理一致 | 局部编辑后的结构与物理约束保持基准 |
+| 机器人 Agent 接口 | Lento 规范动作；VTA 编译视觉计划 | 工具辅助归因、事件时延、计划与能力落差 | 等数据、等总成本的接口与计划表示比较 |
+| 生成数据与监督语义 | Echo 保留原命令并明确不赋成功标签 | 命令不等于实现，合成剂量可能负迁移 | 按动作一致性和可独立验收程度分层加权 |
+| 共同学习与自进化 | CoGrow 同时改组织结构与训练控制器 | 训练曲线代替泛化，搜索预算与 shaping 混杂 | 固定总交互、四分支和留出任务的协同收益检验 |
+
+## 今日研究机会与轻量验证
+
+1. **先做“记忆确实有用，但记错会怎样”。** 选 20 组当前画面相同、历史不同的状态，设置正确记忆、无记忆、错身份、旧位置、跨任务交换五个分支；固定近期动作、随机数和提示。分别测历史事实、当前空间关系与最终动作成功，再测试能否撤销一次错误写入。它把 WorldMemory 的因果使用与 LiveSpace 的证据可靠性接在一起，成本远低于重训基础模型。
+2. **把可编辑资产的验收推进到动作层。** 10 个带盖、门和容器的资产，固定相机和尺寸真值，测多视图增益、局部编辑的装配误差、闭合性、碰撞体与关节轴；用独立物理参数和一条固定策略复测。机会是定义“编辑之后还能交互”的可执行契约，不能用 8K 材质或高偏好率替代。
+3. **统一接口与延迟的比较口径。** 在相同初态和工具下，比较自由代码、规范原语、视频计划记忆；同时记录观察到动作的完整时延分布、规划边界等待、硬件配置、重试和任务时间。先做离线轨迹转码及小任务回放，再做在线试验，避免把流水线遮蔽或省略网络误当成模型变快。
+4. **审计合成数据是否在帮助错误的目标。** 对 Echo 式配对观察做低比例扫描，单列命令一致、视觉一致、物理可行和任务成功；用源 episode 隔离划分训练与验证。用同一批数据做等更新数与等独立窗口数两种比较，分开估计多样性、重复曝光和合成比例的作用。
+5. **共同演化先验证协同，再讨论 RSI。** 按固定总环境交互与模型调用预算，比较不变、只改 harness、只训 controller、两者共同改变；留出另一组布局和目标，报告最差任务、失败次数及搜索成本。CoGrow 的厨房训练指标可作为开发信号，不能作为跨厨房部署成绩；也不能直接推断研究者自身的递归加速。
+
+### 资源与证据跟进
+
+Mochi2：45B/70+本体，Molmo59.6作者自跑未必上榜；两次内任务完成与分阶段文字提示，单B200推理传输p50 1194ms不含全控制开销；1.2cm由模型动作头读出，想象45到55未证实硬件迁移；权重代码API未确认。WorldMemory：CAS/UCAS/NUS/Anyverse具名页，HTML仍匿名；128记忆token，历史重建59.33到81.22，预训最终86.67；RoboMem82.46TSR/90.83CSR；4任务各30真机，70.83vs40.83；71个Python，3套各12.11GB真实HF文件，Apache2，上游编码器另计。
+
+Lento：6,584纯仿真闭环SFT无RL／真机数据，10split52.44是混合指标非统一SR，真机33/40vs39/40；0.89s排除网络且8H100，完整任务70.8vs165.9；18片55.56GB Apache2，RPent Lento分支与RUAInfer实码，非单消费卡性能。Seed3D3官方14日，1-6views/4Kgeometry/8KPBR/部件局改，120专业评审但内部比较；Agent另配置质量摩擦关节和尺度，非生成即物理真值；即梦官方称可用/API计划，无开放权重配方确认。
+
+LiveSpace：同9B41.3到46.8/46到53.88，单H2002fps建图，最终输入7.1/3.8k与回答1.25/.98s不含全上游成本；未剪枝，错记忆能降准确；repo仅README图。Mosaic4D：TUM，4GH200多阶段；ActionCD4D.055vs.076/M4orbit.132vs.264，归一化对齐非cm；全局尺度未知、mask焦距补全依赖、分物体组合非接触动力学；repo仅两文件无实码权重确认。
+
+Echo：10Python推理，H3空间EEF残差/flowmatching/蒸馏，命令不是实现动作，G0/G1无成功G2；75.32vs58.79非逐项最好，10k到982k固定updates动作loss.02561到.00781不是真机SR；20%头视图替换cleanElo+52/random+123，高比例clean变差；受限权重API401，训练代码和许可待补。VTA：Seed清华北大CUHK，20h仿真与另20h13000真机轨迹不可混；88.13是视频IF，RL任务31.5无RL7；C2R83.8/real81vs84但100vs25trials，25s vs15min任务时间，15Hz不含事件规划；倒水IF100仍失败，专属工件未确认。
+
+CoGrow：北大BIGAI，PPO控制器与技能树共同改；MC58.6vs53.6/Craftax40.13vs22.68，800M开发交互；厨房72.36vs59.62仅固定布局单种子末期平滑训练成功，非留出；LanguageTable三种子多任务低绝对成功且SeparateBlocks更差。MIT实际代码结果，checkpoint覆盖未确认。SenseNova6.9官方14日Code2Video/Blender/Threejs，架构loss数据未披露；空间物理无量化本轮，10x训练/5x吞吐缺完整因果消融，不能称递归智能加速；U1.6不等于6.9权重。
+
+本轮未执行GPU训练推理、付费API、模拟器／真机或大工件下载；所有结果均作者／官方。先读Mochi→WorldMemory→Lento→LiveSpace→Seed3D。跟进实际开放、独立真值、错误写入撤销、生成资产编辑后物理有效、总时延及总演化预算。
+
 ## 2026-12-14 地图快照
 
 窗口2026-12-11 14:30—2026-12-14 14:30，Asia/Shanghai。重点五项：RSI-Compass、M-RSI、Bienenelfe-Mini、Inkling 2 Mini Base、SLEEVE。分类页仍11日，但broader web补入11日16:35UTC提交的SLEEVE；该工作11月workshop已展示，窗口新增为arXiv全文。Compass首个公开提交11日18:56UTC/12日CST，官网12日；M-RSI官网13日。前两期实际候选记录未命中其他四项，按历史检索回补记录，不以Selection解释遗漏。空间世界/机器人基础模型无足够强的新发布，不重复近期重点。
