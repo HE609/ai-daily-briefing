@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f8f3">
+<title>2026-12-17｜π1：动作原生预训练与长任务控制 · Seed-World 1.0 Preview：交互世界已有具体接口边界 · HappyOyster 1.5：实时文本控制加入持续世界生成 · Yunhe</title><meta name="description" content="今天最值得读，但先读协议。">
+<link rel="canonical" href="https://he609.github.io/ai-daily-briefing/reports/2026-12-17/"><meta property="og:type" content="article"><meta property="og:title" content="2026-12-17｜π1：动作原生预训练与长任务控制 · Seed-World 1.0 Preview：交互世界已有具体接口边界 · HappyOyster 1.5：实时文本控制加入持续世界生成"><meta property="og:description" content="今天最值得读，但先读协议。"><meta property="og:url" content="https://he609.github.io/ai-daily-briefing/reports/2026-12-17/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="alternate" type="application/atom+xml" title="Yunhe 科研日报" href="../../feed.xml">
+<link rel="stylesheet" href="../../assets/site.css?v=9f1bc03d04"><script defer src="../../assets/site.js?v=9f1bc03d04"></script></head>
+<body data-root="../../"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../" aria-label="Yunhe 科研日报首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h10v20H5zM17 6h10v20H17z"/><path d="M9 11h2m-2 5h2m10-5h2m-2 5h2"/></svg><span>Yunhe <span class="brand-divider">/</span> 科研日报<small>RESEARCH, DAY BY DAY</small></span></a>
+<nav aria-label="主导航"><a href="../../latest/">最新一期</a><a href="../../#archive">历史归档</a><a href="../../map/">研究地图</a><a class="github-nav" href="https://github.com/HE609/ai-daily-briefing" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main" class="wrap reader"><a class="breadcrumb" href="../../#archive">← 返回日报归档</a><header class="article-header"><p class="eyebrow">空间智能与通用 AI <span> / </span> RESEARCH DAILY</p><h1>π1：动作原生预训练与长任务控制 · Seed-World 1.0 Preview：交互世界已有具体接口边界 · HappyOyster 1.5：实时文本控制加入持续世界生成</h1><p class="article-deck">今天最值得读，但先读协议。</p><div class="article-meta"><time datetime="2026-12-17">2026 / 12 / 17</time><span>约 24 分钟阅读</span><div class="tags"><span class="tag">具身智能</span><span class="tag">世界模型</span><span class="tag">空间智能</span></div></div></header>
+<div class="reader-layout"><aside class="toc"><details open><summary>本期目录 <span aria-hidden="true">⌄</span></summary><nav aria-label="本期目录"><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%B2%BE%E8%AF%BB%E9%A1%BA%E5%BA%8F">今日精读顺序</a><a class="toc-level-2" href="#%E9%87%8D%E7%82%B9%E8%AE%BA%E6%96%87-%E6%A8%A1%E5%9E%8B-%E9%A1%B9%E7%9B%AE">重点论文 / 模型 / 项目</a><a class="toc-level-2" href="#1-%CF%801%E5%8A%A8%E4%BD%9C%E5%8E%9F%E7%94%9F%E9%A2%84%E8%AE%AD%E7%BB%83%E4%B8%8E%E9%95%BF%E4%BB%BB%E5%8A%A1%E6%8E%A7%E5%88%B6p0">1. π1：动作原生预训练与长任务控制｜P0</a><a class="toc-level-2" href="#2-seed-world-10-preview%E4%BA%A4%E4%BA%92%E4%B8%96%E7%95%8C%E5%B7%B2%E6%9C%89%E5%85%B7%E4%BD%93%E6%8E%A5%E5%8F%A3%E8%BE%B9%E7%95%8Cp1">2. Seed-World 1.0 Preview：交互世界已有具体接口边界｜P1</a><a class="toc-level-2" href="#3-happyoyster-15%E5%AE%9E%E6%97%B6%E6%96%87%E6%9C%AC%E6%8E%A7%E5%88%B6%E5%8A%A0%E5%85%A5%E6%8C%81%E7%BB%AD%E4%B8%96%E7%95%8C%E7%94%9F%E6%88%90p1">3. HappyOyster 1.5：实时文本控制加入持续世界生成｜P1</a><a class="toc-level-2" href="#4-narcissus%E8%AE%A9%E7%9C%9F%E5%AE%9E%E5%8F%8D%E9%A6%88%E6%94%B9%E5%96%84%E6%95%B0%E5%AD%97%E5%AD%AA%E7%94%9F%E4%B8%8E%E6%8E%A7%E5%88%B6%E7%A8%8B%E5%BA%8Fp0">4. Narcissus：让真实反馈改善数字孪生与控制程序｜P0</a><a class="toc-level-2" href="#5-wmsysid%E7%94%A8%E5%8F%AF%E5%BE%AE%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E8%AF%86%E5%88%AB%E5%8A%A8%E5%8A%9B%E5%AD%A6%E5%B9%B6%E5%88%A4%E6%96%AD%E4%BD%95%E6%97%B6%E4%B8%8D%E8%83%BD%E4%BF%A1p0">5. WMsysID：用可微世界模型识别动力学，并判断何时不能信｜P0</a><a class="toc-level-2" href="#6-twintrialego-100k%E7%AD%96%E7%95%A5%E6%8E%92%E5%BA%8F%E6%AD%A3%E7%A1%AE%E4%BB%8D%E5%8F%AF%E8%83%BD%E9%80%90%E6%AC%A1%E5%88%A4%E9%94%99p0">6. TwinTrial／Ego-100k：策略排序正确，仍可能逐次判错｜P0</a><a class="toc-level-2" href="#7-cardea%E5%AD%A6%E4%B9%A0%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%BD%95%E6%97%B6%E5%BA%94%E8%AF%A5%E4%BE%9D%E8%B5%96%E6%83%B3%E8%B1%A1%E6%9C%AA%E6%9D%A5p0">7. Cardea：学习机器人何时应该依赖想象未来｜P0</a><a class="toc-level-2" href="#8-etherwm%E7%94%A8%E5%8A%A8%E4%BD%9C%E8%BD%AC%E7%A7%BB%E4%BF%AE%E6%AD%A3%E9%95%BF%E6%97%B6%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%A7%86%E9%A2%91%E9%A2%84%E6%B5%8Bp1">8. EtherWM：用动作转移修正长时机器人视频预测｜P1</a><a class="toc-level-2" href="#9-ssup3r%E4%BB%8E%E5%A4%9A%E8%A7%86%E5%87%A0%E4%BD%95%E4%BC%AA%E6%A0%87%E7%AD%BE%E5%AD%A6%E4%B9%A0%E5%AD%A6%E7%94%9F%E8%83%BD%E5%90%A6%E8%B6%85%E8%BF%87%E8%80%81%E5%B8%88p1">9. SSUP3R：从多视几何伪标签学习，学生能否超过老师｜P1</a><a class="toc-level-2" href="#10-waim%E7%94%A8%E5%8A%A8%E4%BD%9C%E5%9B%BE%E5%83%8F%E5%BB%BA%E7%AB%8B%E8%B7%A8%E6%9C%AC%E4%BD%93%E5%85%B1%E4%BA%AB%E7%9B%AE%E6%A0%87p1">10. WAIM：用动作图像建立跨本体共享目标｜P1</a><a class="toc-level-2" href="#11-cascade%E5%90%8C%E8%A1%8C%E8%AF%84%E5%AE%A1%E7%89%88%E5%B0%86%E6%8A%80%E8%83%BD%E7%A7%AF%E7%B4%AF%E4%B8%8E%E9%87%8D%E5%A4%8D%E4%BB%BB%E5%8A%A1%E6%94%B6%E7%9B%8A%E8%AF%B4%E6%B8%85%E6%A5%9Ap1">11. CASCADE：同行评审版将技能积累与重复任务收益说清楚｜P1</a><a class="toc-level-2" href="#12-nemotron-35-decision%E5%BC%80%E6%94%BE%E6%9D%83%E9%87%8D%E7%9A%84%E6%A6%82%E7%8E%87%E5%88%A4%E6%96%AD%E6%8E%A5%E5%8F%A3p1">12. Nemotron 3.5 Decision：开放权重的概率判断接口｜P1</a><a class="toc-level-2" href="#spatial-intelligence-frontier-%E6%89%AB%E6%8F%8F">Spatial Intelligence / Frontier 扫描</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E5%9C%B0%E5%9B%BE">今日研究地图</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E6%9C%BA%E4%BC%9A%E4%B8%8E%E8%BD%BB%E9%87%8F%E9%AA%8C%E8%AF%81">今日研究机会与轻量验证</a><a class="toc-level-2" href="#%E8%AF%81%E6%8D%AE%E7%8A%B6%E6%80%81%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0%E6%80%A7">证据状态与可复现性</a></nav></details><div class="reader-actions"><button type="button" id="copy-link">复制本期链接 ↗</button><a href="../../raw/2026-12-17.md" download>下载 Markdown ↓</a></div></aside><div class="article-column"><div class="original-title">空间智能与通用 AI 科研晨报 <span>｜</span> 2026-12-17</div><article class="prose"><p>本期检索窗口为 <strong>2026 年 12 月 14 日 17:00 至 12 月 17 日 17:00，北京时间</strong>，重点阅读最新 arXiv 公告、机构官方发布及实际代码／权重。与 16 日日报逐项去重，JiT-World、InSpatio、WindowWorld0、AtomHarness、Zevo 等没有新增证据的条目不重复展开。今天入选 <strong>12 项</strong>：三项官方模型发布、七篇新预印本、一篇同行评审新版本，以及一项开放权重发布；预印本均为 16 日 UTC 投稿、17 日公告，不改写成 17 日首次投稿。</p>
+<p>最重要的新增判断是：<strong>动作进入基础模型预训练、世界模型进入真实部署闭环，都需要更严格的结果口径。</strong> π1 把长任务推到新的能力区间；TwinTrial 则说明，策略排序完全正确仍可能逐次判错。空间智能方面，Seed-World 与 HappyOyster 1.5 将交互世界推向产品接口，SSUP3R 提供无外部 3D 真值的几何学习路线。HappyOyster、Hy3D flash 与 Nemotron 的 15 日发布未形成上一期独立候选，属于 <strong>Retrieval Failure 回补</strong>；Nemotron 名字曾出现在对照榜单，但当时未追溯正式发布与权重，不能以筛选解释遗漏。</p>
+<h2 id="今日精读顺序">今日精读顺序</h2>
+<p>今天我建议的精读顺序是：</p>
+<p><strong>π1 → TwinTrial → Narcissus → WMsysID → Cardea。</strong></p>
+<ul>
+<li><strong>π1</strong>：先了解动作原生预训练、推理与离线 RL 如何组成同一个机器人基础模型。</li>
+<li><strong>TwinTrial</strong>：建立逐次结果一致性的评估标准，避免把视频好看或策略排序正确当作可靠替代实验。</li>
+<li><strong>Narcissus</strong>：研究数字孪生如何利用真实失败日志改善部署，并辨别标定、保护与恢复的共同贡献。</li>
+<li><strong>WMsysID</strong>：把“参数能拟合”推进为“参数可辨识且不确定性经过校准”。</li>
+<li><strong>Cardea</strong>：用可干预的门控直接检验，机器人在哪些状态应该依赖想象未来。</li>
+</ul>
+<p>P0 表示优先精读，P1 表示重要新增；优先级不代表已经独立复现。</p>
+<h2 id="重点论文-模型-项目">重点论文 / 模型 / 项目</h2>
+<h2 id="1-π1动作原生预训练与长任务控制p0">1. π1：动作原生预训练与长任务控制｜P0</h2>
+<p><strong>作者与发布。</strong> Physical Intelligence 团队，Ali Amin、Jon Anderson、Raichelle Aniceto 等署名；官方 <strong>12 月 16 日</strong>发布研究文章和技术报告，未确认同行评审。<a href="https://www.pi.website/blog/pi1" target="_blank" rel="noopener noreferrer">官方文章</a>｜<a href="https://www.pi.website/download/pi1.pdf" target="_blank" rel="noopener noreferrer">技术报告</a>。它研究如何让语义理解、任务推理与精细动作共同形成基础能力，延续 π0／π0.5／π0.7，而不只在完成的 VLM 上添加控制头。</p>
+<p>模型以约 <strong>8B 动作原生多模态骨干</strong>连接生成专家与价值专家。生成专家通过条件流匹配联合学习动作块和未来视频 latent；价值专家提供优势条件，使策略利用非最优示范和自主经验。任务级与运动级推理异步驱动动作。一个关键细节是：<strong>视频 token 可以读取动作，动作不读取未来视频 token，因此部署无需生成未来视频。</strong> 这与需要在线读取想象的 WAM 构成值得对读的机制差异。</p>
+<p><strong>官方结果。</strong> 在约 300 条合成指令、未见场景和新购对象的评估中，π1 的物理任务时域为 <strong>6 分 53 秒</strong>，π0.7 为 39 秒。这个数值是“人工遥操作任务时长达到多少时，拟合的任务进展仍有 50%”，<strong>不是七分钟任务的完整成功率</strong>。另有追加技能数据后的长流程展示，须与这组泛化评估分开。38 个公开视觉语言基准的官方均分为 71.2，低于 Gemini 4 Carbon 的 82.1，不能宣称通用理解全面领先。</p>
+<p><strong>今天最值得读，但先读协议。</strong> 官方事后检索发现，最短任务四分位约 49% 有语义相似训练指令，最长四分位为 0%；应分层理解泛化。未确认 π1 权重、完整训练数据及配方开放；文章给出伙伴 API／beta 申请入口，不代表人人可调用。直连文章与 PDF 返回 429，本轮通过官方索引正文及报告索引段落交叉核对，未完成本地全文 PDF 审阅。轻量验证可在小 VLA 上固定数据与总预算，对照“动作训练／加入视频辅助目标／再加入推理”，同时报告完整成功率、进展、人工介入与总时延。</p>
+<h2 id="2-seed-world-10-preview交互世界已有具体接口边界p1">2. Seed-World 1.0 Preview：交互世界已有具体接口边界｜P1</h2>
+<p><strong>作者与发布。</strong> ByteDance／火山引擎 Seed 团队；官方接入文档更新于 <strong>15 日 21:50</strong>，<strong>16 日大会公开亮相</strong>，属于官方邀测发布；模型 ID 中的日期不是独立首发证明。<a href="https://docs.volcengine.com/docs/ark/seed-world-1-0?lang=zh" target="_blank" rel="noopener noreferrer">官方接入教程</a>｜<a href="https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement" target="_blank" rel="noopener noreferrer">官方发布公告</a>。它将文本或一张首帧图转成可持续操作的视听场景，支持键鼠漫游、文本改变场景和拖拽轨迹。</p>
+<p><strong>系统机制与未披露项。</strong> 用户先创建 World，再创建实时交互 Session；系统根据动作和指令续生成画面。这是可检查的接口层设计，底层网络、训练目标、数据规模及物理约束没有披露。它与 Genie、HappyOyster 属于交互视频世界路线；“可探索的画面”尚不能等同于可导出的度量 3D 场景或真实动力学模拟器。</p>
+<p><strong>官方规格，不是实验胜率。</strong> 当前单次交互最长 <strong>60 秒</strong>，结束后可导出 <strong>720p、16:9、24 fps 的 MP4</strong>与 JSONL 事件记录；24 fps 指录制输出，实时流帧率仍应实测。World 定义有效期为七天，同一 World 可创建多个 Session，<strong>这不证明交互后的状态跨会话保存七天</strong>。没有公开统一 benchmark、参数辨识结果或第三方物理验证。</p>
+<p><strong>值得研究接口与状态保持，暂不宜照搬性能结论。</strong> API 需申请邀测，代码、权重和训练数据未确认开放。无需训练大模型的首个实验，是为十个场景记录同一组指令，测试画外搬物、返回旧地点、修改后重新进入；分别评估身份、布局、动作响应与跨会话状态，而非只看视频是否连贯。事件日志提供了比纯演示视频更好的审计起点。</p>
+<h2 id="3-happyoyster-15实时文本控制加入持续世界生成p1">3. HappyOyster 1.5：实时文本控制加入持续世界生成｜P1</h2>
+<p><strong>作者与发布。</strong> Alibaba ATH／HappyOyster 团队；15 日发布，16 日阿里云官方文章进一步确认，属于产品／模型更新，无已核验的同行评审论文。<a href="https://www.alibabacloud.com/blog/alibaba-unveils-happyoyster-1-5-world-model-and-qwen-audio-3-1-live-voice-model_603892" target="_blank" rel="noopener noreferrer">官方文章</a>｜<a href="https://happyoyster.com/" target="_blank" rel="noopener noreferrer">产品入口</a>。本条补回上一期检索遗漏，新增依据是 1.5 版本，而非把旧 HappyOyster 重新当首发。</p>
+<p>它在移动和相机操作之外加入实时文本干预，用户可以替换角色、改变动作或调整环境，并在生成期间持续影响场景。官方称交互可持续 <strong>三分钟或更长，比上一版本增加 50%</strong>，文本变化在数秒内呈现。公开材料没有充分披露架构、记忆模块的实现或训练损失；本轮不把二手报道的具体 3D 记忆机制和最低延迟当成已读论文结论。</p>
+<p><strong>价值在交互范式，证据仍是官方能力展示。</strong> 与 Seed-World、Genie 相比，可对读不同干预方式、会话长度和状态保留；三分钟以上并不直接证明遮挡后对象状态、碰撞与跨会话恢复正确。没有找到可据以排序这些模型的共同 benchmark 或独立复测。网页可访问，但未确认 1.5 专属公共 API、价格、代码、权重或数据开放；产品可体验与开放权重是不同状态。</p>
+<p><strong>建议选择性深入。</strong> 轻量验证不必下载模型：固定一个有门、抽屉和可搬物体的场景，对“修改—离开—返回—再次修改”做配对记录，统计指令生效率、错误累积、状态恢复及响应时延。与 Seed-World 使用同一脚本时，也要把访问限制和实际可用操作列入比较。</p>
+<h2 id="4-narcissus让真实反馈改善数字孪生与控制程序p0">4. Narcissus：让真实反馈改善数字孪生与控制程序｜P0</h2>
+<p><strong>作者与发布。</strong> Jin Cao、Wenkun He、Shixun Huang 等，NVIDIA；16 日 UTC 投稿，17 日公告，预印本及系统项目。<a href="https://arxiv.org/abs/2612.26114" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://jin-cao-tma.github.io/narcissus/" target="_blank" rel="noopener noreferrer">项目</a>｜<a href="https://github.com/robota-ai/robota" target="_blank" rel="noopener noreferrer">当前共享仓库</a>。问题是：看起来像真实录像的重建，能否真正帮助控制器迁回硬件，且能从真实失败中继续修正。</p>
+<p>系统将快速接触物理与离线路径追踪相机效果分离；结合视频、已知机器人几何与可用关节日志完成配准，统一处理刚体、柔性物体、线缆和薄片。硬件扰动测试、运行保护、自主恢复与真实日志回放共同构成迭代流程。这里没有统一神经网络训练损失，主要优化对象是几何／成像／控制参数和失败后修订的程序规则，属于 RialTo、Digital Cousins、可执行代码世界路线的系统延伸。</p>
+<p><strong>作者结果。</strong> 跨 24 种机器人展示重建，但完整物理迁移集中在双臂 YAM。八场景 96 张真实／模拟图的盲判正确率为 <strong>51/96，约 53%</strong>，只说明单帧外观难区分。在 Cat 图案上完成标定后冻结系统，一次 Cat 加五个未见布局累计完成 <strong>134/134 个目标格</strong>，无安全停机或人工重置；这是六次连续布局运行，<strong>不是 134 次独立任务成功</strong>。Cat 比较中本方法一次 35/35，而三种无标定流程各为 0/3；它比较整套部署流程，不能把收益全部归因于孪生几何。</p>
+<p><strong>值得精读真实反馈和失败分析。</strong> 标定、保护和恢复共同变化，未见布局样本少，尚无第三方迁移复现。项目称开放系统，但当前代码链接指向 Robota-RSI 共享仓库，本轮核实仅约 20 个文件／目录条目、无 Python／C++ 实现文件，README 仍写完整代码待发布；Apache-2.0 许可不等于完整实现已到位。轻量验证可先重建一个抓放工作站，把“只修外观／只修执行延迟与控制参数／联合修正”分开，冻结控制程序后用未见布局和真实回放检验排序及失败模式。</p>
+<h2 id="5-wmsysid用可微世界模型识别动力学并判断何时不能信p0">5. WMsysID：用可微世界模型识别动力学，并判断何时不能信｜P0</h2>
+<p><strong>作者与发布。</strong> Wenxi Chen、Vittorio Pastore、Alessandro Roncone、Mac Schwager；Foundation Future Industries／Foundation Robotics，作者背景涉及 Purdue、CU Boulder、Stanford。16 日 UTC 投稿，17 日公告，预印本。<a href="https://arxiv.org/abs/2612.25700" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://wenxichen2746.github.io/WMsysID/" target="_blank" rel="noopener noreferrer">项目</a>。它将世界模型用于真实参数辨识，而非只用于生成或规划。</p>
+<p>先在域随机化仿真中训练以动力学参数为条件的前向模型；辨识时冻结模型，通过真实观测的多步预测误差，对质量、质心、增益等参数做梯度优化，无需在搜索中重复调用模拟器。用带温度校准的完整 Laplace 曲率近似评估参数不确定性，再选择可靠参数更新域随机化范围。这比仅输出一个最优参数向量多了“哪些参数被当前轨迹约束”的判断。</p>
+<p><strong>作者结果与边界。</strong> 65 参数设置归一化辨识误差为 <strong>0.073</strong>；共享参数达到指定误差阈值用时不到一秒，但充分预算的真模拟器 CMA 搜索最终更准。真机在故意偏移初始质心随机化范围后，完整 Laplace 修订将不期望踏步从 <strong>24.9% 降至 5.9%</strong>；直接点估计为 5.6%，但腿部转矩仍较高，因此收益不能概括成所有指标都优于点估计。携物停止后的踏步另从 32.2% 降至 19.0%。</p>
+<p><strong>很值得深读可辨识性章节。</strong> 对 179 参数的分析中，关节摩擦、armature 和连杆质量共 85 个参数仍难可靠识别，低预测损失不证明物理参数真实；校准也依赖仿真和指定动作分布。项目仍有 Paper／Code coming soon 的旧占位，论文已可读，但专用实现、权重和硬件日志未确认公开。轻量验证可训练小型状态空间模型，在已知真值的摆或二连杆上比较点估计、对角和完整曲率，改变激励动作，检验误差、区间覆盖及域外偏差。</p>
+<h2 id="6-twintrialego-100k策略排序正确仍可能逐次判错p0">6. TwinTrial／Ego-100k：策略排序正确，仍可能逐次判错｜P0</h2>
+<p><strong>作者与发布。</strong> Qin Zhao、Haobo Li、Yanhong Zeng 等，Zhejiang University、Ant Group、SJTU、NJU、HKU；16 日 UTC 投稿，17 日公告，预印本。<a href="https://arxiv.org/abs/2612.26425" target="_blank" rel="noopener noreferrer">论文</a>。研究问题是：动作条件世界模型能否代替真机评估策略，可靠性应该按什么单位衡量。</p>
+<p>TwinTrial 从同一批 <strong>419 次真实试验</strong>的初始帧启动开环回放和闭环想象，覆盖 Franka DROID、三种策略、七项任务。一个在真实视频上校准、与人工标签一致率 97.1% 的 judge 统一判分。Ego-100k 使用人类第一视角视频预训练，再用 DROID 后训练；控制版本分离人类数据、后训练步数和真实策略 rollout 的作用。创新在配对实验与逐次真值，而不仅是新增一个生成模型。</p>
+<p><strong>作者结果。</strong> 某些汇总下 Kendall 排序相关 <strong>τ=1</strong>，但逐次仍约 <strong>46% 判错</strong>，成功率低估约 43 个百分点。在主真机集合中，闭环一致率约 <strong>47.5%—52.3%</strong>，真实重复试验间为 71.4%。不少错误是把真实成功渲染成外观清晰的失败，单次画质／judge 置信度无法可靠抓出。RoboArena 的 119 次外部录像只有 12 次成功，出现九成以上总一致率也不能脱离类别失衡解释。</p>
+<p><strong>应作为今天的方法论必读。</strong> 它是作者开展的比较审计，并非其新模型已被第三方复现；同架构训练通常每配置一次，外推到别的机器人还需重做校准。人类视频帮助不意味着所有域都变好，混入真实 rollout 的收益也依赖数据来源。当前未确认专用代码、Ego-100k 权重或 419 次完整记录开放。轻量实验可用三种已有策略、二十个配对初态，建立真实／想象判决混淆矩阵，分别报告排序、偏差、假失败、假成功与真实重复上限；不需要先训练新世界模型。</p>
+<h2 id="7-cardea学习机器人何时应该依赖想象未来p0">7. Cardea：学习机器人何时应该依赖想象未来｜P0</h2>
+<p><strong>作者与发布。</strong> Xiuyu Yang、Haoyu Zhen、Yuncong Yang、Junyi Cao、Xueyang Yu、Chuang Gan，UMass Amherst；16 日 UTC 投稿，17 日公告，预印本。<a href="https://arxiv.org/abs/2612.27229" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://orangesodahub.github.io/Cardea/" target="_blank" rel="noopener noreferrer">项目</a>｜<a href="https://github.com/UMass-Embodied-AGI/Cardea" target="_blank" rel="noopener noreferrer">仓库</a>。它直接问：WAM 的未来视频对动作有帮助时，帮助是否随当前状态改变。</p>
+<p>在动作读取未来 token 的注意力 logit 上加入 log γ；γ=0 和 γ=1 精确恢复不读未来与完全读取未来两个端点，未来视频本身不被门控改变。先只用端点训练联合视频／动作流匹配模型，再冻结大模型，以任务成功奖励学习不到 100M 参数的全局与逐动作块门控。它把 Fast-WAM 等路线中的固定选择，变成可以受控干预的状态依赖变量。</p>
+<p><strong>作者结果。</strong> RoboTwin 2.0 七个困难任务平均成功率 <strong>63.8%</strong>，完全读取端点为 59.7%，每任务在三个固定门值中挑最好的参考为 61.3%；全 50 任务为 81.5%，最佳固定门参考为 80.1%。RealMan 单个包装任务，真机每方法 20 次，Cardea <strong>9/20</strong>，两端点为 5/20 和 6/20。固定门参考在测试场景上取优，不应当作无需调参的部署基线。</p>
+<p><strong>值得精读，但不是免成本开关。</strong> 每任务门控要在线 rollout，真实结果样本较少，推理计算量仍接近完整联合模型；不能把较低门值直接写成省去了视频生成。端点训练使用四张 B200，门控训练用两张 B200；当前 MIT 仓库仅 README、许可与图片，无实现或检查点。轻量替代是先在已有小模型上做三固定门、逐状态门和随机门，固定噪声与初态；再加入“未来被打乱”的负对照，检查门控究竟利用未来信息还是只反映任务阶段。</p>
+<h2 id="8-etherwm用动作转移修正长时机器人视频预测p1">8. EtherWM：用动作转移修正长时机器人视频预测｜P1</h2>
+<p><strong>作者与发布。</strong> Shiqin Nie、Junyu Wu、Youyi Kou 等，THU、HUST、CityUHK（DG）、BAAI、TensorWell 等联合团队；16 日 UTC 投稿，17 日公告，预印本。<a href="https://arxiv.org/abs/2612.26939" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://etherwm.github.io/" target="_blank" rel="noopener noreferrer">项目</a>。它针对分钟级生成中动作逐渐失效、交互关系漂移的问题。</p>
+<p>以冻结 <strong>33B MiniMax-H3</strong>为底座，Motion Tower 根据历史和执行轨迹预测 latent 转移，将其与视频去噪的状态估计差异转换成解析流修正，并学习修正强度。联合训练转移模块、门控和 H3 LoRA，配合短期参考、长期档案及生成前缀训练。与单纯增加记忆的世界模型相比，它强调动作变化能在每轮去噪中提供纠偏信号。</p>
+<p><strong>作者结果。</strong> 200 条留出 DROID／AgiBot 长片段，在 <strong>90—110 秒</strong>末段 PSNR 为 <strong>20.2 dB</strong>，MiniWorld 为 17.6；8,654 条跨片段动作迁移的轨迹得分为 61.02，配对输入为 63.51。这个得分基于图像归一化二维夹爪轨迹，不是厘米级三维误差。Franka 上固定 π0.5、用世界模型重排候选轨迹，布料任务为 <strong>12/20 对 7/20</strong>，清理任务为 <strong>14/24 对 8/24</strong>。这是作者小样本闭环结果，尚无独立复测。</p>
+<p><strong>值得深入纠偏机制与对照设计。</strong> 视频保真、动作得分、逐次任务真值仍需分别验证，宜与 TwinTrial 对读。训练用 32 张 80GB A800；项目的代码、检查点与数据仍为 TODO，当前不能按完整开放模型复现。轻量替代可冻结较小视频底座，只训练短轨迹转移头，比较无修正、常数修正和学习修正；同时用时间错位动作与错误历史测试纠偏是否会自信地强化错误。</p>
+<h2 id="9-ssup3r从多视几何伪标签学习学生能否超过老师p1">9. SSUP3R：从多视几何伪标签学习，学生能否超过老师｜P1</h2>
+<p><strong>作者与发布。</strong> Junyu Xie、Tengda Han、Viorica Pătrăucean、Maks Ovsjanikov，正文署 Google DeepMind；16 日 UTC 投稿，17 日公告，预印本。<a href="https://arxiv.org/abs/2612.27153" target="_blank" rel="noopener noreferrer">论文</a>。它是一条独立的空间智能主线：不靠外部 3D 真值、已知相机内参或预训练 3D 模型，学习两视图稠密几何。</p>
+<p>先用自监督二维特征匹配与自标定 bundle adjustment 产生相机、焦距和稀疏点轨迹，监督 DUSt3R 风格的两视图点图／对应网络；再将学生对应关系反馈给 BA，刷新伪标签并训练第二阶段。训练信号来自几何解算，网络共享先验可以去噪并补全未跟踪区域。它与 DUSt3R、VGGT、外观重建监督的差别，在于监督来源及闭环刷新，而非“没有任何预训练”。</p>
+<p><strong>作者结果。</strong> 在同一组 16 帧 ScanNet 片段、已标定 BA 的教师比较中，学生第二阶段在有轨迹像素的深度 AbsRel 为 <strong>0.065 对 0.111</strong>，未跟踪像素为 <strong>0.082 对 0.207</strong>。另一个固定 ViT-L 训练对照中，刷新伪标签使零样本 NYUv2 AbsRel 从 <strong>0.121 降至 0.099</strong>。这些比较的相机条件和评估集不同，不能合并成一个统一增益。作者还发现，多视图充分时，经典解算器本身已是很强的自监督基线。</p>
+<p><strong>值得深读监督与公平基线。</strong> 多视全局一致仍需测试时 BA，纯旋转存在焦距／尺度歧义，动态对象被当作异常点；没有展示接触物理或机器人控制收益。专用代码、权重和完整伪标签未确认公开，无第三方复现。轻量验证可从数百个静态短片段起步，固定二维编码器，比较原始 BA、学生和刷新后的 BA，在跟踪／未跟踪像素上分别验收；避免只挑网络天然擅长的两视图条件。</p>
+<h2 id="10-waim用动作图像建立跨本体共享目标p1">10. WAIM：用动作图像建立跨本体共享目标｜P1</h2>
+<p><strong>作者与发布。</strong> Xuan Lv、Yuhang Huang、Junyan Xu 等，NUDT、Wuhan University、Beijing Humanoid Robot Innovation Center、PKU、Shenzhen University 等团队；16 日 UTC 投稿，17 日公告，预印本。<a href="https://arxiv.org/abs/2612.26898" target="_blank" rel="noopener noreferrer">论文</a>。研究如何在保持目标机器人动作标注量不变时，利用其他本体的经验。</p>
+<p>把末端位姿与夹爪状态渲染为统一约定的动作图像序列，与未来 RGB 一起进入预训练视频扩散骨干；Mixture-of-Transformers 中的本体专属轻量解码器再输出数值动作。联合目标包含未来 RGB、动作图像和本体动作的流匹配损失。约 <strong>7,000 小时跨本体示范</strong>提供训练经验；这与纯共享数值动作或隐式 latent action 的区别，是把运动监督显式变成视觉目标。</p>
+<p><strong>作者结果。</strong> Franka／AgiBot G2 三项任务、六个任务本体组合，每组合每方法 20 次；WAIM 平均 <strong>71.67%</strong>，分别训练的 π0.5 为 60.83%，提高 10.84 个百分点。但六组中只有四组胜出，G2 倒水 <strong>40% 持平</strong>，清理 <strong>75% 低于 80%</strong>。1,000 小时的固定容量与预算消融中，动作图像在 LIBERO-Plus 为 74.10%，数值末端位姿为 60.10%，为表示设计提供更直接的证据。</p>
+<p><strong>值得读跨本体归因，不宜只看总均值。</strong> 共享模型与各本体单独模型的比较还混合了数据共享和模型组织；论文表中的部分外部榜单直接引用既有结果，协议可能不同。末端图像也不能自动表达全身动力学或人手接触。当前未确认专用代码、权重或完整训练配方公开。轻量验证可固定目标本体数据，在两个简单夹爪上对比数值位姿、动作图像和打乱坐标约定三种方案，检验迁移是否依赖一致的渲染语义。</p>
+<h2 id="11-cascade同行评审版将技能积累与重复任务收益说清楚p1">11. CASCADE：同行评审版将技能积累与重复任务收益说清楚｜P1</h2>
+<p><strong>作者与发布。</strong> Xu Huang、Junwu Chen、Yuxing Fei、Zhuohan Li、Philippe Schwaller、Gerbrand Ceder；UC Berkeley、LBNL、EPFL。<strong>16 日 Nature Machine Intelligence 在线发表</strong>，已有同行评审；预印本和仓库较早，本次追踪新发表版本，不称代码首发。<a href="https://www.nature.com/articles/s42256-026-01350-5" target="_blank" rel="noopener noreferrer">论文</a>｜<a href="https://github.com/CederGroupHub/CASCADE" target="_blank" rel="noopener noreferrer">代码</a>｜<a href="https://doi.org/10.6084/m9.figshare.30924998" target="_blank" rel="noopener noreferrer">SciSkillBench 数据</a>。</p>
+<p>系统通过编排器选择简单或深层求解流程，结合检索、代码执行、反思、向量与图记忆，把成功用法保存为可执行技能；<strong>没有通过该流程更新基础模型权重</strong>。在 116 项材料／化学任务上，作者报告同 GPT-5 骨干、无记忆时 94.5%，Codex 为 85.3%、OpenClaw 为 82.8%；GPT-4.1-mini 读取 GPT-5 积累的记忆后从 72.8% 到 96.6%。后者针对已遇到或相关任务，不能改写成全新科学问题泛化率。</p>
+<p><strong>实验口径值得认真读。</strong> 记忆会跨三次重复保留；部分配置的系统错误从主成功率分母排除，主要外部比较配置则重跑失败，并另提供保留失败的统计。实验室案例有人工代码核验，EIS 测量也有人执行，不能当作无人介入的全自动科研。与 Voyager、技能库和科研 Agent 相比，它的价值是累积可执行用法及较完整的工具评估，而非已经证明无限递归自提升。</p>
+<p><strong>适合深入与实际复核。</strong> 当前确认 MIT 仓库有约 129 个代码文件，基准压缩包约 4.12 MB，参考解、结果和统计入口可见；未跑参考解，也未确认所有外部软件／数据依赖可无条件获取。轻量验证可挑二十个工具任务，分成原题、参数变化题和新工具题，比较空记忆、原始解缓存、抽象技能三支，计入全部失败、重试和检索成本；先验证迁移，再讨论自进化。</p>
+<h2 id="12-nemotron-35-decision开放权重的概率判断接口p1">12. Nemotron 3.5 Decision：开放权重的概率判断接口｜P1</h2>
+<p><strong>作者与发布。</strong> NVIDIA；官方文章作者 Udi Karpas、Mehran Maghoumi、Maryam Motamedi，<strong>15 日正式可用</strong>，本条为前一期遗漏回补。属于模型／权重／工具发布，未确认同行评审。<a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/" target="_blank" rel="noopener noreferrer">官方文章</a>｜<a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16" target="_blank" rel="noopener noreferrer">BF16 模型与模型卡</a>｜<a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4" target="_blank" rel="noopener noreferrer">NVFP4 权重</a>。</p>
+<p>模型约 <strong>8.49B</strong>，基于 Ministral 3 双向注意力架构；读取文本／JSON 证据、问题和选项，直接输出概率，而非先生成长解释。提供共享读取的快速模式与逐问题读取的准确模式，面向工具选择、路由和执行前检查；有后训练配方入口，但不能由家族“开放”宣传推定完整预训练数据已公开。相较昨天的 Gemini Decision 2，它增加了本地部署和可定制权重这一研究条件。</p>
+<p><strong>独立结果与官方速度分开。</strong> Artificial Analysis 测得 <strong>Decision Index 66、98 ms/task</strong>，使用预发布 DeepInfra NVFP4 接口；官方另报 RTX PRO 6000 上约 <strong>18 ms/decision</strong>。硬件、服务边界和每次读取的问题数不同，不能互换。它在小于 10B 开放模型中有竞争力，整体 Decision Index 仍低于当前全体中位数 68，并非准确率榜首。<a href="https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision" target="_blank" rel="noopener noreferrer">独立评测</a>／<a href="https://artificialanalysis.ai/decision-models/nemotron-3-5-decision" target="_blank" rel="noopener noreferrer">当前模型页</a>。</p>
+<p><strong>适合做轻量判断实验。</strong> 已核实 BF16 四个实际权重分片，仓库约 <strong>17.00 GB</strong>；NVFP4 单文件权重约 7.09 GB，仓库约 7.11 GB，许可为 OpenMDW 1.1。Hub 创建于 11 月，不把创建日期或 15 日修改日期单独当首次权重公开证据，正式可用以官方发布为准。模型只接收文本／JSON，不能直接充当视频物理 judge。可用同一批带真值的工具状态先测选项重排、重述、概率校准和拒答，把小模型误判导致的下游失败与节省时延一起计算。</p>
+<h2 id="spatial-intelligence-frontier-扫描">Spatial Intelligence / Frontier 扫描</h2>
+<p><strong>本轮确有窗口内重大官方新增，不能写成“没有更新”。</strong> π1、Seed-World、HappyOyster 1.5 与 Nemotron 已进入重点条目；Spatial Intelligence 始终作为独立主线，覆盖几何学习、3D／4D 世界、持续状态、Real-to-Sim 和可交互模拟。arXiv RO／CV／AI／LG 四入口合计取得 <strong>4,825 条分类记录、3,840 个唯一 ID</strong>，粗标题筛得 643 项，再定向读取 101 份摘要和 17 篇完整 HTML；这些是跨批次覆盖量，<strong>不是 72 小时重大成果数量</strong>。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>扫描范围</th>
+<th>本轮判断</th>
+<th>证据边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World Labs、Generalist AI、PI、DeepMind／Robotics、NVIDIA／Cosmos／GR00T</td>
+<td>π1 与 NVIDIA 新增进入候选；World Labs Atlas、Generalist GEN-1.6 等旧发布不重复</td>
+<td>PI 直连 429，以官方索引和报告段落补查；机器人分类首页不能替代全站／项目检索</td>
+</tr>
+<tr>
+<td>Figure、Skild AI、Field AI、1X、Meta FAIR、Anthropic、TRI</td>
+<td>已扫官方入口与日期关键词，未检到需要另增 Top 条目的窗口内发布</td>
+<td>TRI 直连 TLS 受限，采用官方索引兜底；不能因此断言完全没有更新</td>
+</tr>
+<tr>
+<td>Stanford、Berkeley、MIT、CMU、Princeton 及中国团队</td>
+<td>结合机构页与作者论文扫描；本期覆盖 NVIDIA、Google DeepMind、THU、BAAI、腾讯、字节、阿里和伯克利等</td>
+<td>Princeton 403；上海 AI Lab 旧新闻路径 404 后检查根站；BAAI／腾讯／百度部分页面为动态壳</td>
+</tr>
+<tr>
+<td>GitHub／Hugging Face／项目页</td>
+<td>核验实际目录、模型分片、数据文件和许可；不以“Code”按钮代表实现到位</td>
+<td>Cardea 无实现；Narcissus 指向待完整发布的共享仓库；EtherWM 工件仍 TODO</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>已进入候选池、今天未列为重点的工作（Selection）。</strong> <a href="https://arxiv.org/abs/2612.26339" target="_blank" rel="noopener noreferrer">PanoWorld 2.0</a>把整屋重建与生成连接起来，3,118 套房屋、500 套留出；十套房屋八轮闭环中房间 F1 从 93.69% 到 41.30%，建筑元素从 58.09% 到 3.63%，说明闭环未必自我修复。<a href="https://arxiv.org/abs/2612.26709" target="_blank" rel="noopener noreferrer">AuraWorld</a>研究按世界训练渲染适配器；<a href="https://arxiv.org/abs/2612.26488" target="_blank" rel="noopener noreferrer">CoLa-WAM</a>研究紧凑任务 latent；<a href="https://arxiv.org/abs/2612.26902" target="_blank" rel="noopener noreferrer">StreamRUA</a>研究缓冲指令提交前的实时重验证。<a href="https://arxiv.org/abs/2612.26909" target="_blank" rel="noopener noreferrer">Knowing Is Not Acting</a>报告表示探针改善但扰动初态成功率下降，值得与 WAIM／SSUP3R 的下游归因对读。</p>
+<p><a href="https://arxiv.org/abs/2612.26856" target="_blank" rel="noopener noreferrer">GigaBrain-R0</a>也已检到：固定 GPT-6 Astra 监督重置与判分，冻结 VLA 后训练轻量 actor–critic；五任务末十次连续成功的训练窗口，不等于所有运行长期稳定。独立最终策略表为均值 <strong>98%</strong>，其中扎带任务 90%；代码链接当前 404，暂列持续跟踪。<a href="https://cloud.tencent.com/document/product/1823/142355" target="_blank" rel="noopener noreferrer">Hy3D 3.6 flash 官方文档</a>已确认 15 日更新与 API，官方约 20 秒几何／60 秒纹理的宣传不构成物理资产认证；不把旧 3.6、PolyGen flash 和本次版本混为一谈。Seedance 2.6、MLCommons Agentic Security 1.0 等也进入发布候选，今日优先展开与空间／控制机制和可执行评估关联更强的条目。</p>
+<p><strong>重大遗漏兜底已执行。</strong> 最终筛选前用 broader web 交叉检索 Spatial Intelligence、World Model、Physical AI、Robot Foundation Model、Human-to-Robot、Real-to-Sim、3D／4D World Generation、Agent／Self-Evolution 及主要机构。由此补回本轮初扫因官方 PI 页面访问受限而遗漏的 π1，并确认 HappyOyster、Hy3D flash 和 Nemotron 的窗口内新增。前一期未入池与本期已入池后未展开，分别记作 Retrieval Failure 和 Selection；访问受限保留为检索边界。</p>
+<h2 id="今日研究地图">今日研究地图</h2>
+<p>持续地图保留 Dreamer／JEPA、NeRF／3DGS／DUSt3R／VGGT、RialTo／Digital Cousins、VLA／WAM、层级 RL 与技能 Agent 等参照。下表是问题分类与机会，不规定统一架构或实验先后门槛。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题分类</th>
+<th>今天的工作与近期趋势</th>
+<th>未解决 gap</th>
+<th>可形成论文的机会</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础模型如何理解并执行动作</td>
+<td>π1、WAIM；动作进入预训练，运动监督跨本体共享</td>
+<td>辅助目标、数据规模、接口组织的贡献仍混合</td>
+<td>等数据／预算地检验动作原生训练与共享动作表示</td>
+</tr>
+<tr>
+<td>想象何时能帮助决策</td>
+<td>Cardea、EtherWM；从联合预测转向选择性读取与动作纠偏</td>
+<td>画质、动作跟随与闭环收益缺少统一因果联系</td>
+<td>错误未来／错误动作干预下的状态依赖收益图谱</td>
+</tr>
+<tr>
+<td>世界模型何时能替代实验</td>
+<td>TwinTrial；逐次真值取代单一汇总相关</td>
+<td>高置信假失败、类别失衡与真实重复噪声</td>
+<td>跨站点配对判决、可校准拒绝替代的评估协议</td>
+</tr>
+<tr>
+<td>几何与持续世界如何保持</td>
+<td>SSUP3R、Seed-World、HappyOyster、PanoWorld 候选</td>
+<td>动态几何、跨会话状态、循环误差累积</td>
+<td>几何与对象状态分离打分的可重放交互测试</td>
+</tr>
+<tr>
+<td>数字孪生如何支持真实迁移</td>
+<td>Narcissus、WMsysID；真实反馈修订参数、保护与程序</td>
+<td>外观逼真不等于动力学正确，可辨识性依赖动作</td>
+<td>按可辨识性选择真实采集动作与孪生修订内容</td>
+</tr>
+<tr>
+<td>Agent 如何积累可靠能力</td>
+<td>CASCADE、Nemotron，GigaBrain 候选</td>
+<td>重复任务记忆与新任务迁移混淆，判断错误会进入闭环</td>
+<td>等总成本的技能迁移、判分校准和错误记忆消融</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="今日研究机会与轻量验证">今日研究机会与轻量验证</h2>
+<p><strong>机会一：证明“想象值得读取”，而不是只证明会生成。</strong> 以三个任务、二十个固定初态起步，比较真实未来、时间打乱未来、动作错配未来与不读未来。门控收益必须在新初态保留，并同时报告完整成功率和任务进展。这个实验连接 Cardea 与 TwinTrial，成本主要在受控 rollout，不必重训 33B 模型。</p>
+<p><strong>机会二：用最少真实动作校准有用参数。</strong> 先在小系统保留参数真值，让高不确定性参数保持原随机化范围，仅更新经过覆盖率检验的参数；比较随机采集、预测误差最大采集和辨识信息最大采集。成功标准同时包含参数误差、预测误差和未见控制器的迁移排序，防止只把孪生拟合得更像原策略。</p>
+<p><strong>机会三：建立持续世界的操作日志与状态真值。</strong> 十个可控场景足够起步，记录开门、搬物、遮挡、返回、会话重建与撤销。将可复用 World 定义、Session 内状态和跨 Session 恢复分别验收，并用可执行场景引擎提供真值。漂亮长视频可以参加测试，但不能替代状态记录。</p>
+<p><strong>机会四：技能积累是否超出答案缓存。</strong> 二十个工具任务按原题、参数迁移和新工具划分，冻结基础模型，比较空记忆、原解缓存和可执行抽象技能；再向记忆注入少量错误技能。把全部失败、人工纠正、重试、检索和判断调用纳入预算，观察小 Decision 模型节约的成本能否抵消错误升级的代价。</p>
+<h2 id="证据状态与可复现性">证据状态与可复现性</h2>
+<p><strong>本轮完成的是论文／官方正文、项目与资源核验，没有运行模型训练、GPU 推理、付费 API、仿真任务或真实机器人实验。</strong> 除 Nemotron 的指定第三方通用判断评测外，条目中的实验数字均为作者／官方报告；同行评审、资源开放和独立复现是三条不同的证据轴。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>工作</th>
+<th>已核实</th>
+<th>尚未验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>π1</td>
+<td>官方发布、报告索引中的方法与协议</td>
+<td>直连全文 PDF 受限；完整工件与第三方复现</td>
+</tr>
+<tr>
+<td>Seed-World</td>
+<td>官方邀测 API、60 秒会话与录制规格</td>
+<td>实测延迟／物理真实性／跨会话交互状态</td>
+</tr>
+<tr>
+<td>HappyOyster 1.5</td>
+<td>官方版本与三分钟以上交互描述</td>
+<td>1.5 专属公共 API、模型工件、共同基准</td>
+</tr>
+<tr>
+<td>Narcissus</td>
+<td>论文与项目、六次布局运行、共享仓库状态</td>
+<td>专用完整代码、跨站点和大样本迁移</td>
+</tr>
+<tr>
+<td>WMsysID</td>
+<td>方法、可辨识性和真机条件</td>
+<td>专用实现、权重、日志和独立区间校准</td>
+</tr>
+<tr>
+<td>TwinTrial</td>
+<td>419 次配对设计、逐次一致性、类别分布</td>
+<td>专用权重／完整记录、跨站点复测</td>
+</tr>
+<tr>
+<td>Cardea</td>
+<td>方法、20 次真机对照、MIT 占位仓库</td>
+<td>实现、检查点、更多任务真机泛化</td>
+</tr>
+<tr>
+<td>EtherWM</td>
+<td>论文、长预测与小样本硬件表</td>
+<td>项目代码／权重／数据仍 TODO</td>
+</tr>
+<tr>
+<td>SSUP3R</td>
+<td>几何监督、刷新对照和局限</td>
+<td>专用工件、动态世界与控制收益</td>
+</tr>
+<tr>
+<td>WAIM</td>
+<td>共享模型设计、六组真机及同预算表示消融</td>
+<td>开放工件、完整协议统一与全身迁移</td>
+</tr>
+<tr>
+<td>CASCADE</td>
+<td>同行评审版、MIT 实现、基准文件入口</td>
+<td>本地参考解重跑、独立新任务迁移</td>
+</tr>
+<tr>
+<td>Nemotron</td>
+<td>实际 BF16／NVFP4 权重、许可、第三方评测</td>
+<td>本地复测、任务概率校准和下游收益</td>
+</tr>
+</tbody>
+</table></div>
+<p>今天先读 <strong>π1 的预训练与评估定义，再读 TwinTrial 的逐次判决表</strong>。若只做一个验证，先建立二十个配对初态的真实／想象结果混淆矩阵，再决定是否投入更大的世界模型训练或数字孪生工程。</p></article><nav class="issue-pagination" aria-label="相邻日报"><a class="older" href="../2026-12-16/"><span>← 上一期 · 2026-12-16</span><strong>JiT-World · WindowWorld0 · InSpatio-R2S2R</strong></a><span></span></nav><p class="article-end">读到这里，留一个问题给明天。<a href="../../map/">查看持续研究地图 ↗</a></p></div></div></main>
+<footer class="site-footer wrap"><div><strong>Yunhe / 科研日报</strong><p>把每天的发现，留给下一次思考。</p></div><div class="footer-right"><span>以原始来源为依据 · 证据状态见各期正文</span><a href="../../feed.xml">RSS 订阅 ↗</a></div></footer><button class="back-top" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
+</body></html>
