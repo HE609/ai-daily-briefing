@@ -1,5 +1,45 @@
 # 研究地图：空间智能与通用 AI（持续更新）
 
+## 2026-12-17 地图快照
+
+窗口 2026-12-14 17:00—2026-12-17 17:00，Asia/Shanghai。十二项：π1、Seed-World 1.0 Preview、HappyOyster 1.5、Narcissus、WMsysID、TwinTrial／Ego-100k、Cardea、EtherWM、SSUP3R、WAIM、CASCADE、Nemotron 3.5 Decision。七篇预印本16日UTC投稿、17日公告；CASCADE是16日同行评审版，代码／预印本更早。HappyOyster、Hy3D flash、Nemotron上一期未形成独立候选，按Retrieval Failure回补；Nemotron名字已在榜单中出现但未追溯发布与权重；本轮已检索未展开的PanoWorld、AuraWorld、CoLa-WAM、StreamRUA、GigaBrain等是Selection。保留既有研究目标与历史地图，不规定统一架构或实施顺序。
+
+持续地图保留 Dreamer／JEPA、NeRF／3DGS／DUSt3R／VGGT、RialTo／Digital Cousins、VLA／WAM、层级 RL 与技能 Agent 等参照。下表是问题分类与机会，不规定统一架构或实验先后门槛。
+
+| 问题分类 | 今天的工作与近期趋势 | 未解决 gap | 可形成论文的机会 |
+|---|---|---|---|
+| 基础模型如何理解并执行动作 | π1、WAIM；动作进入预训练，运动监督跨本体共享 | 辅助目标、数据规模、接口组织的贡献仍混合 | 等数据／预算地检验动作原生训练与共享动作表示 |
+| 想象何时能帮助决策 | Cardea、EtherWM；从联合预测转向选择性读取与动作纠偏 | 画质、动作跟随与闭环收益缺少统一因果联系 | 错误未来／错误动作干预下的状态依赖收益图谱 |
+| 世界模型何时能替代实验 | TwinTrial；逐次真值取代单一汇总相关 | 高置信假失败、类别失衡与真实重复噪声 | 跨站点配对判决、可校准拒绝替代的评估协议 |
+| 几何与持续世界如何保持 | SSUP3R、Seed-World、HappyOyster、PanoWorld 候选 | 动态几何、跨会话状态、循环误差累积 | 几何与对象状态分离打分的可重放交互测试 |
+| 数字孪生如何支持真实迁移 | Narcissus、WMsysID；真实反馈修订参数、保护与程序 | 外观逼真不等于动力学正确，可辨识性依赖动作 | 按可辨识性选择真实采集动作与孪生修订内容 |
+| Agent 如何积累可靠能力 | CASCADE、Nemotron，GigaBrain 候选 | 重复任务记忆与新任务迁移混淆，判断错误会进入闭环 | 等总成本的技能迁移、判分校准和错误记忆消融 |
+
+### 新证据与口径边界
+
+- [π1](https://www.pi.website/blog/pi1)：动作原生8B骨干、视频辅助目标不要求部署生成；6分53秒是人工任务时长下50%拟合进展，非完整成功。短任务四分位49%语义相似，长四分位0%。直连429，官方索引与报告段落交叉核对；未做本地全文PDF审阅或模型实验。
+- [Seed-World](https://docs.volcengine.com/docs/ark/seed-world-1-0?lang=zh)：15日文档、16日公开亮相；60秒Session、720p24fps录制、JSONL；World定义7天不等于交互状态跨会话持久。邀测API，无公开训练工件核验。
+- [HappyOyster1.5](https://www.alibabacloud.com/blog/alibaba-unveils-happyoyster-1-5-world-model-and-qwen-audio-3-1-live-voice-model_603892)：15日版本、16日官方文章；三分钟以上、数秒文本响应为官方描述，未推定底层记忆机制与1.5公共API。
+- [Narcissus](https://arxiv.org/abs/2612.26114)：24平台重建不等于24真机迁移；53%单帧盲判非物理认证。Cat+五未见布局134目标格、六次连续运行，非134独立成功。整流程对照混合标定／保护／恢复；共享仓库无实现文件，完整发布pending。
+- [WMsysID](https://arxiv.org/abs/2612.25700)：65参数误差.073、真模拟器CMA充分预算更准；完整Laplace踏步24.9→5.9%、点估计5.6%但转矩高；179参数85项难辨识，训练分布与校准不可省略。
+- [TwinTrial](https://arxiv.org/abs/2612.26425)：419真机配对、judge97.1%；τ=1仍逐次46%错，闭环47.5—52.3%vs真重复71.4%；RoboArena107失败12成功，九成一致不可脱离类别分布。
+- [Cardea](https://arxiv.org/abs/2612.27229)：困难七任务63.8vs59.7vs固定门oracle61.3，真机9/20vs5/20、6/20；在线门控逐任务，推理仍近完整模型，MIT仓库无实现／检查点。
+- [EtherWM](https://arxiv.org/abs/2612.26939)：末段20.2vs17.6dB、二维轨迹分非三维厘米；Franka12/20vs7/20、14/24vs8/24，32A800训练，工件TODO。
+- [SSUP3R](https://arxiv.org/abs/2612.27153)：二维预训练+BA伪标签+刷新，不是无预训练；tracked .065vs.111/untracked .082vs.207，刷新NYU .121→.099为另组协议；静态BA纯旋转与动态局限。
+- [WAIM](https://arxiv.org/abs/2612.26898)：真实71.67vs60.83、仅4/6组赢，G2倒水持平清理更差；表示消融同预算74.10vs60.10，专用开放工件未确认。
+- [CASCADE](https://www.nature.com/articles/s42256-026-01350-5)：同行评审不等独立复现；94.5vs85.3vs82.8，72.8→96.6是已遇到／相关题记忆复用，重复保留与失败分母须区分。MIT129代码文件／约4.12MB数据入口，外部依赖与新题迁移未验收。
+- [Nemotron](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16)：8.49B文本／JSON判断，BF16约17GB、FP4仓库7.11GB实际权重，OpenMDW1.1；AA66／98ms端点对官方18ms不同边界，非视频物理judge。
+
+### 下一次优先核验
+
+1. π1：全文PDF、伙伴API具体模型、训练与评估拆分、完整成功率及人工介入。
+2. TwinTrial／Cardea／EtherWM：同初态逐次真值、错误未来干预、假失败与小样本置信区间；实际代码／权重。
+3. Narcissus／WMsysID：完整工件、物理参数真值、可辨识动作、跨控制器排序与真实日志。
+4. Seed／Happy／PanoWorld：Session内／跨Session状态与循环几何分别验收，不以定义保留期替代交互状态。
+5. CASCADE／Nemotron：冻结模型、空记忆／答案缓存／抽象技能、独立新任务、等总预算与概率校准。
+
+建议 π1→TwinTrial→Narcissus→WMsysID→Cardea；最便宜首测为三策略×二十配对初态的真实／想象判决混淆矩阵。
+
 ## 2026-12-16 地图快照
 
 窗口 2026-12-13 09:10—2026-12-16 09:10，Asia/Shanghai。十二项：JiT-World、GenMap、HiDream-A1／API World、InSpatio-R2S2R、WindowWorld0、ImPress、AtomHarness、4DCodeArena、Zevo、Gemini Decision 2、DeepSeek-V4.1-Flash-1214、Sakana Code／Fugu Max v2。九篇14日UTC预印本、15日公告，以及DeepSeek14日更新，均不在上一轮保存的候选记录中，按 Retrieval Failure 回补；本轮已检到而未展开的SPAR、Uni-StereoX、StreamST-WM、DreamPrint、RSI-Audit是Selection。GenMap8日权重、Zevo更早代码不改写为新资源首发。15日十项无新证据不机械重复。
