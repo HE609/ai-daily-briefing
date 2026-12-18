@@ -1,5 +1,47 @@
 # 研究地图：空间智能与通用 AI（持续更新）
 
+## 2026-12-18 地图快照
+
+窗口 2026-12-15 09:10—2026-12-18 09:10，Asia/Shanghai。十一项：Proxima-1、Steel 0.4.0、NanoRelive、MOSAIC/ReWAM、L1FT、XRZero-G1、FAR-1 Manipulation、Fi-1-Preview、Hydra、Anthropic Agent scaling/Claude Conjectures、Gemini Live Duplex 1。Steel v0.4.0 发布于 18日02:12 CST；Fi-1为17日API发布。Nano/MOSAIC/L1FT已在昨日实际候选文件，属于Selection后续展开。Proxima/FAR/Hydra/Gemini/Anthropic15日报告此前未形成独立候选，记录Retrieval Failure；XR报告13日、数据14日已公开，17日正式发布传播不能改写资源首发。保留所有历史地图，不规定统一架构或强制实验顺序。
+
+
+持续地图保留 Dreamer／JEPA、NeRF／3DGS／DUSt3R／VGGT、RialTo／Digital Cousins、UMI、VLA／WAM 与研究 Agent 等参照。下面是问题与证据的连接，不规定所有工作必须采用同一架构或实验顺序。
+
+| 问题分类 | 今天的工作与趋势 | 未解决 gap | 可形成论文的机会 |
+|---|---|---|---|
+| 真实空间怎样变成可运行世界 | Proxima-1、Steel：对象、碰撞和机械闭环进入交付接口 | 外观／稳定性与真实接触参数仍脱节 | 跨引擎物理契约、参数可辨识性与迁移误差分解 |
+| 世界状态怎样控制生成画面 | NanoRelive，LORE 候选：显式状态、局部记忆、生成修复分工 | 固定视觉记忆可能抵抗编辑；遗忘与永久保存取舍 | 删除／返回／循环相机下的状态和画面双重评估 |
+| 历史何时有助于动作 | MOSAIC、Fi-1：按任务检索与视觉历史监督 | 检索正确仍可能用不对；压缩与存储成本混淆 | 后置指令、真值替换与共同初态的因果评估 |
+| 人体数据怎样跨机器人 | XRZero-G1、Fi-1：相对接口与指尖标签 | 同步、夹爪形态、控制器贡献难分离 | 固定数据预算的时序／几何／接触扰动误差图谱 |
+| 大模型怎样有效闭环 | L1FT、FAR：单步动作、推理、硬件协同 | 模型前向加速未必降低完整任务成本 | 同精度、同重规划频率、同失败分母的延迟比较 |
+| Agent 怎样扩大有效研究产出 | Hydra、Anthropic：训练协作和团队扩展 | 隐藏工具成本、共享设备与验证限制 | 同总预算下的规模律、错误传播和队列瓶颈 |
+| 实时多模态怎样支持操作 | Gemini Live：连续观察与输出重叠 | 说话流畅与及时撤销错误动作之间缺直接证据 | 过期观察／新指令竞争下的任务级实时基准 |
+
+
+### 新证据与口径边界
+
+- [Proxima-1](https://spaitial.ai/blog/proxima-1-release)：对象、碰撞体、估计质量摩擦、四引擎/格式导出。官方策略回放未证明真实Sim2Real；稳定性不等物理参数真值，典型生成65分钟至4小时以上。无完整工件核验。
+- [Steel0.4](https://skild.ai/blogs/loops-of-steel)：20闭环机构Steel/Kamino8.7×、MuJoCoWarp/Kamino5.8×，后者不是Steel/MuJoCo倍率。另4大型无闭环Steel/MuJoCo4.3×；共同精度、各自最快batch、Blackwell、纯仿真。直接解CUDA/结构匹配；实际开源版本与示例，不等RL和真机验证。
+- [NanoRelive](https://arxiv.org/abs/2612.27224)：43.29render vs15.43E2EFPS/0.91sfirst/15.6GiB，排除加载编译I/O等。99场景质量/33场景计时，非任意新动作物理预测；LagerSSIM/渲染速度/显存仍优。27Python/7.01GB权重，scene builder非商用；大编辑可能被旧记忆修复回去。
+- [MOSAIC](https://arxiv.org/abs/2612.27226)：dense44.1/Native43.3/Sup64.9/Agent90.3；Agent动作模型用真值历史训练。真机2任务每16次，Sup53.1/Agent71.9/dense28.1；CRR16→52是真值检索干预，SRP不升；存储非恒定。仓库7文件0实现，工件待发。
+- [L1FT](https://arxiv.org/abs/2612.27170)：直接L1动作监督+保留非动作目标，FastWAM91.20→91.30%，562.31→131.35ms；主要保能力而非显著提升。3.3—4.3×含I/O原生；15.6—24.4×编译并排除I/O；RoboTwin完整训练64A100。实际实现、6checkpoint+noise88.27GB；上游另许可。
+- [XRZero](https://github.com/X-Square-Robot/XRZero-G1)：740真机总量，触觉67.5→80，移动5%替换53.75→63.75，桌面93.3为mean peak。零机器人数据仅目标后训练，预训练/标定/评估/失败发现含机器人。3子集meta总4871轨迹10800012帧30Hz≈100h/607.85GB；2Python回放工具非完整策略，权重未核实。
+- [FAR](https://far.amazon/blog/far-1-manipulation/)：60B稀疏，52.3→92.4为6任务子目标进展分非整任务SR，每任务10次。四工位近4h1089条码14见过；7s/514h为另Draco条件。100kGPUh/轮、工件未核实。
+- [Fi-1](https://feagine.com/blog/fi1)：指尖参考/弧长路点/保失败观察零动作loss/因果监督；36B仅媒体参数证据。博客295/339=87.02，组合分86.53；基准站实际JSONoverall84.73/static83.33/dynamic86.25，明确未独立重测，差异未解。0.383ms仅轨迹头；52s完整任务/.029USD/.010合批仅推理。API审核，无完整开放工件。
+- [Hydra](https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf)：321BMoE/RL/CISPO/212Btokens1000GB300；WANDR65.5→80.6及97→69.3min为建模延迟。Vals单Agent55.77法律/63.52金融可独立查表，非团队科研验证；实际328.35GB权重MIT，34rs/py harnessApache非完整RL平台。
+- [Anthropic](https://www.anthropic.com/institute/scaling-agents)：14内部任务10/30/100等Agent时，95%目标快10×、输出token多14%，非全成本。显微镜共享设备瓶颈。17日[Conjectures](https://www.anthropic.com/conjectures)为待外部确认候选，非批量证实发现；内部流程与模型未完整开放。
+- [GeminiLive](https://deepmind.google/models/model-cards/gemini-live-duplex-1/)：Duplex88.4FullDuplex；88TauVoice属于Live1不可混用。API无公开权重/配方，未验证实时操作收益。
+
+### 下一次优先核验
+
+1. Proxima/Steel：有真值物体的跨引擎物理契约，固定共同精度与仿真时间；真实接触和迁移日志。
+2. Nano/MOSAIC：编辑状态与画面双真值、真值/随机历史替换、存储与完整时延；MOSAIC实际工件发布。
+3. XRZero/Fi-1：同步/夹爪几何/接触三轴消融；Fi-1博客与基准JSON差异、API公开协议；XR完整策略与权重。
+4. L1FT/FAR：共同初态和重规划频率、完整成功率/进展/介入率、真实系统总成本。
+5. Hydra/Anthropic/Gemini：固定总token+工具+设备预算，独立候选验证和错误传播，连续观察下及时撤销。
+
+建议 Proxima→Steel→NanoRelive→MOSAIC→Hydra。最便宜首测：十物体×两引擎×三操作，逐项替换资产参数真值。本轮未运行模型、付费API、仿真或真机任务。
+
 ## 2026-12-17 地图快照
 
 窗口 2026-12-14 17:00—2026-12-17 17:00，Asia/Shanghai。十二项：π1、Seed-World 1.0 Preview、HappyOyster 1.5、Narcissus、WMsysID、TwinTrial／Ego-100k、Cardea、EtherWM、SSUP3R、WAIM、CASCADE、Nemotron 3.5 Decision。七篇预印本16日UTC投稿、17日公告；CASCADE是16日同行评审版，代码／预印本更早。HappyOyster、Hy3D flash、Nemotron上一期未形成独立候选，按Retrieval Failure回补；Nemotron名字已在榜单中出现但未追溯发布与权重；本轮已检索未展开的PanoWorld、AuraWorld、CoLa-WAM、StreamRUA、GigaBrain等是Selection。保留既有研究目标与历史地图，不规定统一架构或实施顺序。
