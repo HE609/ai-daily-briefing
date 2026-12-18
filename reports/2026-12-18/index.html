@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f8f3">
+<title>2026-12-18｜Proxima-1 · Steel 0.4.0 · NanoRelive · Yunhe</title><meta name="description" content="显式世界、动作接口与计算预算正在成为可以分别检验的研究对象。">
+<link rel="canonical" href="https://he609.github.io/ai-daily-briefing/reports/2026-12-18/"><meta property="og:type" content="article"><meta property="og:title" content="2026-12-18｜Proxima-1 · Steel 0.4.0 · NanoRelive"><meta property="og:description" content="显式世界、动作接口与计算预算正在成为可以分别检验的研究对象。"><meta property="og:url" content="https://he609.github.io/ai-daily-briefing/reports/2026-12-18/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="alternate" type="application/atom+xml" title="Yunhe 科研日报" href="../../feed.xml">
+<link rel="stylesheet" href="../../assets/site.css?v=9f1bc03d04"><script defer src="../../assets/site.js?v=9f1bc03d04"></script></head>
+<body data-root="../../"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../" aria-label="Yunhe 科研日报首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h10v20H5zM17 6h10v20H17z"/><path d="M9 11h2m-2 5h2m10-5h2m-2 5h2"/></svg><span>Yunhe <span class="brand-divider">/</span> 科研日报<small>RESEARCH, DAY BY DAY</small></span></a>
+<nav aria-label="主导航"><a href="../../latest/">最新一期</a><a href="../../#archive">历史归档</a><a href="../../map/">研究地图</a><a class="github-nav" href="https://github.com/HE609/ai-daily-briefing" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main" class="wrap reader"><a class="breadcrumb" href="../../#archive">← 返回日报归档</a><header class="article-header"><p class="eyebrow">空间智能与通用 AI <span> / </span> RESEARCH DAILY</p><h1>Proxima-1 · Steel 0.4.0 · NanoRelive</h1><p class="article-deck">显式世界、动作接口与计算预算正在成为可以分别检验的研究对象。</p><div class="article-meta"><time datetime="2026-12-18">2026 / 12 / 18</time><span>约 23 分钟阅读</span><div class="tags"><span class="tag">空间智能</span><span class="tag">具身智能</span><span class="tag">Agent</span></div></div></header>
+<div class="reader-layout"><aside class="toc"><details open><summary>本期目录 <span aria-hidden="true">⌄</span></summary><nav aria-label="本期目录"><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%B2%BE%E8%AF%BB%E9%A1%BA%E5%BA%8F">今日精读顺序</a><a class="toc-level-2" href="#%E9%87%8D%E7%82%B9%E8%AE%BA%E6%96%87-%E6%A8%A1%E5%9E%8B-%E9%A1%B9%E7%9B%AE">重点论文 / 模型 / 项目</a><a class="toc-level-2" href="#1-proxima-1%E6%89%8B%E6%9C%BA%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90%E5%8F%AF%E4%BB%BF%E7%9C%9F%E5%9C%BA%E6%99%AFp0">1. Proxima-1：手机视频生成可仿真场景｜P0</a><a class="toc-level-2" href="#2-steel-040%E6%8A%8A%E6%9C%BA%E6%A2%B0%E9%97%AD%E7%8E%AF%E4%BF%9D%E7%95%99%E5%9C%A8%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%BB%BF%E7%9C%9F%E9%87%8Cp0">2. Steel 0.4.0：把机械闭环保留在机器人仿真里｜P0</a><a class="toc-level-2" href="#3-nanorelive%E7%94%A8%E6%98%BE%E5%BC%8F%E5%9C%BA%E6%99%AF%E4%B8%8E%E4%B8%80%E6%AC%A1%E7%94%9F%E6%88%90%E5%AE%9E%E7%8E%B0%E4%BA%A4%E4%BA%92%E5%9B%9E%E6%94%BEp0">3. NanoRelive：用显式场景与一次生成实现交互回放｜P0</a><a class="toc-level-2" href="#4-mosaic-rewam%E6%8C%87%E4%BB%A4%E5%88%B0%E6%9D%A5%E4%B9%8B%E5%90%8E%E6%80%8E%E6%A0%B7%E6%89%BE%E5%88%B0%E6%9C%89%E7%94%A8%E5%8E%86%E5%8F%B2p0">4. MOSAIC / ReWAM：指令到来之后，怎样找到有用历史｜P0</a><a class="toc-level-2" href="#5-l1ft%E4%B8%80%E6%AC%A1%E5%8A%A8%E4%BD%9C%E9%A2%84%E6%B5%8B%E6%98%AF%E5%90%A6%E7%9C%9F%E7%9A%84%E9%9C%80%E8%A6%81%E8%92%B8%E9%A6%8Fp1">5. L1FT：一次动作预测，是否真的需要蒸馏｜P1</a><a class="toc-level-2" href="#6-xrzero-g1%E6%8A%8A%E9%87%87%E9%9B%86%E8%AF%AF%E5%B7%AE%E4%B8%8E%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BF%81%E7%A7%BB%E5%A4%B1%E8%B4%A5%E8%81%94%E7%B3%BB%E8%B5%B7%E6%9D%A5p1">6. XRZero-G1：把采集误差与机器人迁移失败联系起来｜P1</a><a class="toc-level-2" href="#7-far-1-manipulation%E4%BB%8E%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BF%AD%E4%BB%A3%E5%88%B0%E9%95%BF%E6%97%B6%E9%97%B4%E8%BF%90%E8%A1%8Cp1">7. FAR-1 Manipulation：从预训练迭代到长时间运行｜P1</a><a class="toc-level-2" href="#8-fi-1-preview%E4%BB%A5%E6%8C%87%E5%B0%96%E8%BD%A8%E8%BF%B9%E8%BF%9E%E6%8E%A5%E4%B8%8D%E5%90%8C%E6%9C%BA%E5%99%A8%E4%BA%BAp1">8. Fi-1-Preview：以指尖轨迹连接不同机器人｜P1</a><a class="toc-level-2" href="#9-hydra%E8%AE%AD%E7%BB%83%E5%A4%9A-agent-%E7%A0%94%E7%A9%B6%E8%80%8C%E9%9D%9E%E5%8F%AA%E5%A2%9E%E5%8A%A0%E5%B9%B6%E5%8F%91p0">9. Hydra：训练多 Agent 研究，而非只增加并发｜P0</a><a class="toc-level-2" href="#10-anthropicagent-%E5%9B%A2%E9%98%9F%E6%89%A9%E5%B1%95%E4%B8%8E-claude-conjecturesp1">10. Anthropic：Agent 团队扩展与 Claude Conjectures｜P1</a><a class="toc-level-2" href="#11-gemini-live-duplex-1%E6%8C%81%E7%BB%AD%E7%9C%8B%E5%90%AC%E8%AF%B4%E7%9A%84%E5%AE%9E%E6%97%B6%E6%A8%A1%E5%9E%8Bp1">11. Gemini Live Duplex 1：持续看、听、说的实时模型｜P1</a><a class="toc-level-2" href="#spatial-intelligence-frontier-%E6%89%AB%E6%8F%8F">Spatial Intelligence / Frontier 扫描</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E5%9C%B0%E5%9B%BE">今日研究地图</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E6%9C%BA%E4%BC%9A%E4%B8%8E%E8%BD%BB%E9%87%8F%E9%AA%8C%E8%AF%81">今日研究机会与轻量验证</a><a class="toc-level-2" href="#%E8%AF%81%E6%8D%AE%E7%8A%B6%E6%80%81%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0%E6%80%A7">证据状态与可复现性</a></nav></details><div class="reader-actions"><button type="button" id="copy-link">复制本期链接 ↗</button><a href="../../raw/2026-12-18.md" download>下载 Markdown ↓</a></div></aside><div class="article-column"><div class="original-title">空间智能与通用 AI 科研晨报 <span>｜</span> 2026-12-18</div><article class="prose"><p>检索窗口为 <strong>2026-12-15 09:10—2026-12-18 09:10，Asia/Shanghai</strong>，优先关注最近一天，必要时回看 72 小时。对照昨天的完整日报、候选记录和持续地图去重：π1、TwinTrial、Narcissus、WMsysID 等没有新增证据，不机械重复；NanoRelive、MOSAIC、L1FT 昨日已经进入候选池，今天属于继续筛选，不能写成今日首发。可访问的 arXiv 分类与 new 页面最新公告仍为 17 日。</p>
+<p><strong>今天最重要的新增判断是：显式世界、动作接口与计算预算正在成为可以分别检验的研究对象。</strong> Steel 0.4.0 带来北京时间今天凌晨的新版本；Fi-1 的窗口内 API 发布值得观察。另补回此前未充分追踪的 Proxima-1、FAR-1 Manipulation、Hydra、Gemini Live 与 Anthropic Agent 规模研究：它们属于官方发布检索遗漏回补，不以“筛选”解释。下面保留十一项有明确机制或发布价值的工作；P0／P1 表示阅读优先级，不代表结果已获独立复现。</p>
+<h2 id="今日精读顺序">今日精读顺序</h2>
+<p><strong>今天我建议的精读顺序是：Proxima-1 → Steel 0.4.0 → NanoRelive → MOSAIC → Hydra。</strong></p>
+<ul>
+<li><strong>Proxima-1</strong>：先看从手机视频到物体、碰撞体和仿真导出的完整产品接口，建立“可运行世界”的验收问题。</li>
+<li><strong>Steel 0.4.0</strong>：再看机械闭环如何改变动力学和计算成本，并核对共同精度下的吞吐口径。</li>
+<li><strong>NanoRelive</strong>：理解显式场景状态与生成渲染如何分工，尤其是吞吐、首帧和完整流程时延的区别。</li>
+<li><strong>MOSAIC</strong>：学习如何用同一段历史、同一初态和不同后置指令，区分找不到证据与不会使用证据。</li>
+<li><strong>Hydra</strong>：最后读多 Agent 的训练与成本设计，再对照 Anthropic 的团队扩展研究，思考并行何时有净收益。</li>
+</ul>
+<h2 id="重点论文-模型-项目">重点论文 / 模型 / 项目</h2>
+<h2 id="1-proxima-1手机视频生成可仿真场景p0">1. Proxima-1：手机视频生成可仿真场景｜P0</h2>
+<p><strong>SpAItial Team，SpAItial；12 月 16 日官方产品与开发接口发布，无已核实同行评审论文。</strong> <a href="https://spaitial.ai/blog/proxima-1-release" target="_blank" rel="noopener noreferrer">官方发布</a>介绍了从手机扫描到独立物体网格、补全房间结构、PBR 材质、凸碰撞体及质量／摩擦估计的流水线。与 Echo-3 的 Gaussian splat、Echo-3 Mesh 的静态网格相比，这次新增的是对象级模拟角色和可执行物理场景，而不只是另一种视觉重建输出。</p>
+<p>系统把物体分成可移动、支撑、固定或排除等角色，检查场景在重力下能否稳定；从同一米制坐标系导出 MuJoCo、Isaac Sim USD、URDF 与分割 GLB。<a href="https://docs.spaitial.ai/create/proxima-1" target="_blank" rel="noopener noreferrer">使用文档</a>明确要求扫描时物体保持静止，接触太紧的物体可能合并，重建不足的物体会被排除。底层架构、训练数据与损失没有公开到可复现程度。</p>
+<p><strong>目前证据是官方场景和策略回放展示，没有公开的统一物理误差或真实迁移成功率表。</strong> 官方展示在生成场景中微调 π0.5 LoRA 后的控制效果，不能据此声称已完成真实机器人 Sim2Real。它与 RialTo／Digital Cousins 共享“真实场景转训练环境”的方向，但质量和摩擦由外观估计，稳定落地检查也不证明真实接触参数正确。<a href="https://docs.spaitial.ai/api/generation-models" target="_blank" rel="noopener noreferrer">API 文档</a>给出的典型处理时间是 65 分钟至四小时以上；“免费导出”不等于免费生成或秒级重建。</p>
+<p><strong>值得深入读接口和失败边界。</strong> App、Web、API／MCP 入口已公开，训练代码、权重和完整数据未核实开放；本轮没有调用服务或下载生成场景。轻量验证可从十件有尺寸和重量真值的物体起步，分别量化分割、尺度、碰撞体、稳定性及滑动轨迹；同一导出场景跨两个引擎重放，判断误差来自资产还是求解器。</p>
+<h2 id="2-steel-040把机械闭环保留在机器人仿真里p0">2. Steel 0.4.0：把机械闭环保留在机器人仿真里｜P0</h2>
+<p><strong>Skild Team，Skild AI，与 NVIDIA 合作开发；博客 12 月 17 日，v0.4.0 发布于 17 日 18:12 UTC，即北京时间 18 日 02:12。</strong> <a href="https://skild.ai/blogs/loops-of-steel" target="_blank" rel="noopener noreferrer">技术博客</a>与<a href="https://github.com/skild-ai/steel/releases/tag/v0.4.0" target="_blank" rel="noopener noreferrer">版本发布</a>是本期明确的新代码证据。研究问题是：并联踝、连杆夹爪等闭环结构不应为了仿真吞吐被改成独立串联关节，否则转矩传递、有效惯量和可行运动都会改变。</p>
+<p>新版本在广义坐标中构造闭环约束，加入稀疏直接求解、小机构寄存器内核和接触响应修正，并改进大型关节系统的质量矩阵求解。它是数值求解器，没有神经网络训练目标；关键是约束精度、接触、关节限制与批量计算的共同处理。直接求解目前要求 CUDA，且被分解机构在各并行世界具有匹配的关节与闭环结构。</p>
+<p><strong>必须纠正一个容易传播的倍率误读。</strong> 官方在二十种闭环机构上报告：Steel 相对 Kamino 的峰值吞吐几何均值为 <strong>8.7×</strong>，MuJoCo Warp 相对 Kamino 为 <strong>5.8×</strong>；后者不是 Steel 相对 MuJoCo 的倍率。另四个无闭环大型机构上，Steel 相对 MuJoCo Warp 为 <strong>4.3×</strong>。各求解器在共同精度目标下各自调参、选最快批量，硬件为 RTX PRO 6000 Blackwell；这是仿真吞吐，不是 RL 训练或真机迁移加速。全部为开发团队报告。</p>
+<p><strong>值得精读且资源较完整。</strong> <a href="https://github.com/skild-ai/steel" target="_blank" rel="noopener noreferrer">开源仓库</a>已核实示例、文档与 Apache-2.0 许可，求解器在 Newton 中，示例固定到开发分支；部分机器人资产仍受独立许可约束。相较 MuJoCo Warp／Kamino，它的研究价值在于共同精度下的结构保真和规模化。轻量验证用四连杆和闭环夹爪，固定时间步、穿透和闭合误差目标，扫描 1／64／1,024 个世界；记录实际硬件上的速度、能量漂移及接触力，先验收精度再比较吞吐。</p>
+<h2 id="3-nanorelive用显式场景与一次生成实现交互回放p0">3. NanoRelive：用显式场景与一次生成实现交互回放｜P0</h2>
+<p><strong>Yue Chen、Xingyu Chen、Kaicheng Yu、Gerard Pons-Moll、Yuliang Xiu；Zhejiang University、Westlake University、University of Tübingen、Tübingen AI Center、MPI WMC。</strong> <a href="https://arxiv.org/abs/2612.27224" target="_blank" rel="noopener noreferrer">预印本</a>于 16 日 UTC 投稿、17 日公告；未核实同行评审。它要解决的是：用户改变相机、回看时间或编辑对象后，如何快速得到忠于原视频的反馈。</p>
+<p>方法用共享场景构建器同时预测几何、解析构造 Gaussian 代理，并聚合紧凑场景 tokens；一次生成的 refiner 读取代理渲染、场景 tokens、局部参考与已生成历史。训练联合图像重建／感知损失和点图、深度、相机等几何监督。它沿着 3DGS、LoopViM、InSpatio／Difix 的连接继续推进，贡献在于把状态控制与外观修复放进同一可复用接口。</p>
+<p>作者在十七个数据集的九十九个留出场景上评估；H100 计时子集含三十三个固定场景。报告 <strong>43.29 rendering FPS、15.43 完整流程 FPS、0.91 秒首个目标等待、15.6 GiB 峰值显存</strong>，渲染吞吐为 InSpatio 1.5 的 20.85×；计时排除了模型加载、编译、I/O、网络和显示。新视角 PSNR 为 17.85 对 15.42 dB，DISTS 为 0.139 对 0.182；LagerNVS 的 SSIM、准备后的渲染速度及显存仍有优势，不能写成全指标领先。</p>
+<p><strong>值得精读，但它回放已记录状态，没有证明任意新动作下的物理未来预测。</strong> 大幅编辑可能与固定场景记忆冲突，甚至让被删除内容重新出现。<a href="https://github.com/fanegg/NanoRelive" target="_blank" rel="noopener noreferrer">代码</a>核实有二十七个 Python 文件和训练／评估入口，<a href="https://huggingface.co/faneggg/NanoRelive" target="_blank" rel="noopener noreferrer">权重</a>有实际约 7.01 GB 文件；代码 Apache-2.0，但 scene builder 继承 CC BY-NC 4.0，不能把全套权重视为可自由商用。完整训练使用十六张 H100；轻量验证可直接用检查点测试十段视频的删除、遮挡后返回和相机循环，分别打分几何状态、生成画面与首次准备成本。</p>
+<h2 id="4-mosaic-rewam指令到来之后怎样找到有用历史p0">4. MOSAIC / ReWAM：指令到来之后，怎样找到有用历史｜P0</h2>
+<p><strong>Tingyi Yang、Yinghua Zhou、Hao Gu 等；USC Physical Superintelligence Lab、Fudan University、Brown University、Woven by Toyota、Toyota Research Institute。</strong> <a href="https://arxiv.org/abs/2612.27226" target="_blank" rel="noopener noreferrer">论文</a>16 日 UTC 投稿、17 日公告，<a href="https://yty101.github.io/mosaic/" target="_blank" rel="noopener noreferrer">项目页</a>标注在审。它提出 late-bound manipulation：机器人先经历一段历史，再获得任务；当前观察和完整历史压缩都可能丢掉后来才显得关键的细节。</p>
+<p>MOSAIC 让同一历史和相同执行起点对应不同后置指令，并标出相关事件。ReWAM 在 LingBot-VA 上保存详细视觉特征和紧凑 register tokens，先按指令选三个历史块，再进行视频／动作预测。Native 只靠预测目标学检索，Sup 增加关键帧监督，Agent 用外部 GPT-6 Astra 选择证据；Agent 版本的动作模型在训练时使用真值证据，因此收益不能全部归因于推理时检索器。</p>
+<p>七个仿真任务、每任务一百次主评估中，作者报告 dense LingBot-VA／ReWAM-Native／Sup／Agent 平均成功率为 <strong>44.1／43.3／64.9／90.3%</strong>：原生稀疏检索没有超过 dense 基线。Unitree R1 两个真机任务、每任务每方法十六次，Sup 与 Agent 平均成功率分别为 53.1% 和 71.9%，dense 为 28.1%。固定参数和五十个共同初态的证据替换实验中，CRR 真值检索使成功率从 16% 到 52%，但 SRP 推理时替换并不改善；“找得到”和“用得对”是两件事。</p>
+<p><strong>非常值得读评估设计。</strong> 它比一般记忆成功率比较更接近可归因实验；不过详细历史仍要保存，近似恒定的是测试范围内预测延迟，不是总存储。项目<a href="https://github.com/YTY101/MOSAIC-Code" target="_blank" rel="noopener noreferrer">仓库</a>只有七个文件、没有实现代码，README 明确代码、基准和检查点待发布。轻量替代可先做二十组桌面视频历史，每组两条后置指令，以真值、随机和模型检索三种条件测选择与动作，不必先重训 WAM。</p>
+<h2 id="5-l1ft一次动作预测是否真的需要蒸馏p1">5. L1FT：一次动作预测，是否真的需要蒸馏｜P1</h2>
+<p><strong>Haodong Li、Shaoteng Liu、Wei Huang 等；UCSD、Adobe。</strong> <a href="https://arxiv.org/abs/2612.27170" target="_blank" rel="noopener noreferrer">You Only Denoise Once</a>16 日 UTC 投稿、17 日公告，预印本。它针对 WAM 已压缩想象开销后仍存在的多次动作去噪瓶颈，提供了一个应当优先排除的简单基线。</p>
+<p>方法保持模型结构和条件输入，直接用示范动作的 L1 误差训练原生单步动作采样器；FastWAM／FasterWAM 保留视频 flow-matching，ImageWAM 保留图像目标。没有额外教师或 critic，但世界与动作模型会联合微调，文本编码器和 VAE 冻结；动作噪声固定且不优化。它与 Flash-WAM、1Step-WAM 等加速路线的关系是用直接监督检验复杂蒸馏是否必要。</p>
+<p>作者在 LIBERO 四十任务、两千回合和 RoboTwin 2.0 五十任务双条件、一万回合下比较。RoboTwin 上 FastWAM 从 <strong>91.20% 到 91.30%</strong>，完整 eager 推理从 562.31 到 131.35 ms；ImageWAM 从 93.45% 到 93.54%，FasterWAM 从 92.38% 到 92.50%。这主要证明保持原能力，不能包装为显著成功率突破。原生完整推理加速为 3.3—4.3×；15.6—24.4× 的数字还加入图捕获／编译，且排除 I/O，应分开引用。</p>
+<p><strong>值得作为复现基线精读。</strong> <a href="https://github.com/adobe-research/ASimpleWAM/tree/main/L1FT" target="_blank" rel="noopener noreferrer">实现</a>与<a href="https://huggingface.co/haodongli/L1FT" target="_blank" rel="noopener noreferrer">六组检查点及固定噪声</a>已核实，后者约 88.27 GB；Hub 标注 Apache-2.0，上游模型和模拟器条款另计。完整微调仍需 LIBERO 八张 A100、RoboTwin 六十四张 A100 的论文配置。轻量实验先在一个任务、二十个共同初态上比较十步、直接减为一步和 L1FT 检查点，固定精度、动作 chunk 与重规划频率，同时测 CPU 观察到 CPU 动作的时延。</p>
+<h2 id="6-xrzero-g1把采集误差与机器人迁移失败联系起来p1">6. XRZero-G1：把采集误差与机器人迁移失败联系起来｜P1</h2>
+<p><strong>X Square Robot Team，自变量机器人。</strong> <a href="https://x2robot.com/en/pages/xrzero-g1" target="_blank" rel="noopener noreferrer">官方项目</a>与<a href="https://github.com/X-Square-Robot/XRZero-G1" target="_blank" rel="noopener noreferrer">技术报告／资源仓库</a>获 17 日正式发布报道；但仓库记录技术报告 13 日、数据预览 14 日已公开。这里按窗口内正式发布及历史补漏追踪，<strong>不称为 17 日首次公开算法或数据</strong>；未核实同行评审。</p>
+<p>系统连接头部／双手 VIO、可更换触觉与力觉夹爪、同步质量检查、分层标注和相对动作接口。策略不读取绝对世界位姿或机器人关节向量，通过本机控制器执行相对末端和全身动作；失败后，人手复现失败情景并采纠正轨迹，形成 UMI DAgger。其核心训练仍是基于基础模型的示范后训练，而不是完全从无人类／无机器人经验开始学习；训练目标的完整可执行实现未开放。</p>
+<p>作者报告十八项任务、共七百四十次真机留出试验：四项接触任务由视觉 67.5% 提升到触觉 80.0%，八项移动任务将 5% 常规示范替换为人手恢复数据后从 53.75% 到 63.75%。<strong>“零机器人数据”限定目标任务后训练</strong>，预训练含通用跨本体数据，机器人也用于标定、评估和发现失败。六项桌面任务的 93.3% 是跨本体 mean peak 口径，不是统一模型在全部任务上的整体成功率。</p>
+<p><strong>值得读误差敏感性与固定预算恢复实验。</strong> 与 UMI／XRZero-G0 相比，关键在移动采集、同步与接触信息的统一；约 333 ms 的错位可把一组仿真成功率从 47.5% 压到 1.25%，比追逐毫米定位更值得先验收。本轮核实<a href="https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h" target="_blank" rel="noopener noreferrer">数据</a>三份元数据共 4,871 条轨迹、10,800,012 帧、30 Hz，折合约一百小时；实际文件目录约 607.85 GB，Apache-2.0。代码目前主要为两个 Python 回放／转换工具，非完整策略训练与部署包，权重未核实。轻量验证用一小段数据分别注入时间错位、空间噪声和外观变化，测哪种错误先破坏动作或接触事件。</p>
+<h2 id="7-far-1-manipulation从预训练迭代到长时间运行p1">7. FAR-1 Manipulation：从预训练迭代到长时间运行｜P1</h2>
+<p><strong>FAR Technical Staff，Amazon Frontier AI &amp; Robotics；12 月 16 日官方研究发布。</strong> <a href="https://far.amazon/blog/far-1-manipulation/" target="_blank" rel="noopener noreferrer">原始博客</a>介绍建立在 60B 稀疏 FAR-1 基座上的操作策略，目标是把通用操作覆盖与物流长时间运行结合。它与 π1 等动作原生基础模型方向相邻，但当前动作头仍基于 flow；纯离散动作生成与进一步 RL 是后续计划。</p>
+<p>系统每轮大预训练之间插入小规模 mid-training 研究，再用六项真机任务筛选数据混合、动作表示和推理方式。Scan Anything 加入动作前文字推理，反复判断条码是否可见、是否被夹爪遮挡及下一步如何重抓；同时与 FAR-Draco 硬件、控制器协同优化。官方没有给出可独立重建的完整训练损失和配方。</p>
+<p>五轮预训练的六任务平均分从 <strong>52.3% 到 92.4%</strong>，但其定义是限时内完成子目标的进展分数，每任务十回合，再等权平均，<strong>不是完整任务成功率</strong>。四工位近四小时运行覆盖千余产品，1,089 个测试条码中十四个见过；FAR-Draco 的平均七秒周期／每小时 514 件来自另一展示条件，不能直接套到四工位长跑的全流程表现。结果来自官方，无独立复现。</p>
+<p><strong>值得读其迭代方法和失败检查机制。</strong> 每轮三万亿 tokens、十万 GPU 小时以上不适合照搬；代码、权重、训练数据、API 与共同外部基准尚未确认开放。轻量替代是在小模型固定数据预算下，对条码搜索比较不推理、固定状态机和模型文字子目标，分别记录异常分流、人工处理、单位成功处理时间及新商品泛化，验证收益究竟来自表示、推理还是工程恢复。</p>
+<h2 id="8-fi-1-preview以指尖轨迹连接不同机器人p1">8. Fi-1-Preview：以指尖轨迹连接不同机器人｜P1</h2>
+<p><strong>FEAGINE／擎羽科技团队；17 日 API 开放发布，官方技术博客标注 2026 年 12 月。</strong> <a href="https://feagine.com/blog/fi1" target="_blank" rel="noopener noreferrer">官方方法说明</a>与<a href="https://feagine.com/api-access" target="_blank" rel="noopener noreferrer">申请入口</a>均已核实；36B 参数来自<a href="https://www.qbitai.com/2026/12/517829.html" target="_blank" rel="noopener noreferrer">获授权发布报道</a>，不是本轮在官方参数表中复核的数字。该工作试图在不补采新机器人示范、不改权重的情况下复用操作能力，底层接口仍需逐机适配。</p>
+<p>它把腕部标签换算到图像中同一个指尖参考点，以弧长而非固定时间间隔预测前瞻路点，单独预测夹爪切换；同一视觉语言主干联合学习二维定位和三维动作。对失败尝试保留观察、将相应动作损失置零，再监督恢复部分；训练仅用过去与当前观测，不用未来画面作表征监督。连续轨迹模块与任务慢环／控制快环补充动作精度，不能把该模块 0.383 ms 的前向时间说成完整模型时延。</p>
+<p>官方 LIBERO-Pro 2.0 自测为 <strong>295／339 成功，即 87.02%</strong>；按 167 个“套件 × 扰动类型”组合等权平均的分数为 <strong>86.53%</strong>。但本轮读取<a href="https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json" target="_blank" rel="noopener noreferrer">基准站实际结果数据</a>得到该模型 overall <strong>84.73%</strong>、静态 83.33%、动态 86.25%，并标记 <code>independentlyRetested: false</code>；与博客的聚合／结果存在未消解差异，应同时保留，不能只引用较高值。每实例一次、其他模型重复次数可能不同，也不能直接推出跨本体真机可靠率。H20 平均五十二秒完成任务、0.029 美元推理成本及并发合批后低于 0.010 美元均为公司报告，不含完整部署成本。</p>
+<p><strong>值得读参考点、时序标注与失败数据处理。</strong> 相比相对末端接口，这里把跨夹爪几何偏差提前消入标签，同时保留各平台控制器的职责。API 需审核，Playground 可试用；完整论文、训练代码、权重和数据尚未核实开放。轻量验证可先用同一几何任务的两种夹爪长度，比较腕部与指尖标签，再做帧—动作错位消融；如获 API 准入，再在共同初态检查视频延迟时暂停行为及实际端到端成本。</p>
+<h2 id="9-hydra训练多-agent-研究而非只增加并发p0">9. Hydra：训练多 Agent 研究，而非只增加并发｜P0</h2>
+<p><strong>Arnav Gudibande、Maksim Gaiduk、Jiayu Tang 等，Perplexity Frontier Research；12 月 16 日官方发布与技术报告。</strong> <a href="https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf" target="_blank" rel="noopener noreferrer">完整报告</a>研究开放网页任务中的查证、分工和成本。它从 GLM-5.3-Flash 的 321B MoE 出发，所有 peers 共享策略权重，通过代码沙箱、文件与消息板协作。</p>
+<p>训练使用异步 RL、rank-32 LoRA、CISPO 与组内分数中心化，把工具成本和关键路径延迟纳入目标；共享消息不提供专门的人工监督。报告规模约七万条难度筛选任务、212B 训练 tokens、千张 GB300 约五天。它比固定编排的研究 Agent 多了一条“如何协作也由训练调整”的路径，但不是已证实的开放式递归自改进。</p>
+<p>官方 WANDR 测试在 high effort 下从一个 peer 扩到四个，平均奖励 <strong>65.5% → 80.6%</strong>，<strong>建模延迟</strong>从 97 到 69.3 分钟；该奖励不等于科学发现成功率，建模延迟也不是逐次实测服务 SLA。独立来源 <a href="https://www.vals.ai/benchmarks/legal_research" target="_blank" rel="noopener noreferrer">Vals Legal Research Bench</a>与<a href="https://www.vals.ai/benchmarks/fabv2-1" target="_blank" rel="noopener noreferrer">Finance Agent</a>可核实 Hydra 的 <strong>55.77%／63.52%</strong> 和对应成本条目，但评的是外部工具下单 Agent，不验证团队协作或自主科研发现。</p>
+<p><strong>值得精读训练目标及消融。</strong> <a href="https://huggingface.co/perplexity-ai/hydra-1-flash" target="_blank" rel="noopener noreferrer">MIT 权重</a>已核实实际 FP8 为主的约 328.35 GB 张量；<a href="https://github.com/perplexityai/hydra" target="_blank" rel="noopener noreferrer">Apache-2.0 harness／CLI</a>有三十四个 Rust／Python 源文件，不能把推理工具误认成完整 RL 训练平台。轻量验证可用较小模型复用消息板，在二十个有可核查答案的研究任务上固定总 token、检索和时间预算，比较 1／2／4 peers；同时测遗漏、重复检索、错误传播和答案正确率。</p>
+<h2 id="10-anthropicagent-团队扩展与-claude-conjecturesp1">10. Anthropic：Agent 团队扩展与 Claude Conjectures｜P1</h2>
+<p><strong>Zhengdong Wang、Marina Favaro、Jack Clark，The Anthropic Institute；15 日技术报告；Anthropic Science 团队于 17 日发布 Claude Conjectures。</strong> <a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener noreferrer">团队扩展研究</a>与<a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener noreferrer">候选发现目录发布</a>共同提出一个值得跟踪的问题：增加 Agent 数量，能否更快获得有用科研结果，结果又如何进入外部验证。</p>
+<p>规模研究将内部观察与十四项受控任务分开，用到达同一分数的时间拟合团队扩展系数，并讨论固定启动成本。10／30／100 Agent 的总运行时预算相同；官方报告一百 Agent 达到其最终分数 95% 时，比十 Agent 快约十倍、输出 tokens 多约 14%。该成本量只覆盖输出 tokens，不能代替全部计算和工具成本；内部模型、任务与平台也没有完整开放。它与 Hydra 互补：一个研究协作策略训练，一个研究团队规模的时间收益。</p>
+<p>物理设备实验尤其值得读：同一台显微镜下，十六 Agent 十分钟达到四 Agent 二十四分钟的观察量，但八扩到三十二只多约 20% 观察，硬件成为瓶颈。Conjectures 则把大量生物学候选缩成数百项公开线索，提供证据与后续研究方向，另开放 mgdb 连接入口；<strong>候选并不等于已完成的发现，官方明确部分可能错误或已有先例</strong>。两项都是官方证据，不是独立完成全链条发现的验证。</p>
+<p><strong>值得读实验定义，目录按需追踪。</strong> 这两项没有新的通用模型检查点或可复建全部内部流程的训练代码；主要开放的是报告、候选与证据入口。轻量研究可先用一台共享仿真器或受限工具比较 1／4／8 Agent，测队列等待和同预算有效产出，再对候选结论实施盲法复核与后续独立测试，区分产出更多文字、完成更多检查和获得更多正确发现。</p>
+<h2 id="11-gemini-live-duplex-1持续看听说的实时模型p1">11. Gemini Live Duplex 1：持续看、听、说的实时模型｜P1</h2>
+<p><strong>Slav Petrov、Tara Sainath 代表 Google DeepMind／Gemini Audio and Vision 团队；12 月 16 日官方模型与 API 发布。</strong> <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener noreferrer">公告</a>与<a href="https://deepmind.google/models/model-cards/gemini-live-duplex-1/" target="_blank" rel="noopener noreferrer">模型卡</a>区分生产语音模型 Live 1 和全双工 Duplex 1：后者说话时仍连续接收音视频，支持主动插话、附和与打断，面向实时协作。</p>
+<p>核心接口是把输入音频、视频和自身语音组织为连续处理流；模型卡称主要基于 Gemini 3 Pro，并扩展 Gemini 4 Hydrogen 能力。完整架构、具体训练目标、数据配方没有披露到可复建程度。相较普通轮流对话 Agent，它把“何时说、何时听、画面改变时何时修正”变成共同问题，也与昨天的 StreamRUA 候选共享异步观察／动作纠偏的关注点。</p>
+<p>官方报告 Duplex 1 的 Full-Duplex-Bench v1.5 四项平均 <strong>88.4%</strong>，并提出 LiveAV-Bench。另一个 <strong>88.0% 对 79.2%</strong> 的 Tau-Bench Voice 数字属于 Live 1，不能移给 Duplex 1；语音榜单也不能证明机器人空间控制能力。这些数字本期按官方报告处理，不扩写为独立视觉物理验证。</p>
+<p><strong>值得做接口实验，训练细节暂不宜深挖。</strong> AI Studio 与 Live Interactions API 入口已发布，代码／权重／完整训练数据未开放核实。本轮未调用 API。轻量替代可用二十段可控音视频流，在模型说话时切换对象位置、撤销指令或插入过期消息，测错误动作被撤销的时间、视觉幻觉和完整任务成功；与同模型按轮询截图的版本比较，才能判断全双工是否真正帮助操作。</p>
+<h2 id="spatial-intelligence-frontier-扫描">Spatial Intelligence / Frontier 扫描</h2>
+<p><strong>本轮发现窗口内重要官方新增，不能写成“没有更新”。</strong> 扫描覆盖 World Labs、Generalist AI、Physical Intelligence、Google DeepMind／Robotics、NVIDIA Robotics／Cosmos／GR00T、Figure、Skild AI、Field AI、1X、Meta FAIR、Anthropic、Toyota Research Institute，并扩展 Amazon FAR、SpAItial、Perplexity、自变量与擎羽。Spatial Intelligence 独立覆盖 3D／4D 生成、持续世界、重建、Real-to-Sim 和交互模拟，不以是否含机器人动作关键词决定入池。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>扫描范围</th>
+<th>本轮判断</th>
+<th>证据边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>世界／空间与仿真官方入口</td>
+<td>Proxima-1、Steel 进入重点；World Labs Atlas 与 Generalist GEN-1.6 的更早发布不重复</td>
+<td>生成可运行包、碰撞稳定和真实物理正确分别验收</td>
+</tr>
+<tr>
+<td>机器人基础模型／数据／接口</td>
+<td>FAR-1 Manipulation、XRZero-G1、Fi-1 入选；昨日 π1 无新增不重复</td>
+<td>新闻日期、预览数据日期、正式版本和实际 API 准入分别记录</td>
+</tr>
+<tr>
+<td>DeepMind、Meta、NVIDIA、Anthropic、Agent 发布</td>
+<td>Gemini Live、Hydra、Anthropic 纳入；Nemotron 无新增不重复；Meta Muse Video 2／Image 2 已进候选</td>
+<td>Muse 为 16 日官方视频／图像与 API 更新，当前缺少共同物理或交互状态基准，暂不单列重点</td>
+</tr>
+<tr>
+<td>Stanford、Berkeley、MIT、CMU、Princeton 与中国团队</td>
+<td>联合机构页、论文、项目页检索；覆盖 THU／AIR、Shanghai AI Lab、BAAI、BIGAI、百度、腾讯、阿里、小米等</td>
+<td>PI 429、TRI TLS、Princeton 403；上海旧路径 404 后检查根站，部分动态首页不能支持全站无新增结论</td>
+</tr>
+<tr>
+<td>arXiv、GitHub、Hugging Face</td>
+<td>四分类共 4,825 条记录、3,840 个唯一 ID，粗标题筛得 643 项；定向核查摘要、全文和实际工件</td>
+<td>分类数量是跨批次覆盖量，不是窗口内重要成果数；资源存在不等于已能运行</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>已入池但未单列重点（Selection）。</strong> <a href="https://arxiv.org/abs/2612.26849" target="_blank" rel="noopener noreferrer">LORE</a>用相对前一帧的局部几何监督，把固定 recurrent state 变成会遗忘离视区的工作记忆，值得与“无限持久世界”并读；<a href="https://arxiv.org/abs/2612.26477" target="_blank" rel="noopener noreferrer">Inertial-JEPA</a>用惯性外推残差强调交互，少数据学习值得追踪；<a href="https://arxiv.org/abs/2612.27214" target="_blank" rel="noopener noreferrer">Reckless Self-Improvement</a>评估 AI 开发决策中的风险倾向，主要是场景化评估，不能直接推断真实公司的行为。另核对 <a href="https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/" target="_blank" rel="noopener noreferrer">Meta Muse 发布</a>，不把视频延长或 3D 渲染转视频本身视为物理世界模型认证。</p>
+<p><strong>重大遗漏兜底已执行。</strong> broader web 交叉检索 Spatial Intelligence、World Model、Physical AI、Robot Foundation Model、3D／4D World Generation、Real-to-Sim、Human-to-Robot、Agent／Self-Evolution 与主要机构，补回 Steel 和 Fi-1 的窗口新证据。Proxima、FAR、Hydra、Gemini Live 与 Anthropic 15 日报告此前未形成独立重点候选，按 Retrieval Failure 回补；XRZero 的报告和数据更早公开，也明确记录历史遗漏，17 日传播不改写首发。NanoRelive／MOSAIC／L1FT 昨日已在实际候选文件中，属于 Selection 后续展开。</p>
+<h2 id="今日研究地图">今日研究地图</h2>
+<p>持续地图保留 Dreamer／JEPA、NeRF／3DGS／DUSt3R／VGGT、RialTo／Digital Cousins、UMI、VLA／WAM 与研究 Agent 等参照。下面是问题与证据的连接，不规定所有工作必须采用同一架构或实验顺序。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题分类</th>
+<th>今天的工作与趋势</th>
+<th>未解决 gap</th>
+<th>可形成论文的机会</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>真实空间怎样变成可运行世界</td>
+<td>Proxima-1、Steel：对象、碰撞和机械闭环进入交付接口</td>
+<td>外观／稳定性与真实接触参数仍脱节</td>
+<td>跨引擎物理契约、参数可辨识性与迁移误差分解</td>
+</tr>
+<tr>
+<td>世界状态怎样控制生成画面</td>
+<td>NanoRelive，LORE 候选：显式状态、局部记忆、生成修复分工</td>
+<td>固定视觉记忆可能抵抗编辑；遗忘与永久保存取舍</td>
+<td>删除／返回／循环相机下的状态和画面双重评估</td>
+</tr>
+<tr>
+<td>历史何时有助于动作</td>
+<td>MOSAIC、Fi-1：按任务检索与视觉历史监督</td>
+<td>检索正确仍可能用不对；压缩与存储成本混淆</td>
+<td>后置指令、真值替换与共同初态的因果评估</td>
+</tr>
+<tr>
+<td>人体数据怎样跨机器人</td>
+<td>XRZero-G1、Fi-1：相对接口与指尖标签</td>
+<td>同步、夹爪形态、控制器贡献难分离</td>
+<td>固定数据预算的时序／几何／接触扰动误差图谱</td>
+</tr>
+<tr>
+<td>大模型怎样有效闭环</td>
+<td>L1FT、FAR：单步动作、推理、硬件协同</td>
+<td>模型前向加速未必降低完整任务成本</td>
+<td>同精度、同重规划频率、同失败分母的延迟比较</td>
+</tr>
+<tr>
+<td>Agent 怎样扩大有效研究产出</td>
+<td>Hydra、Anthropic：训练协作和团队扩展</td>
+<td>隐藏工具成本、共享设备与验证限制</td>
+<td>同总预算下的规模律、错误传播和队列瓶颈</td>
+</tr>
+<tr>
+<td>实时多模态怎样支持操作</td>
+<td>Gemini Live：连续观察与输出重叠</td>
+<td>说话流畅与及时撤销错误动作之间缺直接证据</td>
+<td>过期观察／新指令竞争下的任务级实时基准</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="今日研究机会与轻量验证">今日研究机会与轻量验证</h2>
+<p><strong>机会一：建立小而可审计的物理资产契约。</strong> 十件真实物体、两个引擎、三种操作足够起步。将尺度、质量、碰撞几何、摩擦和支撑关系逐项替换为真值，观察哪项修正最影响滑动、倾倒与抓取；跨引擎差异作为求解器误差，避免把资产和引擎同时换掉后归因于“更真实”。</p>
+<p><strong>机会二：把编辑后的世界状态与生成观感分开评估。</strong> 对 NanoRelive 一类系统做删除、搬移、遮挡后返回和相机环路，保存代理状态与输出画面。用状态真值判断对象是否真的删除，再用画面判断是否被旧记忆补回；对 LORE 一类局部记忆加入需要长期回访的任务，测遗忘收益与代价。</p>
+<p><strong>机会三：检索、时序、动作使用三轴干预。</strong> 二十段历史各配两条后置指令，在相同初态比较真值／模型／随机证据，再独立加入 0／100／333 ms 时序偏移。测检索覆盖、目标选择、完整成功和响应时间，连接 MOSAIC、XRZero 与 Fi-1，不必先投入完整基础模型训练。</p>
+<p><strong>机会四：团队扩展能否穿过验证和设备瓶颈。</strong> 二十项可核验研究任务与一个共享执行器，比较 1／2／4／8 Agent；固定总 token、检索数和设备时间，画出质量、等待时间、总成本与规模的关系。每个新结论还需独立留出验证；并行变快、答案变准和后续改进变快分别报告。</p>
+<h2 id="证据状态与可复现性">证据状态与可复现性</h2>
+<p><strong>本轮完成论文／官方正文、公开代码目录、模型文件、数据元数据和外部评测核验；没有运行 GPU 训练／推理、付费 API、仿真任务或真实机器人实验。</strong> 除 Hydra 指定的 Vals 单 Agent 结果外，本期实验数字均来自作者／官方。以下“已核实开放”只表示本轮看到了实际资源，不意味着已经完整下载或独立复现。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>工作</th>
+<th>已核实</th>
+<th>尚未验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proxima-1</td>
+<td>官方产品、API、仿真导出接口</td>
+<td>真实物理、迁移、训练工件</td>
+</tr>
+<tr>
+<td>Steel 0.4.0</td>
+<td>新版本、示例、求解器路径与许可</td>
+<td>独立精度复测、RL 与真机收益</td>
+</tr>
+<tr>
+<td>NanoRelive</td>
+<td>实现、权重、组件许可、计时边界</td>
+<td>本地执行、编辑真值、物理预测</td>
+</tr>
+<tr>
+<td>MOSAIC</td>
+<td>论文、证据替换协议、占位仓库</td>
+<td>基准／实现／检查点、独立真机</td>
+</tr>
+<tr>
+<td>L1FT</td>
+<td>源码、六组检查点和噪声文件</td>
+<td>环境、场景版本、独立复测</td>
+</tr>
+<tr>
+<td>XRZero-G1</td>
+<td>报告、三子集帧数时长、回放代码</td>
+<td>全量质量、策略训练／权重／部署</td>
+</tr>
+<tr>
+<td>FAR-1 Manipulation</td>
+<td>方法、进展分定义、长跑边界</td>
+<td>开放工件、外部基准、介入率</td>
+</tr>
+<tr>
+<td>Fi-1</td>
+<td>方法、试验分母、API、基准站数据</td>
+<td>86.53%／84.73% 差异、真机规模</td>
+</tr>
+<tr>
+<td>Hydra</td>
+<td>权重、推理工具、许可、Vals 条目</td>
+<td>本地运行、RL 平台、团队与发现验证</td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td>报告、实验口径、Conjectures 入口</td>
+<td>内部日志、总成本、候选外部确认</td>
+</tr>
+<tr>
+<td>Gemini Live</td>
+<td>模型卡、API、指标归属</td>
+<td>接口实测、配方、实时操作收益</td>
+</tr>
+</tbody>
+</table></div>
+<p>今天先读 <strong>Proxima-1 的导出契约和 Steel 的共同精度比较</strong>，再读 NanoRelive 的计时与编辑失败。若只做一个验证，先用十件有真值的物体完成一次“资产参数 × 求解器”的配对重放，再决定扩大场景生成或模型训练。</p></article><nav class="issue-pagination" aria-label="相邻日报"><a class="older" href="../2026-12-17/"><span>← 上一期 · 2026-12-17</span><strong>π1：动作原生预训练与长任务控制 · Seed-World 1.0 Preview：交互世界已有具体接口边界 · HappyOyster 1.5：实时文本控制加入持续世界生成</strong></a><span></span></nav><p class="article-end">读到这里，留一个问题给明天。<a href="../../map/">查看持续研究地图 ↗</a></p></div></div></main>
+<footer class="site-footer wrap"><div><strong>Yunhe / 科研日报</strong><p>把每天的发现，留给下一次思考。</p></div><div class="footer-right"><span>以原始来源为依据 · 证据状态见各期正文</span><a href="../../feed.xml">RSS 订阅 ↗</a></div></footer><button class="back-top" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
+</body></html>
