@@ -1,5 +1,55 @@
 # 研究地图：空间智能与通用 AI（持续更新）
 
+## 2026-12-19 地图快照
+
+窗口 2026-12-16 09:05—2026-12-19 09:05，Asia/Shanghai。十二项：WorldAtlas、WAMology、RoboForcing、EgoCraft、FOCUS、Metamorphysics、Pelican-Sim 2.0、Recurva、TinkerBench、Inkling Interaction、Mistral 5 Nano/Flash、Ora。八篇预印本17日UTC投稿、18日公告；WorldAtlas十月已有预览，本期是新报告。Inkling Interaction、Mistral 5、Ora此前未形成独立候选，按Retrieval Failure回补。Ora初始代码16日02:18在窗口前，权重16日11:18修订在窗口内，19日08:50仅更新六个revision固定值，没有新成绩。保留所有历史地图与研究目标，不规定唯一架构或实验顺序。
+
+持续地图保留 Dreamer／JEPA、NeRF／3DGS／DUSt3R／VGGT、RialTo／Digital Cousins、UMI、VLA／WAM 与 DGM／HGM 等参照。下表连接问题、趋势与缺口，不把某种架构或实验顺序规定为唯一方案。
+
+| 问题分类 | 今天的工作与近期趋势 | 未解决 gap | 可形成论文的机会 |
+|---|---|---|---|
+| 怎样验收一个持续世界 | WorldAtlas：统一原生接口和返回测试 | 总分掩盖控制、状态与物理代理指标分歧 | 同轨迹上控制正确且状态保持的联合成功评测 |
+| 未来预测何时改善动作 | WAMology、RoboForcing：监督、条件内容与蒸馏可分离 | 表征塑形、未来信息和分布偏移贡献未完全分开 | 噪声未来、错误相机与错误动作的配对干预 |
+| 人类经验怎样变成可执行监督 | EgoCraft、Ora：联合目标或动作原生 token | 数据规模、机器人数据、接口与训练预算仍耦合 | 固定混合数据下的监督质量及跨本体迁移图谱 |
+| 什么示范值得保留 | FOCUS：从成功标签走向部署可观测性 | 辅助视角也可能漏信息，筛选还可能损失覆盖 | 观测、记忆与触觉的互补信息及策略收益评估 |
+| 仿真怎样支持真实闭环 | Metamorphysics：在线孪生与 GPU 全流水线 | 固定物体假设、标定与观测错误仍可导致迁移失败 | 传感、资产与动力学误差的独立替换实验 |
+| 世界怎样记住发生过的改变 | Pelican-Sim、COMET 候选：任务与对象状态记忆 | 检索到历史不保证保留最新真实状态 | 相同记忆预算下的旧状态覆盖与返回验证 |
+| Agent 的改进怎样形成净价值 | Recurva、TinkerBench、Mistral 5 | 递归效应、学生质量、推理节省与全部成本混淆 | 等总预算递归对照及学生部署的成本回收曲线 |
+| 实时交互怎样并行完成任务 | Inkling Interaction、Ora：持续输入与异步计算 | 分支结果可能过期，输出频率不等于感知频率 | 观察延迟、目标改动和分支撤销的任务级评测 |
+
+## 今日研究机会与轻量验证
+
+- **最先做：世界联合成功而非单项均值。** 选八个可重复场景，每个安排移动、遮挡、改状态、返回；对同一轨迹记录控制是否正确、状态是否正确、画面是否恢复。冻结输出后比较评估指标与人工判决，先定位评测误差，无需训练大模型。
+- **WAM 的三组最小归因。** 固定数据、初始化和总更新数，比较动作监督、加未来监督、再读取未来；推理时额外替换为噪声／错误未来。配对初态并报告相机扰动下的负收益，避免把离线动作误差改善直接写成闭环提升。
+- **可观测性比“更干净数据”更具体。** 在一项插接任务上，检验当前、历史、额外视角以及触觉对动作分布的边际信息；固定保留率，与随机子集做等预算比较，同时检查筛选是否删除稀有恢复动作。
+- **仿真迁移先分解错误。** 针对 MMP 的真实失败形式，逐项替换相机外参、物体位姿、支撑物可动性和接触参数；记录哪项修正改善真实结果。吞吐比较需保留同一策略、时间步和精度目标。
+- **Agent 的收益画成成本曲线。** 用一项公开微调任务和一个无需 API 的嵌套循环示例，分别估计学生质量、推理节省、训练与 Agent 成本。增加等预算随机／固定改进器对照，重复留出集；达到回本调用次数后才谈部署净收益。
+
+### 新证据与口径边界
+
+- [WorldAtlas](https://arxiv.org/abs/2612.29238)：5000世界规格/960记忆输入/4961评估侧参考视频；44模型113运行；19个30/60秒配对模型中18动作退化、17画面恢复退化。公开35%仅1750图+336记忆、需申请；不是完整数据与真实物理证明。
+- [WAMology](https://arxiv.org/abs/2612.29375)：2.6→13.9→38.4分离动作、视频监督与未来读取；噪声未来26.3，相机变动可有害。49.9最佳50k，60k三种子45.4；真实128/160、237msGB300模型前向，历史对照检查点/块长度不同。15倍仅估算机器人训练FLOPs；工件待发。
+- [RoboForcing](https://arxiv.org/abs/2612.28590)：7227h含6068robot+1159human；99案例PSNR中位+.45dB，CD+.54仍更高；30人类关键点.075 vs.230/.245。101/1621块前向不是16倍实测吞吐，24fps是视频时钟。38Python推理代码/6BF16文件60.375GB，完整训练与数据未核实。
+- [EgoCraft](https://arxiv.org/abs/2612.29351)：100kh人类并含10kh机器人/33.18mVQA；Robocasa365所评50任务58.56，未见组合32.50 vs32.10小增益，GR1 87.08。一个G02三末端非跨站；28Python/22.38GBBase真实文件，权重许可与全数据待核。
+- [FOCUS](https://arxiv.org/abs/2612.29411)：2sim4real，保留60%，extra/history+17.2/+23.8pp，平均20.5；单策略种子，每sim100/real20。低KL可双方都缺信息；完整工件未核实。
+- [MMP](https://arxiv.org/abs/2612.29337)：Go2 15倍全CUDA训练链，非单求解器；AssembleNIST96%82s vs95.5%252s。4096成功为仿真；半速视觉开环真机成功，在线位姿真机27N停止失败；托盘滑动与相机不一致未隔离。PyPI0.1.27/Zlib/17日实包，源仓库404。
+- [Pelican](https://arxiv.org/abs/2612.28983)：AKM四帧63.28vs61.47验证；榜单78.73/73.14/69.74为其他设置。各bench分别微调，README14日榜单快照非18日新跑；14文件0Python，HF2文件0权重。
+- [Recurva](https://arxiv.org/abs/2612.29132)：嵌套循环/分层X-Y/快照/预算；CyberGym28.47→42.87，Harvey共同97交付部分90.71→90.00、allpass13→8；门控阈值噪声与可见反馈过拟合。94Python/Apache2实际框架，不能沿用将开源；等总预算递归净收益未证。
+- [TinkerBench](https://thinkingmachines.ai/news/tinkerbench/)：20任务10公开，250美元Tinker不含agentAPI/评分；Pareto可以降质量但降成本得正分。官方31.4/28.7与AA30.5/27.2分开；训练/试错需摊销。10真实任务、Apache2，完整20任务及学生工件未全核。
+- [Interaction](https://thinkingmachines.ai/news/inkling-interaction/)：410B/11.6B、200ms微回合、fork并行、异步压缩；官方援引86.9/87.4语音指数非机器人证明。Playground1FPS/后端低推理不同于评测，闭权重/定向API。
+- [Mistral5](https://mistral.ai/news/mistral-5/)：Nano95B/6.7B、Flash422B/24.1B；实际63.29/258.27GB权重，非激活参数内存；内部200PR Flash77%vs60%。修改MIT含条件，训练语料/配方未核实。
+- [Ora](https://github.com/amazon-far/Ora)：BF16 421/580=72.6 vs FP8 400/580=69.0；25.7s仅成功/FP8，SGLang同步仿真与B200实时不同。30Hz动作/6Hz观测，OCR-9.6pp/RoboSpatial-19.4pp。18.88/12.01/9.85GB三格式真权重Apache2，训练/RL待发。
+
+### 下一次优先核验
+
+1. WorldAtlas：联合控制与状态成功、公开/私有分布、指标误差与实际失败对应。
+2. WAMology/FOCUS：实际工件、固定检查点/动作执行条件、多种子、错误未来/共享缺失线索。
+3. RoboForcing/EgoCraft/Ora：完整训练与许可、具身数据贡献、2D/3D/接触迁移、量化与延迟的共同初态比较。
+4. MMP/Pelican：可运行源码/权重、固定托盘假设、标定与接触参数、最新对象状态和真实策略收益。
+5. Recurva/Tinker/Interaction/Mistral：同总预算、学生质量不降、成本回收、分支撤销与过期结果、留出重复噪声。
+
+建议 WorldAtlas→WAMology→RoboForcing→FOCUS→TinkerBench；最先做八场景控制/状态/画面同轨迹核对。本轮未运行模型、API、仿真或真机。
+
 ## 2026-12-18 地图快照
 
 窗口 2026-12-15 09:10—2026-12-18 09:10，Asia/Shanghai。十一项：Proxima-1、Steel 0.4.0、NanoRelive、MOSAIC/ReWAM、L1FT、XRZero-G1、FAR-1 Manipulation、Fi-1-Preview、Hydra、Anthropic Agent scaling/Claude Conjectures、Gemini Live Duplex 1。Steel v0.4.0 发布于 18日02:12 CST；Fi-1为17日API发布。Nano/MOSAIC/L1FT已在昨日实际候选文件，属于Selection后续展开。Proxima/FAR/Hydra/Gemini/Anthropic15日报告此前未形成独立候选，记录Retrieval Failure；XR报告13日、数据14日已公开，17日正式发布传播不能改写资源首发。保留所有历史地图，不规定统一架构或强制实验顺序。
