@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f8f3">
+<title>2026-12-23｜Odyssey Atlas：让世界记忆按空间位置读写 · Hy-World 3：把生成、重建和 Agent 场景编辑接起来 · WorldFlow：先生成视频表征中的状态，再渲染像素 · Yunhe</title><meta name="description" content="世界的记忆开始按位置和状态更新，能力的验收则必须同时约束动作后果、真实时钟与总预算。">
+<link rel="canonical" href="https://he609.github.io/ai-daily-briefing/reports/2026-12-23/"><meta property="og:type" content="article"><meta property="og:title" content="2026-12-23｜Odyssey Atlas：让世界记忆按空间位置读写 · Hy-World 3：把生成、重建和 Agent 场景编辑接起来 · WorldFlow：先生成视频表征中的状态，再渲染像素"><meta property="og:description" content="世界的记忆开始按位置和状态更新，能力的验收则必须同时约束动作后果、真实时钟与总预算。"><meta property="og:url" content="https://he609.github.io/ai-daily-briefing/reports/2026-12-23/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="alternate" type="application/atom+xml" title="Yunhe 科研日报" href="../../feed.xml">
+<link rel="stylesheet" href="../../assets/site.css?v=9f1bc03d04"><script defer src="../../assets/site.js?v=9f1bc03d04"></script></head>
+<body data-root="../../"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../" aria-label="Yunhe 科研日报首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h10v20H5zM17 6h10v20H17z"/><path d="M9 11h2m-2 5h2m10-5h2m-2 5h2"/></svg><span>Yunhe <span class="brand-divider">/</span> 科研日报<small>RESEARCH, DAY BY DAY</small></span></a>
+<nav aria-label="主导航"><a href="../../latest/">最新一期</a><a href="../../#archive">历史归档</a><a href="../../map/">研究地图</a><a class="github-nav" href="https://github.com/HE609/ai-daily-briefing" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main" class="wrap reader"><a class="breadcrumb" href="../../#archive">← 返回日报归档</a><header class="article-header"><p class="eyebrow">空间智能与通用 AI <span> / </span> RESEARCH DAILY</p><h1>Odyssey Atlas：让世界记忆按空间位置读写 · Hy-World 3：把生成、重建和 Agent 场景编辑接起来 · WorldFlow：先生成视频表征中的状态，再渲染像素</h1><p class="article-deck">世界的记忆开始按位置和状态更新，能力的验收则必须同时约束动作后果、真实时钟与总预算。</p><div class="article-meta"><time datetime="2026-12-23">2026 / 12 / 23</time><span>约 24 分钟阅读</span><div class="tags"><span class="tag">Agent</span><span class="tag">空间智能</span><span class="tag">具身智能</span></div></div></header>
+<div class="reader-layout"><aside class="toc"><details open><summary>本期目录 <span aria-hidden="true">⌄</span></summary><nav aria-label="本期目录"><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%B2%BE%E8%AF%BB%E9%A1%BA%E5%BA%8F">今日精读顺序</a><a class="toc-level-2" href="#%E9%87%8D%E7%82%B9%E8%AE%BA%E6%96%87-%E6%A8%A1%E5%9E%8B-%E9%A1%B9%E7%9B%AE">重点论文 / 模型 / 项目</a><a class="toc-level-2" href="#1-odyssey-atlas%E8%AE%A9%E4%B8%96%E7%95%8C%E8%AE%B0%E5%BF%86%E6%8C%89%E7%A9%BA%E9%97%B4%E4%BD%8D%E7%BD%AE%E8%AF%BB%E5%86%99p0">1. Odyssey Atlas：让世界记忆按空间位置读写｜P0</a><a class="toc-level-2" href="#2-hy-world-3%E6%8A%8A%E7%94%9F%E6%88%90%E9%87%8D%E5%BB%BA%E5%92%8C-agent-%E5%9C%BA%E6%99%AF%E7%BC%96%E8%BE%91%E6%8E%A5%E8%B5%B7%E6%9D%A5p0">2. Hy-World 3：把生成、重建和 Agent 场景编辑接起来｜P0</a><a class="toc-level-2" href="#3-worldflow%E5%85%88%E7%94%9F%E6%88%90%E8%A7%86%E9%A2%91%E8%A1%A8%E5%BE%81%E4%B8%AD%E7%9A%84%E7%8A%B6%E6%80%81%E5%86%8D%E6%B8%B2%E6%9F%93%E5%83%8F%E7%B4%A0p1">3. WorldFlow：先生成视频表征中的状态，再渲染像素｜P1</a><a class="toc-level-2" href="#4-dexwla%E4%BB%A5%E4%B8%96%E7%95%8C%E9%A2%84%E6%B5%8B%E7%9B%91%E7%9D%A3%E8%AE%AD%E7%BB%83%E7%81%B5%E5%B7%A7%E6%8E%A7%E5%88%B6%E5%86%8D%E7%94%B1-agent-%E7%BC%96%E6%8E%92p0">4. DexWLA：以世界预测监督训练灵巧控制，再由 Agent 编排｜P0</a><a class="toc-level-2" href="#5-cores%E7%94%A8%E7%89%A9%E7%90%86%E4%B8%80%E8%87%B4%E7%9A%84%E6%9C%AC%E4%BD%93%E5%88%86%E5%B8%83%E5%AD%A6%E4%B9%A0%E8%B7%A8%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8E%A7%E5%88%B6p0">5. CORES：用物理一致的本体分布学习跨机器人控制｜P0</a><a class="toc-level-2" href="#6-prime%E5%9C%A8%E5%8F%AF%E7%BC%96%E7%A8%8B%E7%89%A9%E7%90%86%E4%B8%96%E7%95%8C%E4%B8%AD%E7%94%A8%E5%A4%9A%E8%BD%AE-rl-%E5%AD%A6%E4%BC%9A%E5%86%99%E6%8E%A7%E5%88%B6%E4%BB%A3%E7%A0%81p0">6. PRIME：在可编程物理世界中用多轮 RL 学会写控制代码｜P0</a><a class="toc-level-2" href="#7-ruabench%E8%AE%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8E%A8%E7%90%86%E6%9C%9F%E9%97%B4%E7%89%A9%E7%90%86%E4%B8%96%E7%95%8C%E7%BB%A7%E7%BB%AD%E8%BF%90%E8%A1%8Cp0">7. RUABench：让机器人推理期间，物理世界继续运行｜P0</a><a class="toc-level-2" href="#8-yodo%E6%8A%8A%E6%9C%89%E9%99%90%E6%A3%80%E6%9F%A5%E6%9C%BA%E4%BC%9A%E7%BB%99%E4%BC%9A%E7%8A%AF%E4%B8%8D%E5%90%8C%E9%94%99%E8%AF%AF%E7%9A%84%E5%80%99%E9%80%89p0">8. YODO：把有限检查机会给会犯不同错误的候选｜P0</a><a class="toc-level-2" href="#9-tracer%E6%8C%89%E6%9C%AA%E6%9D%A5%E6%95%8F%E6%84%9F%E6%80%A7%E4%BF%AE%E8%A1%A5%E9%87%8F%E5%8C%96-kv-%E8%AF%AF%E5%B7%AEp1">9. TRACER：按未来敏感性修补量化 KV 误差｜P1</a><a class="toc-level-2" href="#10-figure-the-loop%E5%9B%9B%E7%99%BE%E5%8F%B0%E7%9C%9F%E6%9C%BA%E5%85%B1%E4%BA%AB%E6%88%90%E5%8A%9F%E4%B8%8E%E5%A4%B1%E8%B4%A5%E7%BB%8F%E9%AA%8Cp0">10. Figure The Loop：四百台真机共享成功与失败经验｜P0</a><a class="toc-level-2" href="#11-intellect-4%E6%A8%A1%E5%9E%8B%E4%B8%8E%E9%95%BF%E7%A8%8B-agent-harness-%E5%85%B1%E5%90%8C%E5%90%8E%E8%AE%AD%E7%BB%83p0">11. INTELLECT-4：模型与长程 Agent harness 共同后训练｜P0</a><a class="toc-level-2" href="#12-r%C2%B3%E6%8A%8A%E6%94%B9%E8%BF%9B%E6%A8%A1%E5%9E%8B%E7%9A%84%E8%83%BD%E5%8A%9B%E6%9C%AC%E8%BA%AB%E4%BD%9C%E4%B8%BA%E8%BF%9B%E5%8C%96%E7%9B%AE%E6%A0%87p1">12. R³：把“改进模型的能力”本身作为进化目标｜P1</a><a class="toc-level-2" href="#13-kimi-k32-flash%E9%9D%A2%E5%90%91%E4%BD%8E%E6%88%90%E6%9C%AC%E5%A4%9A%E6%A8%A1%E6%80%81%E6%89%A7%E8%A1%8C%E5%99%A8%E7%9A%84%E5%AE%98%E6%96%B9%E6%96%B0%E5%8F%91%E5%B8%83p1">13. Kimi K3.2 Flash：面向低成本多模态执行器的官方新发布｜P1</a><a class="toc-level-2" href="#spatial-intelligence-frontier-%E6%89%AB%E6%8F%8F">Spatial Intelligence / Frontier 扫描</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E5%9C%B0%E5%9B%BE">今日研究地图</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E6%9C%BA%E4%BC%9A%E4%B8%8E%E8%BD%BB%E9%87%8F%E9%AA%8C%E8%AF%81">今日研究机会与轻量验证</a><a class="toc-level-2" href="#%E8%AF%81%E6%8D%AE%E7%8A%B6%E6%80%81%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0%E6%80%A7">证据状态与可复现性</a></nav></details><div class="reader-actions"><button type="button" id="copy-link">复制本期链接 ↗</button><a href="../../raw/2026-12-23.md" download>下载 Markdown ↓</a></div></aside><div class="article-column"><div class="original-title">空间智能与通用 AI 科研晨报 <span>｜</span> 2026-12-23</div><article class="prose"><p>本期主检索窗口为 <strong>2026-12-20 09:00—2026-12-23 09:00，Asia/Shanghai</strong>，公开资源在成稿时复核。arXiv 已更新至 <strong>12 月 22 日公告批次</strong>；多数重点论文在 21 日 UTC 投稿，CORES 在 18 日 UTC 投稿、22 日公告，均保留原始日期。与上一期正文、候选和持续地图去重，Martel、ExecWorld、紫东太初、ForceWorld、GPT-Ada 与 Claude 5.6 没有核实到足以再次展开的新证据。本期保留十三项，覆盖空间生成、表征、机器人基础模型、真实 RL、评测和 Agent 系统。</p>
+<p>今天最重要的判断是：<strong>世界的记忆开始按位置和状态更新，能力的验收则必须同时约束动作后果、真实时钟与总预算。</strong> Odyssey Atlas、Hy-World 3、RUABench 与 Figure The Loop 分别推进这条链的不同环节。重大遗漏检查补回 RUABench；它此前未建独立候选，属于 <strong>Retrieval Failure</strong>，本期依据 20 日 v2 与 22 日执行时序修复纳入。INTELLECT-4 的 18 日官方首发也属此前漏检，本期增加的是 21 日技术报告／22 日公告，不能写成今日首次发布。已进入候选但没有展开的工作另列为 Selection。</p>
+<h2 id="今日精读顺序">今日精读顺序</h2>
+<p>今天我建议的精读顺序是：</p>
+<p><strong>Odyssey Atlas → Hy-World 3 → DexWLA → RUABench → INTELLECT-4。</strong></p>
+<ul>
+<li><strong>Odyssey Atlas</strong>：先理解可覆盖旧状态的空间记忆，区分记住旧图像与维护当前世界。</li>
+<li><strong>Hy-World 3</strong>：再看生成、重建与 Agent 编辑如何组成可复用的场景生产流程。</li>
+<li><strong>DexWLA</strong>：看人类视频、触觉和训练期世界预测怎样服务反应式灵巧控制。</li>
+<li><strong>RUABench</strong>：用持续运行的物理时钟，重新判断前述能力能否及时落地。</li>
+<li><strong>INTELLECT-4</strong>：最后研究模型、harness 与长程 RL 的共同设计，并核算其全部系统成本。</li>
+</ul>
+<p>P0 表示优先研究，P1 表示重要跟踪；优先级不等于已经同行评审或独立复现。下文 Atlas 专指 Odyssey／Oxford／MBZUAI 的地图记忆工作，避免与 World Labs 同名系列混淆。</p>
+<h2 id="重点论文-模型-项目">重点论文 / 模型 / 项目</h2>
+<h2 id="1-odyssey-atlas让世界记忆按空间位置读写p0">1. Odyssey Atlas：让世界记忆按空间位置读写｜P0</h2>
+<p><strong>Alexander Pondaven、Jenny Seidenschwarz、Sirish Srinivasan 等；Odyssey、University of Oxford、MBZUAI；21 日 UTC 投稿、22 日公告，预印本。</strong> <a href="https://arxiv.org/abs/2612.35528" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://odysseyml.github.io/atlas/" target="_blank" rel="noopener noreferrer">项目</a>解决返回旧地点时世界变样的问题：存历史帧会随时间膨胀，而且物体移动后，旧图像已经过期。</p>
+<p>Atlas 从 Wan2.1-1.3B 初始化，同时生成第一视角和抽象俯视地图，以地图位置组织外观记忆。生成后的独立写入过程用门控更新对应单元，回访时读取局部缓存；训练结合 flow matching、引擎生成地图及可见性监督，推理不输入真实位姿。它沿着 WorldMem、PERSIST、WorldWeaver 推进，关键增量是<strong>模型自己生成定位用的地图，并在原位置更新记忆</strong>。</p>
+<p><strong>作者报告</strong>，Minecraft 回访中，地图窗口内实体保持率为 <strong>77%</strong>，最强对照 <strong>21%</strong>；走出窗口再返回降至 <strong>42%</strong>，不能只引用 77%。短／长转身均为 100%，但复杂动态实体与远景仍易失真。两步采样在 RTX PRO 6000 上每个潜帧约 <strong>0.28 秒</strong>，对应视频时间 0.2 秒；四步的十分钟 rollout 每潜帧约 0.57 秒，不能概括为所有配置实时。</p>
+<p><strong>值得深入读记忆地址、写入门控与失败案例。</strong> 游戏引擎提供的训练地图／可见性是重要条件，真实场景扩展尚未验证。当前仓库只有论文、页面和展示素材，代码标注 coming soon，未核实权重或训练集公开。轻量验证可在六个小场景中安排“离开—移动物体—返回”，分别测身份保持、最新位置与旧状态残留；固定缓存预算，对照帧检索与按位置覆盖。</p>
+<h2 id="2-hy-world-3把生成重建和-agent-场景编辑接起来p0">2. Hy-World 3：把生成、重建和 Agent 场景编辑接起来｜P0</h2>
+<p><strong>Hy-World Team；Tencent，项目负责人包括 Chunchao Guo、Tengfei Wang、Chenjie Cao；21 日技术报告、22 日官方传播。</strong> <a href="https://arxiv.org/abs/2612.34622" target="_blank" rel="noopener noreferrer">论文</a>、<a href="https://3d-models.hunyuan.tencent.com/world/" target="_blank" rel="noopener noreferrer">官方项目</a>和<a href="https://3d.hunyuan.tencent.com/sceneTo3D" target="_blank" rel="noopener noreferrer">在线入口</a>面向可探索、可编辑的大范围三维世界，输入可以是文字、图片或全景图。</p>
+<p>系统分 Generator、Reconstructor、Composer。生成器制作 <strong>8K 全景和新视角</strong>，使用相机索引位置编码帮助回访；重建器前向预测相机、深度、点云和 Gaussian splats，再以修复全景指导 3DGS 优化。Composer 让 coding agent 分离背景与对象、调用 Hy3D 生成网格，并从多视角修正摆放。它延续 Hy-World 2，与 Lyra、Marble 及昨日 Martel 形成“生成视图后重建”和“原生三维生成”的方法对照；报告未公开完整训练配方与统一端到端损失。</p>
+<p>报告称 <strong>200 场景基准及人工评测由第三方机构参与构建／执行</strong>，但本轮未取得具名机构独立报告或原始评分。按作者披露，三维世界总体评分 <strong>3.07/5</strong>，Hy-World 2.1、Marble 1.1-Plus、Lyra 2.0 分别为 2.71、2.67、1.50；其几何项仍只有 <strong>2.66</strong>。这支持可视质量改善，尚不能证明动力学、碰撞和机器人迁移正确。</p>
+<p><strong>值得读三维优化与 Composer 接口。</strong> 在线体验存在，不等于模型已开放；当前未核实专用代码、权重、训练数据或明确的本地部署许可，游戏集成代码仍属待发布内容。轻量替代用现有 3DGS／网格完成十次对象替换，检查背景补全、尺度、碰撞和保存重载后状态，并把“可漫游”和“可操作”分开计分。</p>
+<h2 id="3-worldflow先生成视频表征中的状态再渲染像素p1">3. WorldFlow：先生成视频表征中的状态，再渲染像素｜P1</h2>
+<p><strong>Tianxing Wu、Yuanzheng Ci、Kaixin Ding、Xin Tao、Pengfei Wan、Ziwei Liu；NTU、KlingAI Research、HKU；21 日 UTC 投稿、22 日公告，预印本。</strong> <a href="https://arxiv.org/abs/2612.35523" target="_blank" rel="noopener noreferrer">论文</a>研究 VAE 外观空间之外的生成接口：能否先决定场景结构与运动，再补颜色、纹理和光照？</p>
+<p>第一阶段直接生成原生 V-JEPA 2.1 token，以归一化表征所在球面上的 Riemannian flow matching 和速度预测训练；第二阶段在 VAE 空间条件渲染。两阶段从 LTX-2.3 初始化，分别训练约 <strong>13.14B／3.24B 参数</strong>，并将同一状态解码为 RGB、深度、光流、分割和人体姿态。它连接 JEPA、representation autoencoder 与视频生成，但这些 latent state 尚不是经物理验证的世界状态。</p>
+<p><strong>作者报告</strong>同数据、同 100K 步的对照中，WorldFlow FVD <strong>83.57</strong>，继续训练 LTX 为 <strong>103.25</strong>；完整 VBench 总分 <strong>84.58</strong>，使用的是第一阶段 <strong>1M 步</strong>版本，不能与 100K 对照混算训练效率。部分外观和一致性维度并非最优；多模态对齐也不自动证明动作因果或三维度量正确。</p>
+<p><strong>值得深入读生成状态与渲染器的分工。</strong> <a href="https://github.com/KlingAIResearch/WorldFlow" target="_blank" rel="noopener noreferrer">代码</a>含推理与微调实现；<a href="https://huggingface.co/TianxingWu/WorldFlow" target="_blank" rel="noopener noreferrer">Hub</a>实存七个权重文件、约 <strong>65.10 GB</strong>，其中状态生成器 26.27 GB、RGB 渲染器 6.47 GB，另需上游 LTX／Gemma。代码 Apache-2.0，权重受 LTX Community License 约束，内部百万级训练视频未开放核实。轻量验证可固定状态只改渲染提示，测对象关系和运动保持；资源不足时先用冻结表征和小渲染头检验这种分工。</p>
+<h2 id="4-dexwla以世界预测监督训练灵巧控制再由-agent-编排p0">4. DexWLA：以世界预测监督训练灵巧控制，再由 Agent 编排｜P0</h2>
+<p><strong>Sharpa 团队，Shuai Chen、Yiming Chen 等；Sharpa Robotics、SJTU；21 日 UTC 投稿，报告日期／公告为 22 日，预印本。</strong> <a href="https://arxiv.org/abs/2612.35449" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://dexwla.github.io/" target="_blank" rel="noopener noreferrer">项目</a>将上层语义推理和下层高频控制连接，避免大 VLM 每次长推理都阻塞灵巧操作。</p>
+<p>模型结合 Qwen3-VL-4B、flow-matching Action Expert、视觉记忆及触觉编码。人类第一视角、跨本体机器人和视触遥操作轨迹映射到带掩码的统一动作空间；训练增加语言、未来图像、潜动作、接触和三维预测目标。<strong>辅助预测分支在部署时移除，触觉输入仍用于控制</strong>；上层 harness 用多模态提示和 critic 检查子任务、恢复失败。32K 小时是原始人类视频规模，过滤后人类预训练池为 <strong>24,494 小时</strong>，另有机器人数据与增强。</p>
+<p><strong>作者报告</strong>真机零样本总计 <strong>65/100</strong>，十任务各十次，其中抽纸仅 <strong>1/10</strong>、放抽屉 <strong>2/10</strong>；不能用平均值掩盖弱项。MoMaInf Kitchen10 为 <strong>595/1,000</strong>，对照 SageVLA-A2 为 549/1,000；拼图受扰动完成率 92.1%，Code as Policy 为 55.6%。约 25 Hz 是策略推理频率，146.6 ms 是系统中断响应，属于不同测量。</p>
+<p><strong>值得读数据清洗、辅助监督与恢复接口。</strong> 它与 π 系列、GR00T、TouchWAM 相邻，主要证据仍来自作者自测，未见独立复现；当前未核实专用代码、权重和完整训练集公开。轻量替代先在固定小策略上加接触或几何辅助头，保持数据量和训练步数一致，并分别报告无 critic、固定 critic 与完整恢复的成功率和耗时。</p>
+<h2 id="5-cores用物理一致的本体分布学习跨机器人控制p0">5. CORES：用物理一致的本体分布学习跨机器人控制｜P0</h2>
+<p><strong>Bo Ai、Shresth Grover、Darin Djapri 等；Stanford、Princeton；18 日 UTC 投稿、22 日公告，预印本。</strong> <a href="https://arxiv.org/abs/2612.31577" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://www.albertboai.com/embodiment-scaling" target="_blank" rel="noopener noreferrer">项目</a>针对机器人数据只覆盖少量本体的问题，考察如何泛化到训练中没有控制过的机械臂。</p>
+<p>作者从 <strong>50 种真实机械臂</strong>拟合设计分布：相关采样几何与设计变量，再推导质量、惯量、力矩与伺服增益，避免参数独立随机化产生不合理机器人。基于约 <strong>86,000 个生成本体、140 万条仿真示范</strong>，混合 MolmoBot 与 DROID 数据，用 flow matching 训练 π0.5 初始化的策略；本体编码显式包含关节、动力学和控制频率。相比只提供本体 ID 或相机坐标中的运动学图，这里强调物理与接口条件。</p>
+<p><strong>作者报告</strong>可零样本控制未见的 Kinova／xArm TidyBot 及固定 YAM；YAM 成功率 <strong>72%</strong>。较小规模抽屉实验中，未见本体有／无本体条件为 <strong>61%／46%</strong>；训练本体从 49 增至 1,581，未见本体成功率从 10% 增至 61%。但增加本体也增加示范和状态多样性，不能将全部收益归因于本体数量；真实验证仅覆盖有限平台和任务。</p>
+<p><strong>值得读分布构造与显式参数条件。</strong> 研究对象主要是五至七旋转关节、刚性全驱动串联臂，尚非任意机器人。项目标注 code soon，未核实专用权重或生成示范公开。完整训练为 320K 步、batch 2,048；轻量验证先用十六种机械臂参数组合，对比正确参数、打乱参数和固定编码，匹配总示范数并留出结构或控制频率，检验收益是否超出数据增加。</p>
+<h2 id="6-prime在可编程物理世界中用多轮-rl-学会写控制代码p0">6. PRIME：在可编程物理世界中用多轮 RL 学会写控制代码｜P0</h2>
+<p><strong>Xiaowen Qiu、Qinhong Zhou 等；UMass Amherst，联合 UCL、CMU、Stanford、Princeton、MIT、Meta；21 日 UTC 投稿、22 日公告，预印本。</strong> <a href="https://arxiv.org/abs/2612.33800" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://umass-embodied-agi.github.io/PRIME/" target="_blank" rel="noopener noreferrer">项目</a>让任务和动作都以程序表达，研究 Agent 能否从交互回报学会测量、计算和行动。</p>
+<p>独立 coding agent 构建 <strong>512 个程序化环境</strong>；控制模型读取 RGB-D，在每轮 Python 程序中计算轨迹、执行动作并取得反馈。Qwen3.8-27B 仅用二元成功奖励做多轮 RL，不用机器人示范或 SFT；这仍建立在已预训练的 VLM 能力上。训练使用组内相对优势和 REINFORCE，无 KL／熵奖励，100 次更新、<strong>32 张 H100</strong>。它与 Code as Policies、PEAR 和机器人在线 RL 相连，重点是可计算的观测—动作接口。</p>
+<p><strong>作者报告</strong>相同提示和接口下，LIBERO <strong>19.0→56.5%</strong>、RoboLab-120 <strong>25.8→46.4%</strong>、RoboDojo <strong>2.1→11.7%</strong>、RoboCasa <strong>10.4→33.3%</strong>；LIBERO 仍低于表中 PEAR 的 74.4%，并非全面领先。真机五任务共 25 次，从 <strong>7/25 到 23/25</strong>。加未见感知／规划工具后还能改善，但需另列工具贡献。模型每轮长推理、长任务退化，真实任务覆盖仍小。</p>
+<p><strong>值得先读接口，再读 RL。</strong> <a href="https://github.com/UMass-Embodied-AGI/PRIME" target="_blank" rel="noopener noreferrer">代码</a>实存运行与评测实现，原生代码 Apache-2.0；<a href="https://huggingface.co/zhouqh/PRIME-27B" target="_blank" rel="noopener noreferrer">公开模型</a>有十五个分片、约 <strong>55.64 GB</strong>，模型卡标注 Apache-2.0。公开运行代码不等于完整训练数据和 RL 管线全部齐备。轻量验证可先用固定公开模型与原始底座跑少量同初态任务，保持 Python API 一致，比较测量、重抓、调用数和总时间，而不重新训练 27B。</p>
+<h2 id="7-ruabench让机器人推理期间物理世界继续运行p0">7. RUABench：让机器人推理期间，物理世界继续运行｜P0</h2>
+<p><strong>RUABench Team，Yixian Zhang、Peihong Wang、Shengbang Liu 等；THU、Striding AI、Sharpa、Tencent Robotics X 等二十余家机构。</strong> <a href="https://arxiv.org/abs/2612.25287" target="_blank" rel="noopener noreferrer">论文</a>为 <strong>15 日 UTC v1、20 日 v2</strong>；代码 19 日北京时间已公开，<strong>22 日新增执行时序修复</strong>并集中传播。本期补回此前漏检，不把新闻日期当论文或代码首发日。</p>
+<p>基准覆盖 <strong>73 个评测配置、四类本体、五类能力</strong>；当前代码注册 65 个独立任务，部分任务跨本体复用，两个数字并不矛盾。系统以 200 Hz 物理、20 Hz 控制／相机运行，比较暂停推理时钟的 Offline 与 1/8、1/4、1 倍实时模式，统一非阻塞接口，并检查时钟滞后、帧龄和物理回放。这里提出的是评测协议与基础设施，没有新增模型训练目标。</p>
+<p><strong>作者 v2 报告</strong>，GPT-6.3 Astra 的分阶段平均分从 Offline <strong>46.59 降到实时 8.64</strong>，完整成功率 <strong>28.86→1.64%</strong>；GPT-6.2 Astra 为 23.45→8.03 分。高分推理模型的离线优势无法等量保留到实时条件，快策略也仍受任务和本体限制。这些是作者 harness 中的仿真结果，不是部署成功率，也不能与其他基准直接排榜。</p>
+<p><strong>值得优先读协议、计时和失败分母。</strong> <a href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener noreferrer">代码</a>与<a href="https://ruabench.github.io/docs/" target="_blank" rel="noopener noreferrer">文档</a>已存在；<a href="https://github.com/RLinf/RUABench/commit/8859434987b3d9ad58e20381024c79dfc2443fd3" target="_blank" rel="noopener noreferrer">22 日修复</a>涉及双臂同步动作预算、动作向量和 IK 计时，旧表是否已按新提交重跑尚未确认。代码 Apache-2.0，资产许可另计；模型与训练管线独立于基准。轻量验证选五个动态任务，固定策略并注入 0／100／500 ms 延迟，分别记录策略等待、帧龄和仿真自身超时，避免把机器卡顿误记成模型失败。</p>
+<h2 id="8-yodo把有限检查机会给会犯不同错误的候选p0">8. YODO：把有限检查机会给会犯不同错误的候选｜P0</h2>
+<p><strong>Bo Yan、Qi Zhang、Ziwen Kan、Zhen Tan、Tianlong Chen、Song Wang；UCF、Stevens、UNC Chapel Hill 等；21 日 UTC 投稿、22 日公告，预印本。</strong> <a href="https://arxiv.org/abs/2612.35444" target="_blank" rel="noopener noreferrer">论文</a>研究世界模型规划中的验证预算：有更准但更贵的模拟器时，应该检查哪些动作计划？</p>
+<p>YODO 每个候选只想象一次，先检查世界模型当前选出的 leader，再把剩余检查预算交给脚本、策略或其他规划器提供的候选；在开发局上估计各来源与 leader 的错误相关性，优先检查相关性较低的来源。它无需新增训练目标，也不等于随机增加动作多样性：只有检查后的候选确实胜过已检查 leader，才替换执行。</p>
+<p><strong>作者报告</strong>十个仿真设置、五个世界模型中，相同检查数下，相比不检查平均提高 <strong>22.7 个百分点</strong>，相比随机检查提高 <strong>14.9 点</strong>。真实导航部分使用记录视频做离线规划，路线误差降低，不能称为真实闭环导航复现。模拟器检查能访问可靠状态，真实机器人如何得到同样可信的 checker 仍是主要限制；相同检查次数也不保证候选生成和全部计算成本相同。</p>
+<p><strong>值得读检查收益与错误相关性，而非只看成功率。</strong> 它补充 DINO-WM、LeWM、JEPA-WM 等规划系统，强调外部验证器的独立价值。本轮未核实专用代码、检查日志或数据包公开。轻量验证可在已有小型控制环境保留两个检查名额，对比同一模型 top-2、随机来源和独立脚本；把检查器状态、候选成本、停止动作及零收益情况一并记录。</p>
+<h2 id="9-tracer按未来敏感性修补量化-kv-误差p1">9. TRACER：按未来敏感性修补量化 KV 误差｜P1</h2>
+<p><strong>Yufeng Yuan、Shuaiting Li、Jiahao Wang 等；Nanjing University、Zhejiang University、Ant Group；21 日 UTC 投稿、22 日公告，预印本。</strong> <a href="https://arxiv.org/abs/2612.35525" target="_blank" rel="noopener noreferrer">论文</a>针对因果世界模型的量化漂移：写入缓存的一次误差，可能在后续多个视频块与去噪步骤中反复传播。</p>
+<p>方法衡量未来注意力对缓存通道扰动的响应，把有限低秩修正预算分配给最重要的方向；在量化模型自生成轨迹上进行两次数据收集，以全精度输出为目标闭式校准。相较 GPTQ 等局部重建及统一低秩补偿，创新在于对<strong>跨块传播的后果</strong>分配校准容量，实验涉及四个世界模型与四种量化器。</p>
+<p><strong>作者报告</strong>质量改善，摘要给出时延最多降低 30.7%、峰值显存降低 59.0%；这些上限涉及不同运行配置。更直观的同表例子是 LingBot 1.3B：BF16 <strong>26.56 秒／16.88 GiB</strong>，GPTQ+TRACER <strong>25.30 秒／14.59 GiB</strong>；裸 GPTQ 为 24.79 秒，因此修正分支本身略增耗时，不能写成相对量化基线又加速。大模型结果还需区分四 GPU、T5 放置和运行时优化。</p>
+<p><strong>值得读误差传播和部署账单。</strong> <a href="https://github.com/FelixYuan-YF/TRACER" target="_blank" rel="noopener noreferrer">代码</a>有实际推理实现；但<a href="https://huggingface.co/FelixYuan-YF/TRACER" target="_blank" rel="noopener noreferrer">模型 Hub</a>当前仅 README 等两个文件，卡片明确权重待内部审批，文中列出的二十组检查点尚不可据此认定已下载可用。原生代码 Apache-2.0，上游组件和权重分别受许可约束。轻量替代先在小型因果注意力模型中复现“缓存误差随 rollout 放大”的机制；权重开放后再选 1.3B、固定长序列与统一 warm-up 测质量、峰值显存和端到端时延。</p>
+<h2 id="10-figure-the-loop四百台真机共享成功与失败经验p0">10. Figure The Loop：四百台真机共享成功与失败经验｜P0</h2>
+<p><strong>Figure 团队；12 月 22 日<a href="https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale" target="_blank" rel="noopener noreferrer">官方研究设施发布</a>，无配套技术论文。</strong> The Loop 面向真实世界 RL 的规模化实验：怎样使多台机器人从共同经验中学习，并在物理条件接近时比较算法或奖励设计？</p>
+<p><strong>官方称</strong>设施内有 <strong>400 台机器人</strong>持续洗碗、装洗碗机，每五分钟汇总成功与失败交互，用于微调大模型，再向机群下发策略。五分钟是经验上传周期，公告没有证明每五分钟完成一次训练更新。其价值在于真实机群的受控分组实验；具体 RL 算法、奖励、训练目标、重置与人工介入流程尚未公开。</p>
+<p>这是从仿真并行经验走向真实机群经验的重要基础设施信号，可与 Skild Physical Self-Play、在线 VLA 改进路线一起跟踪。但没有发布成功率曲线、对照组、故障／人工复位分母或第三方审计，不能将“400 台运行”当作持续自主学习收益已经证实；代码、权重与数据也未核实开放。</p>
+<p><strong>值得读官方设计，但暂不据此下性能结论。</strong> 轻量验证可用一至四台设备分时模拟共享经验，冻结评测布局，对比独立更新与共享更新，计入重置人时、每次有效交互和跨设备迁移。只有留出设备／环境仍改善，才能支持比同场地重复练习更广的结论。</p>
+<h2 id="11-intellect-4模型与长程-agent-harness-共同后训练p0">11. INTELLECT-4：模型与长程 Agent harness 共同后训练｜P0</h2>
+<p><strong>Prime Intellect Team；18 日官方发布、21 日技术报告、22 日 arXiv 公告。</strong> <a href="https://www.primeintellect.ai/blog/intellect-4" target="_blank" rel="noopener noreferrer">官方博客</a>与<a href="https://arxiv.org/abs/2612.35428" target="_blank" rel="noopener noreferrer">论文</a>研究长程 Agent 的系统配方：模型、工具环境、持久状态与 RL 基础设施怎样共同支撑持续工作？本期是旧首发的漏检回补与新报告精读。</p>
+<p>模型从 DeepSeek-V4-Flash-Base 后训练，<strong>284B 总参数、13B 激活、1M 上下文</strong>。在 Prime Agent 中以持久 Python kernel 调工具、委派子任务、压缩上下文；数据生成、SFT、异步 RL 和评测共用 Model Factory。RL 为 <strong>1,130 步、456 张 B200、9.5 天</strong>，五百余万 rollout；最长 rollout 可达 48 小时。RLM 机制和系统吞吐比单个模型分数更值得研究。</p>
+<p><strong>官方报告</strong>十四个套件中十三个超过同底座的 DeepSeek 对照；但 DeepSWE <strong>58.0 低于 Inkling Small 72.1</strong>，Terminal-Bench <strong>81.0 低于 DS 82.7、GLM 84.3</strong>。APEX-Agents 为 64.3。比较使用各模型不同生产 harness，并在作者公开成绩与自测中取较高值；成本曲线是理论推理成本，不等于实际账单、全部搜索或训练成本，也不能外推机器人能力。</p>
+<p><strong>值得精读跨 harness 对照和异步训练。</strong> <a href="https://huggingface.co/PrimeIntellect/INTELLECT-4" target="_blank" rel="noopener noreferrer">公开权重</a>实存 44 个分片、约 <strong>296.29 GB</strong>，MIT；<a href="https://github.com/PrimeIntellect-ai/prime-rl" target="_blank" rel="noopener noreferrer">prime-rl</a>等核心系统已有代码，完整数据与托管平台不等于全部开放。13B 激活也不意味着按 13B 的存储部署。轻量替代用小型开放模型在相同任务和总 token 下比较持久 kernel、上下文压缩与普通循环，先复现系统机制，再判断是否值得扩大模型。</p>
+<h2 id="12-r³把改进模型的能力本身作为进化目标p1">12. R³：把“改进模型的能力”本身作为进化目标｜P1</h2>
+<p><strong>Shenxi Wu、Zihe Ji、Xuansheng Wu 等；Zhejiang University、Shanghai AI Lab、Fudan、RUC、ISCAS、CUHK 等；21 日 UTC 投稿、22 日公告，预印本。</strong> <a href="https://arxiv.org/abs/2612.35479" target="_blank" rel="noopener noreferrer">论文</a>让同一个 Qwen3.8-27B 分别充当任务求解者、权重编辑者和编辑者的改进者，追问它能否变得更善于改进别的模型。</p>
+<p>系统读取失败记录，用 Python 构造有范数约束的低秩权重更新；评价一个编辑器能修复多少任务、保留多少原成功，再选择下一代。外层直接写权重，不是新增梯度训练；控制实验先以小 MLP 为求解器。它沿着 DGM、HyperAgents 和 weight-space programming 推进，将“会改进”与“自己会答题”分开测量。</p>
+<p><strong>作者报告</strong>三代数学／BBH 修复分在选择面板相对提高 <strong>56.8%</strong>，换新采样种子仅 <strong>8.3%</strong>；前两代的新种子均值还低于祖先。控制任务进化的编辑器给 9B 求解器带来 <strong>2.24 个百分点</strong>的留出数学增益，测试含 490 题、四个种子，但范围仍小。不能把有限轮、固定验收面板上的进化写成已经证明开放式递归自改进。</p>
+<p><strong>值得读选择面板、保留旧能力和停止条件。</strong> 本轮未核实专用代码、进化权重和完整日志公开，主要结论仍为作者实验。轻量验证可先用小网络和单个可编辑层，分开选择题、留出题与新种子，记录修复、破坏、补丁无效和总提案成本；若只在选拔种子上涨，就应判为选择过拟合。</p>
+<h2 id="13-kimi-k32-flash面向低成本多模态执行器的官方新发布p1">13. Kimi K3.2 Flash：面向低成本多模态执行器的官方新发布｜P1</h2>
+<p><strong>Moonshot AI／Kimi 团队；12 月 22 日<a href="https://www.kimi.com/en/blog/kimi-k3-2-flash" target="_blank" rel="noopener noreferrer">官方技术博客</a>，产品逐步上线。</strong> 新模型主打低时延、低成本执行，具有 <strong>1M 上下文和原生图像／视频输入</strong>，可以跟踪它在浏览器操作、视频分析、编码与并行子任务中的价值。</p>
+<p>官方给出 RL 不同阶段完成 Godot 场景的定性对照，并建议 K3.1 Pro 负责规划、Flash 负责执行。博客没有披露模型参数、完整架构、训练目标或可审计训练数据；多模态输入能力也不等于物理状态估计和机器人闭环控制已验证。官方明确 <strong>K3.1 Pro 在更难任务上仍更强</strong>，Flash 与其他前沿模型仍有差距。</p>
+<p>发布覆盖 Kimi 产品，API 与开放权重计划在随后数周提供；<strong>目前不能按 API／权重已开放来安排复现</strong>。公告中的未来 API 价格和演示效率不是本轮实测，也没有独立重复实验。已知问题包括 Max 推理冗长、过度解释和任务范围扩张。</p>
+<p><strong>值得跟踪，暂不优先于前十二项中的机制论文。</strong> 它与 Gemini Helium、小模型执行器路线相邻。轻量验证可在可用产品中用十个固定视频证据题和十个程序任务检查答案、耗时及重试；后续 API 开放后，再在相同总预算下比较单强模型与强规划器＋Flash，尤其检查长链路误差累积。</p>
+<h2 id="spatial-intelligence-frontier-扫描">Spatial Intelligence / Frontier 扫描</h2>
+<p>本轮有明确的官方／公司研究新增，已将 <strong>Hy-World 3、Odyssey Atlas、Figure The Loop、Kimi K3.2 Flash，以及 INTELLECT-4 新报告</strong>纳入。其余主要官方入口也已扫描，未发现更多足以替换上述重点的窗口内重大新增；不以“没有 arXiv”作为排除理由。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>扫描范围</th>
+<th>本轮判断</th>
+<th>证据边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World Labs、Odyssey、Tencent、SpAItial、Genmo；NVIDIA Spatial／Cosmos／GR00T</td>
+<td>独立检索持久空间、3D／4D 生成、重建、Real-to-Sim、交互仿真；Atlas、Hy-World 3 已展开</td>
+<td>Martel 昨日已报；Lyra 2.0 原发布在 4 月、训练代码在 7 月；Mochi 2 官方传播在 14 日，均不因新媒体文章改日期</td>
+</tr>
+<tr>
+<td>Generalist AI、Physical Intelligence、Google DeepMind／Robotics、Figure、Skild AI、Field AI、1X、TRI</td>
+<td>Figure 为本轮主要真实 RL 基础设施新增；其余复核模型页、博客和项目</td>
+<td>π1 的官方日期仍为 16 日；GEN-1.6、Proxima、Steel 等既有工作没有查到足够新证据，不重复展开</td>
+</tr>
+<tr>
+<td>Meta FAIR、Anthropic、OpenAI、Prime Intellect、Moonshot</td>
+<td>INTELLECT 新报告、Kimi 新发布进入重点；Anthropic 21 日公布自改进等待期试点</td>
+<td><a href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank" rel="noopener noreferrer">Anthropic 原文</a>的 0.3% 对 12% 是不同内部模型的能力研究计算使用占比，属于内部前后比较，不是“自改进能力下降 98%”的实验结论</td>
+</tr>
+<tr>
+<td>Stanford、Berkeley、MIT、CMU、Princeton；THU、CASIA、Shanghai AI Lab、BAAI、BIGAI、Tencent、Ant、Sharpa、Miro、Agibot、Galbot、Galaxea、X-Humanoid、Xiaomi、UBTECH 等</td>
+<td>官方页面与作者论文／项目交叉；覆盖 CORES、PRIME、DexWLA、RUABench、人机对齐与 Agent 进化</td>
+<td>PI 首页 429、CMU 证书错误、Princeton 403、UBTECH 新闻旧路径 404；部分中国机构首页是动态壳。采用索引／项目／论文补查，不把不可读入口算作完整核验</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>候选与筛选的区别。</strong> 本轮 broader web 补回 RUABench，也补读 Anthropic 的 news 页面；后者仅扫 research 目录会遗漏。此前漏掉的 INTELLECT 官方首发明确记为检索问题。以下工作已经进入本轮候选，但因篇幅和主题重叠未列重点，属于 <strong>Selection</strong>：</p>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.34122" target="_blank" rel="noopener noreferrer">WorldState</a>、<a href="https://arxiv.org/abs/2612.34562" target="_blank" rel="noopener noreferrer">PixWorld4D</a>：分别补充可扩展隐式记忆与生成／四维重建耦合，后续优先与 Atlas、WorldFlow 横向比较。</li>
+<li><a href="https://arxiv.org/abs/2612.32280" target="_blank" rel="noopener noreferrer">MiroHOI</a>、<a href="https://arxiv.org/abs/2612.34577" target="_blank" rel="noopener noreferrer">LLScenes</a>、<a href="https://arxiv.org/abs/2612.35350" target="_blank" rel="noopener noreferrer">MoMaInf</a>：进入人类到机器人、可编辑场景数据和具身基础设施池；需继续核实完整资源、许可与实际执行覆盖。</li>
+<li><a href="https://arxiv.org/abs/2612.35193" target="_blank" rel="noopener noreferrer">DR-JEPA</a>、<a href="https://arxiv.org/abs/2612.35514" target="_blank" rel="noopener noreferrer">SIMON</a>、<a href="https://arxiv.org/abs/2612.35146" target="_blank" rel="noopener noreferrer">Datum</a>、<a href="https://arxiv.org/abs/2612.35131" target="_blank" rel="noopener noreferrer">Closer is not always better</a>：分别保留弱观测控制、运动代码进化、小模型监督配方和表征评测诊断主线，不将未展开解释为没有检索到。</li>
+</ul>
+<h2 id="今日研究地图">今日研究地图</h2>
+<p>持续地图保留 Dreamer／JEPA、NeRF／3DGS／VGGT、RialTo／Digital Cousins、UMI、Code as Policies、VLA／WAM 与 DGM 等参照。今日新增联系如下；它们是待检验的研究选择，不预设唯一架构。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题分类</th>
+<th>今日工作与近期趋势</th>
+<th>未解决 gap</th>
+<th>可形成论文的机会</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>世界怎样保留当前状态</td>
+<td>Atlas；WorldState 候选：从时间缓存转向可更新记忆</td>
+<td>动态实体、位置漂移、旧记忆覆盖仍不可靠</td>
+<td>回访、对象移动、跨观察者共享的联合状态评测</td>
+</tr>
+<tr>
+<td>生成怎样接上可编辑三维</td>
+<td>Hy-World 3、WorldFlow：结构／状态与外观分工</td>
+<td>视觉一致性不保证度量、碰撞和行为一致</td>
+<td>同状态多渲染与编辑后物理有效性联合验收</td>
+</tr>
+<tr>
+<td>数据怎样跨人和本体迁移</td>
+<td>DexWLA、CORES；MiroHOI 候选</td>
+<td>人类追踪误差、本体条件和数据规模贡献混杂</td>
+<td>匹配数据预算，干预本体参数及动作对齐质量</td>
+</tr>
+<tr>
+<td>通用推理怎样接上物理动作</td>
+<td>PRIME、DexWLA、RUABench</td>
+<td>慢推理、工具贡献和反应式控制尚未统一</td>
+<td>固定接口与真实时钟，比较代码、动作与技能路由</td>
+</tr>
+<tr>
+<td>世界模型怎样支持可靠决策</td>
+<td>YODO、TRACER</td>
+<td>低预测误差不保证排序正确；量化影响长程后果</td>
+<td>检查器独立性、量化误差、动作选择的因果分解</td>
+</tr>
+<tr>
+<td>经验怎样持续改善策略</td>
+<td>Figure、PRIME</td>
+<td>真实重置成本、设备差异、经验污染与遗忘</td>
+<td>同预算共享经验及留出设备／布局的持续学习评测</td>
+</tr>
+<tr>
+<td>自进化怎样避免选拔过拟合</td>
+<td>R³、INTELLECT；Anthropic 试点</td>
+<td>选择面板、总搜索成本、代码与权重贡献未分清</td>
+<td>新种子／新任务验收，保留旧能力与完整成本账本</td>
+</tr>
+<tr>
+<td>多模型系统怎样实际省钱</td>
+<td>INTELLECT、Kimi</td>
+<td>激活参数、理论价格与实际端到端成本不同</td>
+<td>相同成功目标下的模型／harness／并行预算曲线</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="今日研究机会与轻量验证">今日研究机会与轻量验证</h2>
+<ul>
+<li><strong>优先做可更新世界的回访测试。</strong> 六个小场景，分别安排物体移动、颜色变化和两个观察者。帧检索、位置缓存和显式状态使用相同预算；同时测旧外观保持、最新状态恢复和动作可行性。若只记住旧图却覆盖不了变化，就不能称为持久动态世界。</li>
+<li><strong>让推理收益接受真实时钟检验。</strong> 选五个 RUABench 动态任务，每个保留相同初态和策略，注入三档延迟；将模型计算、排队、图像帧龄、IK 和物理滞后分开计时。先判断异步接口能否减少错过动作窗口，再考虑换更大模型。</li>
+<li><strong>把本体数量和样本数量分开。</strong> 十六个本体按结构与控制率留出；固定总示范量，比较多本体少样本与少本体多样本，再对本体参数做打乱／缺失干预。只有未见本体的收益仍存在，才支持显式本体条件的价值。</li>
+<li><strong>检验“独立检查”是否真的带来决策收益。</strong> 每步两个检查名额，同时报告世界模型误差、候选错误相关性与实际成功；计入脚本、第二规划器和 checker 的全部时间。把真实状态检查与估计状态检查分开，避免利用部署时不可获得的信息。</li>
+<li><strong>让自进化先证明没有破坏已有能力。</strong> 固定一组候选反复评分估计噪声，再将选择面板、新随机种子和新任务分开。R³ 类权重编辑、harness 修改和共享经验都要报告修复数、破坏数、无效补丁、重置人时与总搜索费用；同面板涨分不能替代留出提升。</li>
+</ul>
+<h2 id="证据状态与可复现性">证据状态与可复现性</h2>
+<p>本轮检索覆盖 arXiv RO／CV／AI／LG、主要官方发布、GitHub／Hugging Face、独立 Spatial Intelligence、VLA／WAM／RL、人机对齐和 Agent／自进化，并在筛选前执行 broader web 交叉检查。四类 arXiv 页面取得 <strong>5,250 条跨批次类别记录、去重 4,120 个编号</strong>，这是覆盖统计，不是窗口内重要新论文数量。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>工作</th>
+<th>可核实开放资源</th>
+<th>当前证据边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atlas、Hy-World 3</td>
+<td>论文、项目及展示；Hy 有在线入口</td>
+<td>专用模型／完整训练数据未确认；Hy 第三方人工评分由作者报告，非独立模型复现</td>
+</tr>
+<tr>
+<td>WorldFlow</td>
+<td>实际代码、七个权重文件、推理和微调入口</td>
+<td>内部视频未开放；需上游模型；代码与权重许可不同</td>
+</tr>
+<tr>
+<td>DexWLA、CORES、YODO、R³</td>
+<td>论文及已确认项目说明</td>
+<td>专用实现、完整权重／数据／评测日志未核实开放</td>
+</tr>
+<tr>
+<td>PRIME</td>
+<td>实际运行／评测代码及约 55.64 GB 模型</td>
+<td>完整 RL 训练资源未确认；未执行模型推理或真机测试</td>
+</tr>
+<tr>
+<td>RUABench</td>
+<td>代码、文档、模型适配和资源入口；v2 与 22 日修复可查</td>
+<td>需要冻结版本；新代码对应的完整重跑、独立实机验证未确认</td>
+</tr>
+<tr>
+<td>TRACER</td>
+<td>实际推理代码；模型卡可读</td>
+<td>Hub 没有检查点文件，不能直接复现公开表中结果</td>
+</tr>
+<tr>
+<td>Figure、INTELLECT、Kimi</td>
+<td>Figure 官方设施说明；INTELLECT 实际权重和核心栈；Kimi 产品入口</td>
+<td>Figure 无量化学习曲线；INTELLECT 未独立重跑；Kimi API／权重仍待开放</td>
+</tr>
+</tbody>
+</table></div>
+<p>除特别说明，数值均为<strong>论文作者或公司官方报告</strong>，这些重点预印本／技术发布未核实到同行评审接收声明。本轮完成全文、版本、资源清单和代码提交核对，<strong>没有进行 GPU 训练／推理、付费 API 评测、仿真或真机复现，也未下载完整模型和数据集</strong>。网页、Word、PDF 均由同一份 Markdown 成稿生成。</p>
+<p><strong>行动建议：今天先读 Atlas 的读写机制，再用 RUABench 的时钟协议审视“模型变强”是否转化为及时行动。第一项验证选择六场景的动态回访测试，同时验收最新状态与交互可行性。</strong></p></article><nav class="issue-pagination" aria-label="相邻日报"><a class="older" href="../2026-12-22/"><span>← 上一期 · 2026-12-22</span><strong>Martel：直接生成持久、可编辑的三维世界 · ExecWorld：用任务执行反馈修正 Real-to-Sim 世界 · Delta3R：按整帧更新有限记忆的流式三维重建</strong></a><span></span></nav><p class="article-end">读到这里，留一个问题给明天。<a href="../../map/">查看持续研究地图 ↗</a></p></div></div></main>
+<footer class="site-footer wrap"><div><strong>Yunhe / 科研日报</strong><p>把每天的发现，留给下一次思考。</p></div><div class="footer-right"><span>以原始来源为依据 · 证据状态见各期正文</span><a href="../../feed.xml">RSS 订阅 ↗</a></div></footer><button class="back-top" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
+</body></html>
