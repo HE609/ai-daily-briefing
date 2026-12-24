@@ -1,5 +1,48 @@
 # 研究地图：空间智能与通用 AI（持续更新）
 
+## 2026-12-24 地图快照
+
+窗口2026-12-21 09:00—2026-12-24 09:00，Asia/Shanghai。arXiv23日公告，重点预印本多为22日UTC投稿，Scaling RL为21日UTC。十三条：VoxWM、Spatial Memory Codec、Scaling RL、EgoUniVerse、Mira-Action、Roll-JEPA、Simulate-Critique-Refine、RUA-Arena、LEAH、TensorAxiom、HappyOyster国际服务、Agent-Venus、Google运行监督/METR。HappyOyster22国际服务、Agent-Venus22资源、Google21发布22更新/METR22报告此前未建独立候选，经broader web回补为Retrieval Failure。MetaNetwork21、AnthropicLean23、Ergo22有限评估入池后Selection。保留原始日期和所有历史。
+
+
+持续地图保留 Dreamer／JEPA、NeRF／3DGS／VGGT、RialTo／Digital Cousins、UMI、Code as Policies、VLA／WAM、DGM 等参照。今天的联系是研究假设，保留完整目标，不预先规定唯一架构或实验顺序。
+
+| 问题分类 | 今日工作与近期趋势 | 未解决 gap | 可形成论文的机会 |
+|---|---|---|---|
+| 世界怎样保存最新状态 | VoxWM；对照昨日 Atlas：显式外部状态与学习记忆并行发展 | 无界存储不等于无界动态；编辑留存与物理演化贡献混杂 | 活动区内外、动态回访与编辑后交互的联合评测 |
+| 长历史怎样变成当前证据 | Spatial Memory Codec；候选 Code as Memory、ReentryMem | 位姿错误、过期观察、索引成本及动态实体未统一 | 同字节／读取预算下，测检索、更新与反事实状态恢复 |
+| 世界模型怎样改善真机策略 | Scaling RL；对照 Dreamer、World-Gymnast | 任务多样性与总 rollout 共变，奖励模型与动力学偏差可能互相放大 | 等总预算扩任务，独立真机验收并定位模型利用行为 |
+| 人类／视频怎样接上可执行动作 | EgoUniVerse、Mira-Action | 相机、身体、标定、遮挡和接触误差层层传播 | 相同数据下比较向量／地图，分离表征与清洗、解码贡献 |
+| 什么表征值得预测 | Roll-JEPA；候选 WRP、HA-WAM、WhereMoves | 压缩可能删除控制细节，增强和预训练贡献未完全分清 | 预测深度、有效秩、主成分干预与失败分布联合分析 |
+| 仿真怎样得到可验收的物理 | Simulate-Critique-Refine、TensorAxiom | 合理先验不等于实测辨识；代理优化也可能利用模型误差 | 留出探测／边界／几何，外部 solver 与实物共同验收 |
+| 自改程序怎样形成可迁移经验 | RUA-Arena、LEAH；对照 R³、INTELLECT | episode 内适配、跨任务积累、基座能力与真实成本常被混用 | 冻结后迁移与训练前后交叉交换，保留负迁移和遗忘 |
+| Agent 怎样在实际权限内长期行动 | Agent-Venus、Google／METR；候选 Muse Network | 局部基准、运行状态与独立部署评估不一致 | 意图变化、压缩后授权与长回合恢复，联合测效用和约束保持 |
+
+## 今日研究机会与轻量验证
+
+- **先做状态正确性，不先训练渲染器。** 六个小世界同时安排物体移动、持续流动和现场编辑；跨活动区域返回，分别记录已知状态、当前状态、画面一致与可交互性。规则动态／显式存储作为强对照，检验神经模块究竟新增了什么。
+- **为世界模型 RL 加一个等总预算对照。** 固定 SFT、世界模型和判分器，对四任务／十六任务使用相同 rollout 与更新次数；增加一个可信验收环境，检查是否出现“想象中更成功、外部更差”。先做小策略和短任务即可。
+- **把动作对齐误差逐层替换。** 同一段视频保留真实相机、真实姿态和估计值的替换组合；比较 pose vector、CCM／body map，既测重建误差，也测命令回放成功。用可控标定噪声检验所谓跨本体收益是否稳健。
+- **用留出探测验证物性，而不是让模型认可自己的视频。** 十个资产固定几何与尺度，用一类探测修订、另一类探测验收；再换独立参考响应。对跨 PDE 迁移也保留新边界／几何，设计优化必须由独立 solver 接受。
+- **让自进化接受冻结与失败审计。** 六任务族上固定基座和总时长，记录开发改了什么、冻结后哪些旧能力被破坏；episode 内 revision 与跨任务技能积累分别报告。小样本差距保留区间，不用单次赢家决定架构。
+- **审计可部署成本和资源口径。** Agent-Venus 先对齐权重文件、参数统计和许可，再测 token／工具调用／总时间；小型 benign 文件任务可验证上下文压缩和授权变化后的约束保持。今天这些都是建议实验，本轮没有宣称已跑通。
+
+### 下一次优先核验
+
+- VoxWM实际资源、活动区外冻结、渲染0.60秒每帧与24Hz步长；确定性写入与学到动态分开。
+- Codec实际资源、错误位姿和过期观察、线性索引成本；近两小时是多drive观察档案，不是自主生成时长。
+- Scaling RL等总rollout扩任务、独立奖励和外部迁移；完整模型/任务池与数据，插入和straightening等弱项。
+- EgoUniVerse修正标签/53帧/固定手指与内参限制；MiraCCM标定/遮挡/本体条件、不同预训和解码器设置不拼。
+- Roll-JEPA官方checkpoint与根代码许可，ImageNet/增强/BC匹配、多种子；RoboTwin摘要83.2与README83.7待核。
+- 物性修订113资产筛选、固定摩擦0.30、自己的模拟先验vs真实响应辨识；TensorAxiom任务微调、完整架构/数据/许可和独立验证。
+- RUA-Arena资产和组件许可、冻结边界/轨迹无效分母/时间排名；23UTC资产实存与22README发布声明分开。
+- LEAH代码/权重、跨episode持续适配未验证，分层优势因果对照和全部成本。
+- HappyOyster渠道上限、状态保持/延迟；Agent-Venus实际56.82B/180B张量统计vs型号名，113.65/360GB权重，125QwenCommunity许可及逐项退化。
+- Google公开评估范围与生产规则，21元数据/22更新/16报告；METR能力vs动机与未评Model7，不推定已实证恶意破坏。
+- MetaNetwork共享边界、AnthropicLean定义语义审计、Ergo22是有限证据评估不是模型重新发布。
+
+本轮没有GPU训练/推理、付费API、仿真/真机运行或完整权重资产下载。精读VoxWM→ScalingRL→MiraAction→RUAArena→Codec；先六小场景验收状态和交互，或RollJEPA固定预算预测目标消融。
+
 ## 2026-12-23 地图快照
 
 窗口2026-12-20 09:00—2026-12-23 09:00，Asia/Shanghai。arXiv更新22日公告，通常21日UTC投稿；CORES18日投稿22日公告。十三项：Odyssey Atlas、Hy-World3、WorldFlow、DexWLA、CORES、PRIME、RUABench、YODO、TRACER、Figure The Loop、INTELLECT4、R3、Kimi K3.2 Flash。RUABench15日v1/20日v2/19日北京时间代码首发/22日时序修复，先前漏检经broader web回补；INTELLECT18日官方首发先前漏检，本次新增21日报告/22日公告。Anthropic21日news等待期试点补读。WorldState、MiroHOI、LLScenes、MoMaInf、DR-JEPA、SIMON、Datum等为Selection。保留全部历史与完整研究目标。
