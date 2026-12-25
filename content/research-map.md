@@ -1,5 +1,54 @@
 # 研究地图：空间智能与通用 AI（持续更新）
 
+## 2026-12-25 地图快照
+
+窗口2026-12-22 09:00—2026-12-25 09:00，Asia/Shanghai。arXiv24日公告，多数23日UTC稿，OneFlow和Touch-AoE22日稿。十三项：Memor、WorldVerse、Litchi、DreamTamer、MimicNow、OneFlow、Touch-AoE、DIG、WorldRUA、The Harness、CoMATE、Dory2.0、Hy4.1 flash。Litchi官方、Dory22、GLM23权重为此前独立候选漏检，经兜底回补；OneFlow和Touch此前已入广义候选，今日补读。保留所有历史和原始时间，不把热榜与转载日期当首发。
+
+
+持续地图保留 Dreamer／JEPA、NeRF／3DGS／VGGT、RialTo／Digital Cousins、UMI、Code as Policies、VLA／WAM 与自进化系统等参照。今天的关系是待检验的研究假设，不预设唯一架构或实验顺序。
+
+| 问题分类 | 今日工作与近期趋势 | 未解决 gap | 可形成论文的机会 |
+|---|---|---|---|
+| 空间表征如何跨任务复用 | Memor：几何预训练加多种查询；对照 VGGT、D4RT | 记忆增长、动态时间、共享纹理与私有训练数据 | 同记忆／同预算的几何、定位、路径联合验收 |
+| 生成世界怎样维持可控一致性 | WorldVerse；候选 SolarWM-Lite、RISE | 静态回访不代表动态交互；位姿与吞吐有代价 | 相机扰动、实体移动、编辑后碰撞的统一测试 |
+| 仿真机制怎样积累 | Litchi；对照 Newton、EMPIRIC、SimEX | 任务选择、人工校准和新求解器贡献混杂 | 留出材料／探测动作的共享求解器迁移实验 |
+| 世界模型何时可作决策依据 | DreamTamer、MimicNow | 生成坏尾部、部分可观测性、梯度失真 | 分层不确定性与可靠区外拒绝的校准评测 |
+| 人类视频怎样变成机器人监督 | Touch-AoE、DIG；候选 Ego2Dex | 伪标签、相对触觉、阶段对齐与数据量贡献 | 等数据量干预接触标签和示范进度，独立闭环验收 |
+| 推理怎样跟上物理时钟 | OneFlow、WorldRUA、The Harness | 预热／首次延迟、接触豁免、任务脚本泄漏 | 等工具和总时钟的异步控制／主动观测对照 |
+| 经验怎样成为可靠知识 | CoMATE；候选 Skill Lock-In、MemAP | 多数共识不等于事实；退役有害技能证据不足 | 配对停用技能、错误记忆注入与新任务迁移 |
+| 模型怎样按预算自我改善 | Dory2.0、Hy4.1 flash；GLM 权重追踪 | 深度、token、harness 和真实费用不可互换 | 等总时间的循环／蒸馏／接口匹配收益曲线 |
+
+## 今日研究机会与轻量验证
+
+- **把“记住”和“知道现在”分开。** 六个小场景分别安排原样回访、物体移动、错误位姿与新观察者。统一字节和读取预算，对照帧检索、几何记忆及显式状态；同时测旧细节保持、当前状态恢复和路径碰撞。只有前者提高，不能写成动态世界理解提升。
+- **先复验世界模型的决策可靠性。** 取三十条录像，每条四种子，预先标明充分观测与遮挡；评估动作遵循、最差样本、成功／失败召回和校准。将“单一正确未来”与“多个可行未来”分层，避免为降低方差而删除真实不确定性。
+- **让求解器扩展接受未见探测。** 三个相关任务、两项用于校准、一项冻结留出；比较共享物性模块与逐任务补丁，记录真实测量、人的判断、迭代成本及旧任务退化。相似视频不能替代留出物理响应。
+- **用同一时钟比较控制接口。** 固定策略和执行引擎，对照多步去噪、OneFlow、反射程序与主动补看；分别统计冷启动、预热、P95 响应、观察帧龄与任务成功，关闭完整任务脚本和私有终止条件再验一次。
+- **让经验有进入和退出机制。** 从已发布轨迹开始，比较笔记拼接、证据合并、程序化记忆及随机停用技能；保留冲突，计入所有合并／检索调用。在新任务上同时报告新增收益、损坏旧能力和错误知识存活时间。Dory 的二循环／四循环也按同一总时间预算比较。
+
+以上是可执行的验证建议，**本轮未开展 GPU 训练／推理、付费 API、仿真或真机实验，也未下载整套权重与视频数据**。
+
+### 下一次优先核验
+
+- Memor alpha推理代码和44.59GB四份申请制权重；代码与权重当前FAIR非商业，训练/TDX等评测/NVS更多头仍待。内部数据、无限记忆增长、导航时间与尺度来源分别验收。
+- WorldVerse静态世界/位置排序，八H20的80帧35.3秒不是实时；真实代码权重未核实。
+- Litchi三个模块coming soon、0Python；75任务按集成序列，真实试验不是外部复现；跨尺度端到端未完成。
+- DreamTamer适配器20日已发布，今日新论文；128录像32成功96失败，90.6是成功召回83.2是一致率，非策略SR；部分可观测不能强压方差。
+- MimicNow镜像子集129514、305初始化修正/禁用后1.1失败；十五分钟含进程编译但先约八分钟预热，数据准备/全评测另计；真机展示非全库SR。
+- OneFlow算法vs引擎同基线，预热A100vs真机4090不拼；OneFlow+RGB62低于65.2；当前帧WAM非视频想象加速，代码PolyFormNC。
+- Touch-AoE GT24h645记录，relative非牛顿力/几何接触10mm；当前伪标签1h/100h而2000hTBD；视频留上游，MANO/许可和有效掩码；迁移是预测误差非闭环SR。
+- DIG未见八任务、短单抓阶段；代码模型数据已存在，非23新权重；175GB资源、原始video边界、进度vs数据扩增对照。
+- WorldRUA几何排练/主动RGBD/接触豁免不等于全安全；8/12端到端vs43/48重置阶段；场景变动记忆失效与同模型同工具比较。
+- The Harness Fast39.59/33.54的受控结果；Max72.12/64.58仅34非Open、单seed3、完整脚本和private earlystop/校准先验，不声称AgentTrack合规。
+- CoMATE25publicgames并行交接重试非官方分，RHAE不计他agent动作而总token计全部；五次取中位run非指标均值；离线轨迹核验优先。
+- Dory22官方/旧十月方法论文，深循环教师固定锚点非开放RSI；三到四loop有退化/蒸馏IFBench退化，2loop10of13省估计cost而4loop6of13；BF16 8.23GB/NVFP4 3.50GB框架分支。
+- Hy4.1flash24首实际提交/220B12Bactive不能代表内存/440.53GB与INT4 215.39GB；模型harness一起变，私有训练数据和自定义许可。
+- GLM5.4 23权重780.24GB/模型十一月首发/自定义许可修订，不靠2T3T宣传推断能力。OpenAI23动画是人工使用GPTAda的新应用预览；RunwayWorlds2原始9月3日，不重定日期。
+- 继续追踪RISE、SolarWM-Lite、Ego2Dex、JevBot、MV-JEPA、StreamingReTAKE、SkillLockIn与EmbodiGrade原始日期和实际资源。
+
+本轮未训练、推理、付费调用、运行仿真真机或下载完整权重视频。精读Memor→Litchi→DreamTamer→OneFlow→CoMATE；先六场景动态回访或三十录像四种子，机制复验优先同引擎延迟或离线证据核验。
+
+
 ## 2026-12-24 地图快照
 
 窗口2026-12-21 09:00—2026-12-24 09:00，Asia/Shanghai。arXiv23日公告，重点预印本多为22日UTC投稿，Scaling RL为21日UTC。十三条：VoxWM、Spatial Memory Codec、Scaling RL、EgoUniVerse、Mira-Action、Roll-JEPA、Simulate-Critique-Refine、RUA-Arena、LEAH、TensorAxiom、HappyOyster国际服务、Agent-Venus、Google运行监督/METR。HappyOyster22国际服务、Agent-Venus22资源、Google21发布22更新/METR22报告此前未建独立候选，经broader web回补为Retrieval Failure。MetaNetwork21、AnthropicLean23、Ergo22有限评估入池后Selection。保留原始日期和所有历史。
