@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f8f3">
+<title>2026-12-25｜Memor：一份几何记忆，供多种空间任务读取 · WorldVerse：用相机位置组织视图，而非绑定视频帧序 · Litchi：让 Agent 扩展仿真，把真实测量留在闭环里 · Yunhe</title><meta name="description" content="空间记忆开始成为多任务接口，而世界模型和 Agent 的价值越来越取决于证据、延迟与验收协议。">
+<link rel="canonical" href="https://he609.github.io/ai-daily-briefing/reports/2026-12-25/"><meta property="og:type" content="article"><meta property="og:title" content="2026-12-25｜Memor：一份几何记忆，供多种空间任务读取 · WorldVerse：用相机位置组织视图，而非绑定视频帧序 · Litchi：让 Agent 扩展仿真，把真实测量留在闭环里"><meta property="og:description" content="空间记忆开始成为多任务接口，而世界模型和 Agent 的价值越来越取决于证据、延迟与验收协议。"><meta property="og:url" content="https://he609.github.io/ai-daily-briefing/reports/2026-12-25/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="alternate" type="application/atom+xml" title="Yunhe 科研日报" href="../../feed.xml">
+<link rel="stylesheet" href="../../assets/site.css?v=9f1bc03d04"><script defer src="../../assets/site.js?v=9f1bc03d04"></script></head>
+<body data-root="../../"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../" aria-label="Yunhe 科研日报首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h10v20H5zM17 6h10v20H17z"/><path d="M9 11h2m-2 5h2m10-5h2m-2 5h2"/></svg><span>Yunhe <span class="brand-divider">/</span> 科研日报<small>RESEARCH, DAY BY DAY</small></span></a>
+<nav aria-label="主导航"><a href="../../latest/">最新一期</a><a href="../../#archive">历史归档</a><a href="../../map/">研究地图</a><a class="github-nav" href="https://github.com/HE609/ai-daily-briefing" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main" class="wrap reader"><a class="breadcrumb" href="../../#archive">← 返回日报归档</a><header class="article-header"><p class="eyebrow">空间智能与通用 AI <span> / </span> RESEARCH DAILY</p><h1>Memor：一份几何记忆，供多种空间任务读取 · WorldVerse：用相机位置组织视图，而非绑定视频帧序 · Litchi：让 Agent 扩展仿真，把真实测量留在闭环里</h1><p class="article-deck">空间记忆开始成为多任务接口，而世界模型和 Agent 的价值越来越取决于证据、延迟与验收协议。</p><div class="article-meta"><time datetime="2026-12-25">2026 / 12 / 25</time><span>约 26 分钟阅读</span><div class="tags"><span class="tag">空间智能</span><span class="tag">世界模型</span><span class="tag">Agent</span></div></div></header>
+<div class="reader-layout"><aside class="toc"><details open><summary>本期目录 <span aria-hidden="true">⌄</span></summary><nav aria-label="本期目录"><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%B2%BE%E8%AF%BB%E9%A1%BA%E5%BA%8F">今日精读顺序</a><a class="toc-level-2" href="#%E9%87%8D%E7%82%B9%E8%AE%BA%E6%96%87-%E6%A8%A1%E5%9E%8B-%E9%A1%B9%E7%9B%AE">重点论文 / 模型 / 项目</a><a class="toc-level-2" href="#1-memor%E4%B8%80%E4%BB%BD%E5%87%A0%E4%BD%95%E8%AE%B0%E5%BF%86%E4%BE%9B%E5%A4%9A%E7%A7%8D%E7%A9%BA%E9%97%B4%E4%BB%BB%E5%8A%A1%E8%AF%BB%E5%8F%96p0">1. Memor：一份几何记忆，供多种空间任务读取｜P0</a><a class="toc-level-2" href="#2-worldverse%E7%94%A8%E7%9B%B8%E6%9C%BA%E4%BD%8D%E7%BD%AE%E7%BB%84%E7%BB%87%E8%A7%86%E5%9B%BE%E8%80%8C%E9%9D%9E%E7%BB%91%E5%AE%9A%E8%A7%86%E9%A2%91%E5%B8%A7%E5%BA%8Fp0">2. WorldVerse：用相机位置组织视图，而非绑定视频帧序｜P0</a><a class="toc-level-2" href="#3-litchi%E8%AE%A9-agent-%E6%89%A9%E5%B1%95%E4%BB%BF%E7%9C%9F%E6%8A%8A%E7%9C%9F%E5%AE%9E%E6%B5%8B%E9%87%8F%E7%95%99%E5%9C%A8%E9%97%AD%E7%8E%AF%E9%87%8Cp0">3. Litchi：让 Agent 扩展仿真，把真实测量留在闭环里｜P0</a><a class="toc-level-2" href="#4-dreamtamer%E9%A2%84%E6%B5%8B%E5%90%8C%E4%B8%80%E5%8A%A8%E4%BD%9C%E4%B8%8D%E8%83%BD%E9%9D%A0%E6%8A%BD%E4%B8%AD%E5%A5%BD%E7%A7%8D%E5%AD%90p0">4. DreamTamer：预测同一动作，不能靠抽中好种子｜P0</a><a class="toc-level-2" href="#5-mimicnow%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E7%AD%9B%E6%9F%A5%E9%9A%BE%E5%8A%A8%E4%BD%9C%E7%89%A9%E7%90%86%E6%A8%A1%E6%8B%9F%E5%99%A8%E8%B4%9F%E8%B4%A3%E7%BA%A0%E5%81%8Fp0">5. MimicNow：世界模型筛查难动作，物理模拟器负责纠偏｜P0</a><a class="toc-level-2" href="#6-oneflow%E6%8A%8A%E5%A4%9A%E6%AD%A5%E5%8A%A8%E4%BD%9C%E5%8E%BB%E5%99%AA%E6%91%8A%E5%88%B0%E8%BF%9E%E7%BB%AD%E6%8E%A7%E5%88%B6%E5%91%A8%E6%9C%9Fp0">6. OneFlow：把多步动作去噪摊到连续控制周期｜P0</a><a class="toc-level-2" href="#7-touch-aoe%E6%8A%8A%E6%8E%A5%E8%BF%91%E6%8E%A5%E8%A7%A6%E5%92%8C%E7%9B%B8%E5%AF%B9%E8%A7%A6%E8%A7%89%E7%BB%9F%E4%B8%80%E5%88%B0%E6%89%8B%E8%A1%A8%E9%9D%A2p0">7. Touch-AoE：把接近、接触和相对触觉统一到手表面｜P0</a><a class="toc-level-2" href="#8-dig%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%A6%81%E8%AF%BB%E7%A4%BA%E8%8C%83%E7%9A%84%E5%BD%93%E5%89%8D%E9%98%B6%E6%AE%B5%E8%80%8C%E9%9D%9E%E5%A7%8B%E7%BB%88%E9%87%8D%E7%9C%8B%E5%85%A8%E7%89%87p0">8. DIG：机器人要读示范的当前阶段，而非始终重看全片｜P0</a><a class="toc-level-2" href="#9-worldrua%E5%85%88%E5%9C%A8%E8%87%AA%E5%B7%B1%E5%BB%BA%E7%AB%8B%E7%9A%84%E4%B8%96%E7%95%8C%E9%87%8C%E6%8E%92%E7%BB%83%E5%86%8D%E5%86%B3%E5%AE%9A%E5%8E%BB%E5%93%AA%E9%87%8C%E7%9C%8Bp0">9. WorldRUA：先在自己建立的世界里排练，再决定去哪里看｜P0</a><a class="toc-level-2" href="#10-the-harness%E7%A8%8B%E5%BA%8F%E6%8A%80%E8%83%BD%E5%92%8C%E5%8F%8D%E5%B0%84%E6%8E%A7%E5%88%B6%E6%80%8E%E6%A0%B7%E5%88%86%E5%B7%A5p1">10. The Harness：程序、技能和反射控制怎样分工｜P1</a><a class="toc-level-2" href="#11-comate%E5%85%B1%E4%BA%AB%E7%BB%8F%E9%AA%8C%E4%B9%8B%E5%89%8D%E5%85%88%E6%A3%80%E6%9F%A5%E5%AE%83%E6%98%AF%E5%90%A6%E6%9C%89%E8%AF%81%E6%8D%AEp0">11. CoMATE：共享经验之前，先检查它是否有证据｜P0</a><a class="toc-level-2" href="#12-dory20%E6%B7%B1%E5%BE%AA%E7%8E%AF%E6%95%99%E6%B5%85%E5%BE%AA%E7%8E%AF%E9%A2%84%E7%AE%97%E5%8F%AF%E4%BB%A5%E5%9C%A8%E6%A8%A1%E5%9E%8B%E5%86%85%E9%83%A8%E8%B0%83%E6%95%B4p1">12. Dory2.0：深循环教浅循环，预算可以在模型内部调整｜P1</a><a class="toc-level-2" href="#13-hy41-flash%E6%8A%8A%E5%B7%A5%E4%BD%9C%E6%B5%81-harness-%E5%B8%A6%E5%85%A5-rl-%E7%9A%84%E6%96%B0%E6%9D%83%E9%87%8D%E5%8F%91%E5%B8%83p1">13. Hy4.1 flash：把工作流 harness 带入 RL 的新权重发布｜P1</a><a class="toc-level-2" href="#spatial-intelligence-frontier-%E6%89%AB%E6%8F%8F">Spatial Intelligence / Frontier 扫描</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E5%9C%B0%E5%9B%BE">今日研究地图</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E6%9C%BA%E4%BC%9A%E4%B8%8E%E8%BD%BB%E9%87%8F%E9%AA%8C%E8%AF%81">今日研究机会与轻量验证</a><a class="toc-level-2" href="#%E8%AF%81%E6%8D%AE%E7%8A%B6%E6%80%81%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0%E6%80%A7">证据状态与可复现性</a></nav></details><div class="reader-actions"><button type="button" id="copy-link">复制本期链接 ↗</button><a href="../../raw/2026-12-25.md" download>下载 Markdown ↓</a></div></aside><div class="article-column"><div class="original-title">空间智能与通用 AI 科研晨报 <span>｜</span> 2026-12-25</div><article class="prose"><p>本期主检索窗口为 <strong>2026-12-22 09:00—2026-12-25 09:00，Asia/Shanghai</strong>，资源状态在成稿时复核。arXiv 已更新至 <strong>12 月 24 日公告批次</strong>；多数重点论文于 23 日 UTC 投稿，OneFlow、Touch-AoE 为 22 日 UTC 投稿。与上一期正文、候选池及持续地图去重：VoxWM、Spatial Memory Codec、Scaling RL、Mira-Action、Roll-JEPA、RUA-Arena 等没有核实到需要重写的增量，本期不重复展开；OneFlow、Touch-AoE 上期已经进入广义候选，今天补读全文并提高优先级。</p>
+<p>今天最重要的新增判断是：<strong>空间记忆开始成为多任务接口，而世界模型和 Agent 的价值越来越取决于证据、延迟与验收协议。</strong> Memor 展示几何预训练向多种空间任务迁移；Litchi 把真实测量和可复用求解器放进仿真建设；DreamTamer 检查同一动作的预测是否稳定。broader web 兜底补回此前未独立建候选的 Litchi 官方发布、NVIDIA Dory2.0 和 GLM-5.4 权重开放，记为 <strong>Retrieval Failure</strong>，保留原始日期；已经检索后暂不展开的工作另记 Selection。以下十三项侧重互补机制，不把宣传中的最好数字直接当成通用能力。</p>
+<h2 id="今日精读顺序">今日精读顺序</h2>
+<p>今天我建议的精读顺序是：</p>
+<p><strong>Memor → Litchi → DreamTamer → OneFlow → CoMATE。</strong></p>
+<ul>
+<li><strong>Memor</strong>：先看几何监督怎样形成可供多种任务读取的共同记忆，以及已经开放了哪些模块。</li>
+<li><strong>Litchi</strong>：看“构建仿真”怎样接受测量和真机验收，区分平台愿景与实际覆盖。</li>
+<li><strong>DreamTamer</strong>：看预测分布的坏尾部、动作遵循和真正不确定性，避免只评最好样本。</li>
+<li><strong>OneFlow</strong>：看顺序计算怎样跨控制周期摊销，并拆开算法收益与执行引擎收益。</li>
+<li><strong>CoMATE</strong>：看经验怎样带着证据、适用条件和冲突进入下一轮决策，审计全部搜索成本。</li>
+</ul>
+<p>P0 表示优先研究，P1 表示重要跟踪，不表示已被同行评审或独立复现。本期 arXiv 工作按预印本证据处理；CoMATE 自报 ICLR 2027 录用，本轮未另核会议审稿记录。Litchi 是白皮书；Dory2.0、Hy4.1 flash 是官方模型与资源发布。</p>
+<h2 id="重点论文-模型-项目">重点论文 / 模型 / 项目</h2>
+<h2 id="1-memor一份几何记忆供多种空间任务读取p0">1. Memor：一份几何记忆，供多种空间任务读取｜P0</h2>
+<p><strong>Nikhil Keetha、Yuchen Zhang、Johannes Schönberger 等；Meta、Carnegie Mellon University；23 日 UTC 投稿、24 日公告。</strong> <a href="https://arxiv.org/abs/2612.38632" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://facebookresearch.github.io/memor/" target="_blank" rel="noopener noreferrer">项目</a>追问：只用相机位姿与三维几何预训练，能否得到同时支持重建、跟踪、语言定位、导航和新视角合成的表征？方法把图像编码为共享场景 token，再由任务查询经轻量 cross-attention decoder 读取；在线模式把新视图的最终层记忆追加到历史，而非保存每一层的完整 KV 缓存。</p>
+<p>训练将尺度、相机姿态和局部 pointmap 分开解码，采用几何监督，再冻结主干训练下游头。<strong>作者报告</strong>，六十亿参数主干预训练使用约 <strong>365M 张不同图像／8M 场景</strong>，累计看到 3.6B 图像、2.4T token，耗费 <strong>54.5K GB300 GPU 小时</strong>；每个下游任务约用其 5% 或更少的 GPU 小时。PointBench 闭环导航室内／室外成功率 <strong>90.4%／77.3%</strong>，仍低于 RL 方法 ABot-N1 的 95.4%／92.9%；WorldTrack 动态点 APD 为 84.3，对照 OpenD4RT 为 77.3。多任务有效，但没有全面超过所有专用方法。</p>
+<p><strong>值得首读表征接口、等计算比较和在线记忆。</strong> 相比 VGGT、MapAnything、D4RT，增量是几何记忆被多种查询复用；与昨日 Codec 的压缩观察档案不同，它直接支持空间任务解码。记忆仍随视图增长，导航需要额外近期时间信息及尺度来源，内部训练数据尚不能完整重建；新视角生成还额外加入图像 patch embedding，不能说纯几何监督保存了全部纹理。</p>
+<p>资源已有实质增量：<a href="https://github.com/facebookresearch/memor" target="_blank" rel="noopener noreferrer">代码</a>含实际推理模块；<a href="https://huggingface.co/facebook/memor" target="_blank" rel="noopener noreferrer">权重页</a>列出四份文件合计约 <strong>44.59 GB</strong>，但需要人工申请，匿名模型卡读取返回 401。当前代码和权重均采用 <strong>FAIR Noncommercial Research License</strong>；训练脚本、TDX／长上下文评测套件及更多解码器仍在路线图，不能称完整复现包。轻量验证先申请资源，在十六视图小场景上冻结主干，对照独立编码与共享记忆读取；分开测位姿、定位与路径有效性，再增加物体移动和旧记忆污染，不重做大规模预训练。</p>
+<h2 id="2-worldverse用相机位置组织视图而非绑定视频帧序p0">2. WorldVerse：用相机位置组织视图，而非绑定视频帧序｜P0</h2>
+<p><strong>Yuxue Yang、Chenjie Cao、Yisu Zhang 等；UCAS、CAS Institute of Automation、Tencent Hunyuan；23 日 UTC 投稿、24 日公告。</strong> <a href="https://arxiv.org/abs/2612.39578" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://world-verse.github.io/" target="_blank" rel="noopener noreferrer">项目</a>希望同时处理离散视图、连续相机路径、多路线探索和回访。逐帧 VAE latent 去掉时间压缩，双向联合注意力连接所有视图；RankRoPE 用相机 pose 的排序替代帧序，既维持邻近视角的连续性，也减少输入顺序对结果的影响。</p>
+<p>模型还将 point cloud／3DGS 的目标视图渲染、Plücker rays 与相机条件训练结合，以视频扩散目标学习未观察区域，之后训练并蒸馏四步自回归版本。<strong>作者报告</strong>，Orbia v1.1 的 720 个样例总体分为 <strong>77.41</strong>，高于所列开放模型，仍低于闭源 Atlas 的 81.19；WorldExam 回访 PSNR <strong>26.69 dB</strong>，对照 NeoVerse 为 21.72 dB。返回成功率同为 1.0，真正拉开的是返回画面的保真度。</p>
+<p><strong>值得读位置编码及回访协议。</strong> 它连接 SEVA、Gen3C、WorldCrafter 和三维先验引导的视频模型，但当前只建模<strong>静态场景</strong>，没有验证动态对象或物理交互。训练用 64 张 H20；优化后的四步版本生成八十帧，在八张 H20 上仍需 <strong>35.3 秒</strong>，单张需 231.4 秒，不能据“流式”推断实时。本轮项目可读，未核实专用公开实现、权重与完整训练集。轻量替代是在已有相机控制模型中比较帧序／pose 排序，固定视图和预算，打乱输入顺序、加入回环与错误位姿，同时测一致性、生成成本和碰撞几何，不先复训大模型。</p>
+<h2 id="3-litchi让-agent-扩展仿真把真实测量留在闭环里p0">3. Litchi：让 Agent 扩展仿真，把真实测量留在闭环里｜P0</h2>
+<p><strong>Wanqi Zhong、Tianyu Xin、Jiankun Zhong 等，Litchi AI Team；官方新闻稿为 22 日美东晚间，23 日 UTC 公开预印本。</strong> <a href="https://arxiv.org/abs/2612.38163" target="_blank" rel="noopener noreferrer">白皮书</a>与<a href="https://www.litchibot.com/world" target="_blank" rel="noopener noreferrer">官方项目</a>提出按空间尺度和控制时间尺度组织仿真：Pangea 做城市导航与记忆，Agora 做场所中的移动操作，Forge 做接触、工具和材料行为，共享基于 Warp 的 LitchiCore。</p>
+<p>核心不是一个新增神经训练损失，而是“任务提出缺失机制—人类提供观察与测量—编程 Agent 写求解器—校准并验收—加入复用库”。控制策略再用任务所需的 model-free／model-based RL 训练。<strong>团队报告</strong>，75 个按集成顺序加入的任务中，31 个需要新求解器；每二十五任务中新建求解器比例 <strong>68%→32%→24%</strong>，复用库令另外七个相关任务完成快 5.2%。早期留出真机试验分别为手内柠檬旋转 <strong>30/30</strong>、黄瓜削皮 <strong>19/20</strong>、药盒条码扫描 <strong>8/10</strong>。</p>
+<p><strong>值得精读验证标准和机制复用记录。</strong> 相比 Genesis／Newton、EMPIRIC、SimEX，这里把求解器积累提升为平台主张，但任务序列未随机化，库增长、任务选择及人的建模劳动仍相互混杂。文中的“独立真机试验”指从校准和策略选择留出，不是外部团队独立复现；跨城市、市场、指尖的一整段任务仍是路线图。人工判断像不像与策略真能迁移，必须分开。</p>
+<p><a href="https://github.com/Litchi-AI/LitchiCore" target="_blank" rel="noopener noreferrer">LitchiCore 仓库</a>当前三个核心模块仍标 coming soon，实际树中未见 Python 实现；有项目与白皮书，不等于引擎已经开放。轻量验证可在现有模拟器中选三个相关材料任务，前两项校准、第三项冻结留出；比较固定引擎、逐任务补丁和共享求解器库，完整记录人时、测量次数、被拒绝补丁与真机失败。先验证机制能否迁移，再扩大场景。</p>
+<h2 id="4-dreamtamer预测同一动作不能靠抽中好种子p0">4. DreamTamer：预测同一动作，不能靠抽中好种子｜P0</h2>
+<p><strong>Haobo Li、Yanhong Zeng、Zeyu Lou 等；SJTU、Ant Group、NJU 等；23 日 UTC 投稿、24 日公告。</strong> <a href="https://arxiv.org/abs/2612.39173" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://robbyant-research.github.io/DreamTamer-projpage/" target="_blank" rel="noopener noreferrer">项目</a>发现：相同历史和机器人动作，仅换随机种子就能改变接触结果；差异主要在早期去噪阶段形成。只奖励画面相似度还会鼓励模型弱化机械臂运动，以静态背景换高分。</p>
+<p>方法对早期关键步骤重加权并按影响程度采样，联合视觉相似度、前景位移运动奖励与低质量样本惩罚，以 LoRA 做 RL 后训练。<strong>作者报告</strong>，三个世界模型的均值与四样本最差质量改善；RoboArena 的 <strong>128 条真机录像，32 成功／96 失败</strong>上，成功召回从 Ctrl-World 的 72.7%、PersistWorld 的 81.3% 升至 <strong>90.6%</strong>，而整体结果一致率为 <strong>83.2%</strong>，不是 90.6%。四个样本全对的轨迹比例为 78.9%。这些是录像预测验收，没有新增真机策略成功率实验。</p>
+<p><strong>值得深入读奖励投机及不确定性讨论。</strong> 它与 PersistWorld、Flow-GRPO、WorldSync 相连；主要训练用三十二张 H20、每条件十六分支，仍不轻。部分遮挡确实允许多个未来，压低所有方差可能消除正确的不确定性，作者明确没有解决这一区分。<a href="https://github.com/robbyant-research/DreamTamer" target="_blank" rel="noopener noreferrer">代码</a>实存训练与评测路径；<a href="https://huggingface.co/Robbyant-Research/DreamTamer" target="_blank" rel="noopener noreferrer">Hub</a>实际列三份适配器约 <strong>714 MB</strong>，其首次资源提交是 20 日，今天新增的是论文与完整分析，仍需各自基座及数据许可。轻量验证先只做离线四种子评测，按“观测充分／遮挡不充分”分层，测动作违背率、失败召回和最差样本；确认信号后再在小基座上做有限 LoRA。</p>
+<h2 id="5-mimicnow世界模型筛查难动作物理模拟器负责纠偏p0">5. MimicNow：世界模型筛查难动作，物理模拟器负责纠偏｜P0</h2>
+<p><strong>Yen-Jen Wang、Shuying Deng、Haozhe Jiang、S. Shankar Sastry、Haozhi Qi、Pieter Abbeel；UC Berkeley；23 日 UTC 投稿、24 日公告。</strong> <a href="https://arxiv.org/abs/2612.39768" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://github.com/wangyenjen/MimicNow" target="_blank" rel="noopener noreferrer">代码</a>将世界模型用于两件事：快速筛查完整动作库中的高风险片段，再通过可微想象 rollout 更新跟踪策略。Thompson sampling、接续状态重置和严格镜像等变把采样集中到反复失败处；由机器人碰撞几何构建的提前间隙惩罚，让梯度更新避开模型最不可靠的自接触区域。</p>
+<p><strong>作者报告</strong>，一张 RTX 5090、每次十五分钟、十个随机种子，对 <strong>129,514 条 BONES-SEED 动作均为零终止失败</strong>；相同十五分钟预算的对照仍平均失败 18–496 条。终止标准主要检查骨盆高度和倾角，因此还要读关节误差。世界模型全库筛查约 28.9 秒；相对 SuperMimic 的 78.4 倍 GPU 小时差异涉及不同硬件，不能直接当墙钟加速。</p>
+<p><strong>值得读课程、接触屏障和初始化消融。</strong> 305 条初始腿间距不足的动作被调整；关闭评测初始化修正后，十次运行平均各有 <strong>1.1 条失败</strong>，都集中在初始腿部穿插的四条动作。十五分钟计时覆盖进程启动至 checkpoint，但仓库明确报告运行<strong>预先热缓存</strong>，一次约八分钟；下载、预处理和完整评测也不在十五分钟里。真机为 G1 上若干动作展示，未提供与全库对应的硬件成功率。</p>
+<p>仓库含实际训练／评测实现和十份 checkpoint 路径，代码 Apache-2.0，上游机器人与 BONES-SEED 另有许可和申请条件。它延续 SuperMimic 的模型梯度路线，创新在高召回筛查和可靠区控制；有意肢体接触与未知外物仍受限。轻量验证先取包含高接触片段的小子集，匹配初态、缓存和总墙钟，比较均匀课程／筛查课程、碰撞后惩罚／提前屏障，报告失败数与动作失真，不能只复算平均回报。</p>
+<h2 id="6-oneflow把多步动作去噪摊到连续控制周期p0">6. OneFlow：把多步动作去噪摊到连续控制周期｜P0</h2>
+<p><strong>Kangye Ji、Yanze Zou、Hanyun Cui 等；Tsinghua University、Velabot AI；22 日 UTC 投稿、23 日公告。</strong> <a href="https://arxiv.org/abs/2612.37079" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://ky-ji.github.io/oneflow/" target="_blank" rel="noopener noreferrer">项目</a>保持预训练 flow policy 权重不变，把处于不同噪声水平的未来动作块放进一条滚动流水线；每次观察到来时，用一次批量前向共同推进，最终取已经完成去噪的动作块执行。streaming alignment 维持重叠时域，parallel reconstruction 用最新观察修正中间块，没有新增训练目标。</p>
+<p><strong>作者报告</strong>，Fast-WAM 在 RoboTwin 的均值由多步 Native 的 <strong>89.4%</strong> 到 OneFlow 的 91.0%；A100、batch 1、预热后的 CPU 观察到 CPU 动作延迟，GR00T N1.7／Fast-WAM 分别降至 <strong>9.77／16.62 ms</strong>。最高 30.3 倍来自 OneFlow 加 CUDA graphs、I/O、融合与调优组成的 OneFlow+；相对已经采用执行引擎的多步对照，额外加速约 <strong>1.4–3.5 倍</strong>。4090 真机曲棍球回球率从 6% 到 66%，不能与 A100 的延迟数字合并。</p>
+<p><strong>值得读调度和同引擎对照。</strong> 与 RTI、ParaSolver 相比，其复用横跨控制时刻；但不是每项都无损，RoboMimic RGB 均值中 OneFlow+ <strong>62.0% 低于 Native／OneFlow 的 65.2%</strong>。它需要重叠动作时域和 reset 时的顺序初始化；WAM 实验采用当前帧模式，没有证明同时加速多步未来视频想象。<a href="https://github.com/ky-ji/OneFlow" target="_blank" rel="noopener noreferrer">代码</a>已有实现，采用 PolyForm Noncommercial 1.0.0，仍依赖上游策略权重。轻量验证固定策略、引擎和观测帧龄，比较顺序多步、直接一步与流水线，在突发扰动和首次响应时单独计时，报告 P50／P95 延迟及任务成功，避免只测稳定预热状态。</p>
+<h2 id="7-touch-aoe把接近接触和相对触觉统一到手表面p0">7. Touch-AoE：把接近、接触和相对触觉统一到手表面｜P0</h2>
+<p><strong>Yifan Yang、Yanlin Jin、Bowen Yang 等；Ant Digital Technologies、CAS Institute of Automation、CHINGMU、Tachin；22 日 UTC 投稿、23 日公告。</strong> <a href="https://arxiv.org/abs/2612.37032" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://ant-research.github.io/Touch-AoE/" target="_blank" rel="noopener noreferrer">项目</a>定义 Ego Hand Interface：在共享手网格上同时表示姿态、指向物体的 surface interaction field、接触及相对触觉响应。FeelFormer 用 V-JEPA 2.1、四帧 RGB 与相机内参预测这些字段，按有效标签掩码联合监督；裸手／手套双向外观配对与解剖区域对比学习处理外观差异。</p>
+<p><strong>作者报告</strong>，公开评测覆盖十四数据集；配对与区域学习令真实手套姿态误差下降 <strong>2.0 mm</strong>、编辑裸手的响应 cIoU 提高 <strong>9.0 个百分点</strong>。另采集二十四小时、645 段的几何和触觉留出记录。机器人迁移是在三个机器人手数据集上测姿态／触觉预测，统一微调一千步；并非闭环操作成功率提升。部分触觉曲线在八小时预训练达到最低误差，不能说所有指标都随数据单调改善。</p>
+<p><strong>值得读数据字段、有效掩码和跨传感器接口。</strong> 相比 TactoHand、TouchAnything 和以关节轨迹为主的 Ego2Dex，它补的是接触证据。相对响应是归一化无量纲量，不是牛顿力；几何接触的十毫米距离阈值也不等于测得压力。论文说标注两千小时，<a href="https://huggingface.co/datasets/inclusionAI/Touch-AoE" target="_blank" rel="noopener noreferrer">实际 Hub</a>当前提供一小时／一百小时伪标签，<strong>两千小时仍为 TBD</strong>；620 MB 模型、GT 与百小时标签文件已列出，原视频需从上游取得。<a href="https://github.com/ant-research/Touch-AoE" target="_blank" rel="noopener noreferrer">代码</a>有推理实现，MANO 和来源视频另有条件。轻量验证先用一小时标签及十段独立录像，分开测裸手／手套、遮挡和接触变化；以机器人预测误差验收，闭环技能提升另立实验。</p>
+<h2 id="8-dig机器人要读示范的当前阶段而非始终重看全片p0">8. DIG：机器人要读示范的当前阶段，而非始终重看全片｜P0</h2>
+<p><strong>Qi Shao、Guangyan Chen、Pengyu Shen 等；Beijing Institute of Technology、X SQUARE ROBOT；23 日 UTC 投稿、24 日公告。</strong> <a href="https://arxiv.org/abs/2612.39232" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://ducksq-bit.github.io/DIG-website/" target="_blank" rel="noopener noreferrer">项目</a>研究从一条人类录像即时学习未见任务。数据管线把运动重定向、基于交互进度的对齐和 4D Gaussian 渲染结合，从 <strong>6,388 条人类视频生成 191,621 条配对示范</strong>。模型联合预测未来视觉 token、示范参考索引与连续动作，随着机器人推进动态更新局部示范窗口。</p>
+<p><strong>作者报告</strong>，HIT-Bench 八个未见任务中，仿真成功率 <strong>66.3% 对 45.0%</strong>，真机 <strong>65.6% 对 35.0%</strong>，分别提升 21.3／30.6 个百分点；六个已见任务的结果分开报告。强对照 T-OSVI 使用原参考采样，但更换了视觉／动作模块，比较时应读清实现条件。测试时不更新权重，前期却已训练了大量配对数据，不能将 one-shot 理解成无需预训练。</p>
+<p><strong>值得读进度对齐与数据生成消融。</strong> 它与 T-OSVI、UniVLA、Ego2Dex 互补，分别处理演示阶段对应、视觉动作表征和跨手动作空间。当前主要验证单次抓取、较短任务；反复抓取与长程多阶段尚未覆盖。<a href="https://github.com/DuckSQ-BIT/DIG" target="_blank" rel="noopener noreferrer">代码</a>有训练／评测目录；<a href="https://huggingface.co/Duck2151/DIG-Model" target="_blank" rel="noopener noreferrer">模型</a>四分片约 17.68 GB，<a href="https://huggingface.co/datasets/Duck2151/HIT-Data" target="_blank" rel="noopener noreferrer">数据</a>列出约 175 GB 文件，均早于本轮论文出现，不能改记成今天首次开放；卡片许可不覆盖所有上游组件。轻量验证用少量短任务，对照固定均匀窗口、真实进度窗口与预测窗口，加入停顿、回退和失败重试，固定配对量，先判断收益来自阶段匹配还是数据扩增。</p>
+<h2 id="9-worldrua先在自己建立的世界里排练再决定去哪里看p0">9. WorldRUA：先在自己建立的世界里排练，再决定去哪里看｜P0</h2>
+<p><strong>Guangyang Wu、Zhibin Qin、Wenting Luan 等；SJTU、NUS、NUDT、Shanghai Innovation Institute；23 日 UTC 投稿、24 日公告。</strong> <a href="https://arxiv.org/abs/2612.38306" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://wuro-ai.github.io/WorldRUA/" target="_blank" rel="noopener noreferrer">项目</a>用按需增长的几何世界承接代码 Agent。场景整体保持粗糙，只在即将接触的地方精化；程序排练比较路径间隙与传感器、机器人和手持物体的不确定性，结果为可行、不可行或待观察。待观察时指出哪个实体需要多精确，由 Agent 移动腕部相机补看；触碰后的状态与不确定性继续更新，并跨任务保留。</p>
+<p>这是感知、几何规划和验收的系统设计，没有新增权重训练目标。<strong>作者报告</strong>，固定 Opus 5.5，RoboTwin 2.0 成功率 <strong>90.6% 对 ORA 的 85.0%</strong>，耗时少 37%；真机三任务各四次，全程完成 <strong>8/12</strong>，对照最佳为 5/12。分阶段统计的 43/48 允许子任务失败后重置、继续评后续阶段，不能当成四十八次端到端任务成功。熟悉工作区后约 1.7 倍提速来自二十任务序列，仍需检查场景改变时记忆能否及时失效。</p>
+<p><strong>值得读不确定性界限与主动观测。</strong> 它与 TAMP、主动感知和 Real2Sim 共享思想，世界模型主要是可更新几何与程序接口，不能套用视频预测模型的能力解释。接触实体可被显式声明并从避碰检查中豁免，未知区域还会以受保护动作试探；因此“排练通过”不等于所有接触力和隐藏状态获得安全证明。<a href="https://github.com/WURO-AI/WorldRUA" target="_blank" rel="noopener noreferrer">代码</a>已有实现，Apache-2.0，上游规划器、感知模型与基座另计。轻量验证在六个窄间隙任务中匹配模型与工具，比较固定扫描、主动补看和随机补看；固定记忆大小，加入物体移动与错误深度，报告拒绝率、碰撞、时间和成功率。</p>
+<h2 id="10-the-harness程序技能和反射控制怎样分工p1">10. The Harness：程序、技能和反射控制怎样分工｜P1</h2>
+<p><strong>Sihan Xu、Zilin Wang、Hui Shen 等；University of Michigan、LMMs-Lab、NTU 等；23 日 UTC 投稿、24 日公告。</strong> <a href="https://arxiv.org/abs/2612.39739" target="_blank" rel="noopener noreferrer">论文</a>提出统一配置机器人、桌面和游戏：先由程序处理已知事件，再调用有边界的学习技能，最后才请求语言模型；模型写的 guard 在每步运行，固定 shield 检查命令。贡献是执行架构与接口，没有新权重训练目标；它延续 Code as Policies，也与同期 Robo-Pi 的“模型思考时程序仍能纠偏”相呼应。</p>
+<p><strong>作者的受控 Fast 配置</strong>在 RoboDojo 全协议分数 <strong>39.59、成功率 33.54%</strong>，技能模型单独为 33.95／27.96%；OSWorld 为 <strong>59.4% 对 46.4%</strong>，但 GUI 模型只在 361 个任务中的五个被调用，主要收益来自程序，不能归因为 VLA／GUI 策略融合。Minecraft 杀龙为一个种子、一次 46 分 02 秒运行，不是跨种子可靠率。</p>
+<p>需要特别区分摘要中的 Max：<strong>72.12 分／64.58% 成功率覆盖三十四个非 Open 任务，采用完整任务程序、私有 early-stop 与标定先验，作者明确未声称已经验证符合 Agent Track。</strong> 八个 Open 任务及 Max 多种子均值尚未完成，它也不是前述消融的配置。无力觉时 shield 不能认证接触力，高层决策仍慢；“固定 shield”本身不证明任意模型代码安全。</p>
+<p><strong>值得读 Fast 消融与协议残留，不宜照搬最高分作结论。</strong> <a href="https://github.com/EvolvingLMMs-Lab/the-harness" target="_blank" rel="noopener noreferrer">仓库</a>有实际实现和 MIT 许可，策略、环境与任务数据仍另受上游约束。轻量验证先选四个机器人／桌面任务，保持同一模型和工具，拆掉反射、程序与学习技能各做对照，计入所有调用与失败。另做独立布局验收，禁止完整任务脚本直接充当通用 Agent 能力。</p>
+<h2 id="11-comate共享经验之前先检查它是否有证据p0">11. CoMATE：共享经验之前，先检查它是否有证据｜P0</h2>
+<p><strong>Jinsong Li、Xiaoyi Dong、Dongdong Chen、Dahua Lin；CUHK、Microsoft；23 日 UTC 投稿、24 日公告。</strong> <a href="https://arxiv.org/abs/2612.38711" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://github.com/Li-Jinsong/CoMATE" target="_blank" rel="noopener noreferrer">代码</a>在并行探索之后，用一个全新上下文模型同时读取笔记与可观察轨迹，形成带证据引用、认知状态、适用条件及冲突的集体记忆，后续 Agent 按需查询。它不训练基座权重，关键是避免“多个 Agent 都这么说”被误当成证据。</p>
+<p><strong>作者报告</strong>，二十五个 ARC-AGI-3 公开游戏中，六个 GPT-5.5 Agent 在相同分支、checkpoint 交接和重试协议下，RHAE <strong>55.1→80.1</strong>，通关 <strong>13→22</strong> 个游戏；GPT-5.6 Sol 达到 97.0，完成全部 183 层。GPT-5.5 两组各跑五次，报告中位 RHAE 的那次，而非五次指标均值；两组范围没有重叠，支持此设置中的稳定增益。</p>
+<p><strong>值得读预算曲线与记忆审计。</strong> 与 Voyager、共享笔记和 RAG 相比，增量在跨轨迹核验和条件化知识；但实验是公开游戏、并行交接与重试，<strong>不是 ARC 官方直接游玩榜单成绩</strong>。RHAE 不计其他未通关 Agent 的动作，完整 token 账本则计入探索、合并、分析与检索，不能把分数当全部搜索效率。人工审计也是作者组织的评估，不是外部复现，记忆仍会错误。</p>
+<p>仓库 MIT，实存控制器、二十五游戏、所用 GPT-5.5 轨迹与复算工具；不需要新模型权重，但重跑会依赖 API 和运行框架。轻量验证先离线重放已发布轨迹，比较笔记投票、直接拼接与证据合并，再注入错误笔记／冲突证据；同时测事实支持、引用充分性及对下一步决策的影响，不必先付费重跑全游戏。</p>
+<h2 id="12-dory20深循环教浅循环预算可以在模型内部调整p1">12. Dory2.0：深循环教浅循环，预算可以在模型内部调整｜P1</h2>
+<p><strong>Faisal Ladhak、Shantanu Acharya、Adi Renduchintala 等；NVIDIA；22 日官方发布，网页元数据对应北京时间 22 日 16:00。</strong> <a href="https://research.nvidia.com/labs/nemotron/dory2.0/" target="_blank" rel="noopener noreferrer">官方研究</a>不是今天新发的十月方法论文，而是新模型、训练配方与权重。四十亿参数的 GDP／attention 混合模型共享一个循环块，每 token 可运行一至四次；七万亿 token 预训练后做 SFT、GRPO，再让更深循环为浅循环生成的回答提供逐 token 蒸馏信号，四循环教师固定作为锚点。</p>
+<p><strong>NVIDIA 同 harness、单次评测报告</strong>，一到四循环使 AIME25 <strong>74.8→94.6</strong>、SWE-bench Verified <strong>47.1→65.5</strong>；但 Terminal-Bench 在三／四循环为 30.8／30.1，并非循环越多每项都涨。深度蒸馏提高平均分，同时让 IFBench 在所有循环数上回落约 <strong>0.9%–3.6% 相对值</strong>。两循环在十三项中的十项降低估计的每解对成本，四循环仅六项；输出 token 变少不等于任意负载的墙钟或费用必然下降。</p>
+<p><strong>值得读深度蒸馏与成本曲线。</strong> 它延续 Dory1.0、latent recurrence 和 on-policy distillation，属于离线自蒸馏，不是开放世界递归自进化。只保留最后循环 KV 会有小幅精度损失，GDP 仍保留各循环状态。<a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16" target="_blank" rel="noopener noreferrer">BF16 权重</a>实存两分片约 <strong>8.23 GB</strong>，NVFP4 约 3.50 GB，采用 OpenMDW-1.1；相关框架支持仍需指定分支，完整训练数据与复训并未由本轮核实。轻量验证可直接用已发布模型比较一／二／四循环，固定题集、harness 和总时间，保留指令遵循退化；先测二循环的成功／能耗曲线，不复训七万亿 token。</p>
+<h2 id="13-hy41-flash把工作流-harness-带入-rl-的新权重发布p1">13. Hy4.1 flash：把工作流 harness 带入 RL 的新权重发布｜P1</h2>
+<p><strong>Tencent Hy 团队；24 日公开模型与权重，首个可见 Hub 提交为 24 日 04:05 UTC；不是仓库创建日 22 日。</strong> <a href="https://huggingface.co/tencent/Hy4.1-flash" target="_blank" rel="noopener noreferrer">官方模型卡</a>介绍 <strong>220B 总参数、12B 每 token 激活</strong>的图文输入模型，含约 64B Engram 查表记忆；混合注意力、视觉编码器与 DFly2.1 草稿模型承担上下文和解码效率。发布重点是 WorkBuddy harness 进入 RL、扩展办公任务训练，而非完整公开训练配方。</p>
+<p><strong>Tencent 报告</strong>，WorkBuddy 上 OSWorld 2.1 成功率 <strong>74.9% 对 Hy4 flash 的 68.1%</strong>；这同时涉及模型与 harness，不能只归因于参数更新，也没有第三方同设置复现。基础模型若干知识／视觉指标仍低于更大 Hy4；多应用协作与专业流程仍有弱项。它与 INTELLECT-4 的模型／harness 协同趋势一致，可用于研究训练接口与部署接口是否匹配。</p>
+<p><strong>值得读资源与训练接口，复验优先级低于前述机制论文。</strong> Hub 实际列 BF16 <strong>132 个权重分片、约 440.53 GB</strong>；官方 INT4 仍约 <strong>215.39 GB</strong>，不能把 12B 激活或量化页的张量元素数当成完整内存需求。模型采用 Tencent Hy 自定义许可，不能写成 Apache-2.0；完整工作流数据和训练代码未核实开放。轻量替代是在小模型上固定一个办公 harness，比较仅指令训练与同接口 rollout 训练，再用陌生应用验收；对本模型先做少量标准化推理／延迟评估，避免为单次复现配置整套大集群。</p>
+<h2 id="spatial-intelligence-frontier-扫描">Spatial Intelligence / Frontier 扫描</h2>
+<p>本轮并行读取 arXiv Robotics／CV／AI／ML、官方研究入口、GitHub／Hugging Face 和 broader web；<strong>Spatial Intelligence 单独覆盖三维／四维生成、持久记忆、重建、Real2Sim 与交互仿真</strong>。四类 recent 页面共解析 5,176 条跨批次分类记录、4,051 个不同 ID，标题宽匹配 1,509 个，其中最新批次 214 个；它们是覆盖记录数，不是窗口内重大新发布数。重点工作另读正文、项目与实际资源，最后再以 Spatial Intelligence、World Model、Physical AI、Robot Foundation Model、Human-to-Robot、Agent／Self-Evolution 交叉兜底。</p>
+<p><strong>确认的窗口内官方增量</strong>包括 Memor 的 alpha 实现与申请制权重、Litchi 白皮书、Dory2.0、Hy4.1 flash。另有两项必须保留但不再机械扩写：</p>
+<ul>
+<li><strong>GLM-5.4 权重开放</strong>：<a href="https://huggingface.co/zai-org/GLM-5.4" target="_blank" rel="noopener noreferrer">官方模型库</a>首个实际提交为 23 日 11:21 UTC，随后修改许可；实存 282 个权重分片约 <strong>780.24 GB</strong>。这是十一月已宣布模型的权重增量，模型卡没有足够新 benchmark 支持“达到 2T–3T 水平”的宣传。当前 GLM-5.4 自定义许可与早期转载不同，部署前应读实际文件；本期作为 Agent 基座与 looped model 资源追踪。</li>
+<li><strong>OpenAI 23 日 Animating worlds</strong>：<a href="https://openai.com/index/animating-worlds/" target="_blank" rel="noopener noreferrer">官方补充预览</a>展示 GPT-Ada 经代码与专业三维工具构建可分别编辑的角色、环境和镜头，甚至将同一世界改为游戏。页面明确是人使用模型完成的作品；这是 Voyager／GPT-Ada 的新应用证据，没有新增公开权重、训练配方或统一物理评测，因此不将它重记成新模型首发或自主仿真能力证明。</li>
+</ul>
+<p><strong>其他主要入口已扫描，未发现足以重新进入本期 Top Papers 的重大新增</strong>：World Labs、Generalist AI、Physical Intelligence、Google DeepMind／Robotics、NVIDIA Robotics／Cosmos／GR00T、Figure、Skild AI、Field AI、1X、Meta FAIR、Anthropic、Toyota Research Institute，以及 Stanford、Berkeley、MIT、CMU、Princeton 的机器人／空间团队；中国侧覆盖清华 AIR、上海 AI Lab、BAAI／BIGAI、ByteDance Seed、Tencent、Alibaba、Baidu、Xiaomi、AGIBOT、Galbot、Galaxea、UBTECH 和北京人形机器人团队。World Labs Martel、Figure The Loop 等已在前期覆盖；PI π1、GEN-1.6 及 Runway GWM Worlds 2 分别保留其原始发布日期，Runway 官方页是 <strong>9 月 3 日</strong>，不因本周转载重新算新发布。</p>
+<p>入口可达性有边界：PI 列表返回 429、CMU 直连证书失败、Princeton 返回 403，部分中国官网和 Meta 首页只返回动态外壳；已用可访问项目、模型库和定向搜索补查，<strong>不把空页面解释成机构没有发布</strong>。NVIDIA FoundationFlow 的匿名卡片访问受限，未据更新时间推断新能力；SceneFields 模型最近文件更新为 20 日，未发现窗口内足以重报的证据。</p>
+<p><strong>Selection</strong>：RISE、SolarWM-Lite、Ego2Dex、JevBot、MV-JEPA、StreamingReTAKE、Skill Lock-In 等已入候选。RISE 的关节化场景、SolarWM-Lite 的可插拔 LoRA、JevBot 的无文本决策与 StreamingReTAKE 的因果证据预算均值得继续跟踪；本期优先展开共享空间记忆、真实物理验收和动作／经验接口。EmbodiGrade 上期已进入广义候选，其 21 日初稿已在本期主窗口之外，没有以 24 日热榜日期改写；作为持续 benchmark 跟踪保留。重大遗漏补回与主动筛选始终分别记录。</p>
+<h2 id="今日研究地图">今日研究地图</h2>
+<p>持续地图保留 Dreamer／JEPA、NeRF／3DGS／VGGT、RialTo／Digital Cousins、UMI、Code as Policies、VLA／WAM 与自进化系统等参照。今天的关系是待检验的研究假设，不预设唯一架构或实验顺序。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题分类</th>
+<th>今日工作与近期趋势</th>
+<th>未解决 gap</th>
+<th>可形成论文的机会</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空间表征如何跨任务复用</td>
+<td>Memor：几何预训练加多种查询；对照 VGGT、D4RT</td>
+<td>记忆增长、动态时间、共享纹理与私有训练数据</td>
+<td>同记忆／同预算的几何、定位、路径联合验收</td>
+</tr>
+<tr>
+<td>生成世界怎样维持可控一致性</td>
+<td>WorldVerse；候选 SolarWM-Lite、RISE</td>
+<td>静态回访不代表动态交互；位姿与吞吐有代价</td>
+<td>相机扰动、实体移动、编辑后碰撞的统一测试</td>
+</tr>
+<tr>
+<td>仿真机制怎样积累</td>
+<td>Litchi；对照 Newton、EMPIRIC、SimEX</td>
+<td>任务选择、人工校准和新求解器贡献混杂</td>
+<td>留出材料／探测动作的共享求解器迁移实验</td>
+</tr>
+<tr>
+<td>世界模型何时可作决策依据</td>
+<td>DreamTamer、MimicNow</td>
+<td>生成坏尾部、部分可观测性、梯度失真</td>
+<td>分层不确定性与可靠区外拒绝的校准评测</td>
+</tr>
+<tr>
+<td>人类视频怎样变成机器人监督</td>
+<td>Touch-AoE、DIG；候选 Ego2Dex</td>
+<td>伪标签、相对触觉、阶段对齐与数据量贡献</td>
+<td>等数据量干预接触标签和示范进度，独立闭环验收</td>
+</tr>
+<tr>
+<td>推理怎样跟上物理时钟</td>
+<td>OneFlow、WorldRUA、The Harness</td>
+<td>预热／首次延迟、接触豁免、任务脚本泄漏</td>
+<td>等工具和总时钟的异步控制／主动观测对照</td>
+</tr>
+<tr>
+<td>经验怎样成为可靠知识</td>
+<td>CoMATE；候选 Skill Lock-In、MemAP</td>
+<td>多数共识不等于事实；退役有害技能证据不足</td>
+<td>配对停用技能、错误记忆注入与新任务迁移</td>
+</tr>
+<tr>
+<td>模型怎样按预算自我改善</td>
+<td>Dory2.0、Hy4.1 flash；GLM 权重追踪</td>
+<td>深度、token、harness 和真实费用不可互换</td>
+<td>等总时间的循环／蒸馏／接口匹配收益曲线</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="今日研究机会与轻量验证">今日研究机会与轻量验证</h2>
+<ul>
+<li><strong>把“记住”和“知道现在”分开。</strong> 六个小场景分别安排原样回访、物体移动、错误位姿与新观察者。统一字节和读取预算，对照帧检索、几何记忆及显式状态；同时测旧细节保持、当前状态恢复和路径碰撞。只有前者提高，不能写成动态世界理解提升。</li>
+<li><strong>先复验世界模型的决策可靠性。</strong> 取三十条录像，每条四种子，预先标明充分观测与遮挡；评估动作遵循、最差样本、成功／失败召回和校准。将“单一正确未来”与“多个可行未来”分层，避免为降低方差而删除真实不确定性。</li>
+<li><strong>让求解器扩展接受未见探测。</strong> 三个相关任务、两项用于校准、一项冻结留出；比较共享物性模块与逐任务补丁，记录真实测量、人的判断、迭代成本及旧任务退化。相似视频不能替代留出物理响应。</li>
+<li><strong>用同一时钟比较控制接口。</strong> 固定策略和执行引擎，对照多步去噪、OneFlow、反射程序与主动补看；分别统计冷启动、预热、P95 响应、观察帧龄与任务成功，关闭完整任务脚本和私有终止条件再验一次。</li>
+<li><strong>让经验有进入和退出机制。</strong> 从已发布轨迹开始，比较笔记拼接、证据合并、程序化记忆及随机停用技能；保留冲突，计入所有合并／检索调用。在新任务上同时报告新增收益、损坏旧能力和错误知识存活时间。Dory 的二循环／四循环也按同一总时间预算比较。</li>
+</ul>
+<p>以上是可执行的验证建议，<strong>本轮未开展 GPU 训练／推理、付费 API、仿真或真机实验，也未下载整套权重与视频数据</strong>。</p>
+<h2 id="证据状态与可复现性">证据状态与可复现性</h2>
+<ul>
+<li><strong>结果来源</strong>：除明确列出的资源文件与许可检查，本期性能数字均为作者／官方报告；未发现可据以宣布上述方法已被外部独立复现的证据。团队内部审计、自己组织的用户研究和留出真机试验各有价值，但身份不相同。</li>
+<li><strong>已核实实际资源</strong>：Memor 的实现与四份申请制权重；DreamTamer 三份适配器；MimicNow 训练／评测及 checkpoint 路径；OneFlow 实现；Touch-AoE 模型、GT 与一／一百小时标签；DIG 模型与数据文件；WorldRUA、The Harness、CoMATE 实现；Dory2.0、Hy4.1 flash、GLM-5.4 权重文件列表。文件存在不代表本轮下载或跑通。</li>
+<li><strong>仍有缺口</strong>：Memor 全训练／评测套件与 NVS 等模块、WorldVerse 完整资源、Litchi 核心实现、Touch-AoE 两千小时完整标签，以及各系统的私有数据和完整训练日志。申请门槛、自定义／非商业许可、MANO 与上游视频条款分别保留。</li>
+<li><strong>协议不能互换</strong>：DreamTamer 的预测召回不是机器人任务成功；MimicNow 的骨盆终止失败不是所有关节精确复现；CoMATE 的并行公开游戏成绩不是官方竞赛分；The Harness 的 Max 不是已确认合规的 Agent Track 成绩；预热动作生成延迟不是从人发指令到机器人完成动作的时长。</li>
+<li><strong>下一轮跟进</strong>：优先检查 Memor 的新增训练／评测资源、LitchiCore 实现、Touch-AoE 完整标签，以及 WorldVerse 的模型开放；继续追踪真实系统中记忆失效、接触与时间预算，而不是仅收集更高分数。</li>
+</ul>
+<p>今天先读 <strong>Memor 的接口与开放边界，再读 DreamTamer 的坏尾部评测</strong>；第一项验证建议选六场景动态回访或三十录像四种子测试。若希望当天动手检查代码机制，优先 OneFlow 的同引擎延迟对照或 CoMATE 的离线轨迹核验。</p></article><nav class="issue-pagination" aria-label="相邻日报"><a class="older" href="../2026-12-24/"><span>← 上一期 · 2026-12-24</span><strong>VoxWM：用外部体素状态分开记忆、演化和渲染 · Spatial Memory Codec：把长观察历史压成可寻址的记忆条目 · Scaling RL in World Models：一千零二十四个任务能否改善真机泛化</strong></a><span></span></nav><p class="article-end">读到这里，留一个问题给明天。<a href="../../map/">查看持续研究地图 ↗</a></p></div></div></main>
+<footer class="site-footer wrap"><div><strong>Yunhe / 科研日报</strong><p>把每天的发现，留给下一次思考。</p></div><div class="footer-right"><span>以原始来源为依据 · 证据状态见各期正文</span><a href="../../feed.xml">RSS 订阅 ↗</a></div></footer><button class="back-top" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
+</body></html>
