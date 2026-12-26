@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f8f3">
+<title>2026-12-26｜Uspace：让同一个流式 MLLM 同时重建空间与回答问题 · Seasoned Place：机器人熟悉一个地方，应该学到什么 · WorldShop：编辑世界时，先改它会继续读取的记忆 · Yunhe</title><meta name="description" content="世界模型的价值正在接受三个彼此独立的检验——它保留的空间状态是否正确、它学到的预测监督是否改善行动、它在完整系统中是否及时而可靠。">
+<link rel="canonical" href="https://he609.github.io/ai-daily-briefing/reports/2026-12-26/"><meta property="og:type" content="article"><meta property="og:title" content="2026-12-26｜Uspace：让同一个流式 MLLM 同时重建空间与回答问题 · Seasoned Place：机器人熟悉一个地方，应该学到什么 · WorldShop：编辑世界时，先改它会继续读取的记忆"><meta property="og:description" content="世界模型的价值正在接受三个彼此独立的检验——它保留的空间状态是否正确、它学到的预测监督是否改善行动、它在完整系统中是否及时而可靠。"><meta property="og:url" content="https://he609.github.io/ai-daily-briefing/reports/2026-12-26/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="alternate" type="application/atom+xml" title="Yunhe 科研日报" href="../../feed.xml">
+<link rel="stylesheet" href="../../assets/site.css?v=9f1bc03d04"><script defer src="../../assets/site.js?v=9f1bc03d04"></script></head>
+<body data-root="../../"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../" aria-label="Yunhe 科研日报首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h10v20H5zM17 6h10v20H17z"/><path d="M9 11h2m-2 5h2m10-5h2m-2 5h2"/></svg><span>Yunhe <span class="brand-divider">/</span> 科研日报<small>RESEARCH, DAY BY DAY</small></span></a>
+<nav aria-label="主导航"><a href="../../latest/">最新一期</a><a href="../../#archive">历史归档</a><a href="../../map/">研究地图</a><a class="github-nav" href="https://github.com/HE609/ai-daily-briefing" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main" class="wrap reader"><a class="breadcrumb" href="../../#archive">← 返回日报归档</a><header class="article-header"><p class="eyebrow">空间智能与通用 AI <span> / </span> RESEARCH DAILY</p><h1>Uspace：让同一个流式 MLLM 同时重建空间与回答问题 · Seasoned Place：机器人熟悉一个地方，应该学到什么 · WorldShop：编辑世界时，先改它会继续读取的记忆</h1><p class="article-deck">世界模型的价值正在接受三个彼此独立的检验——它保留的空间状态是否正确、它学到的预测监督是否改善行动、它在完整系统中是否及时而可靠。</p><div class="article-meta"><time datetime="2026-12-26">2026 / 12 / 26</time><span>约 29 分钟阅读</span><div class="tags"><span class="tag">具身智能</span><span class="tag">世界模型</span><span class="tag">Agent</span></div></div></header>
+<div class="reader-layout"><aside class="toc"><details open><summary>本期目录 <span aria-hidden="true">⌄</span></summary><nav aria-label="本期目录"><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%B2%BE%E8%AF%BB%E9%A1%BA%E5%BA%8F">今日精读顺序</a><a class="toc-level-2" href="#%E9%87%8D%E7%82%B9%E8%AE%BA%E6%96%87-%E6%A8%A1%E5%9E%8B-%E9%A1%B9%E7%9B%AE">重点论文 / 模型 / 项目</a><a class="toc-level-2" href="#1-uspace%E8%AE%A9%E5%90%8C%E4%B8%80%E4%B8%AA%E6%B5%81%E5%BC%8F-mllm-%E5%90%8C%E6%97%B6%E9%87%8D%E5%BB%BA%E7%A9%BA%E9%97%B4%E4%B8%8E%E5%9B%9E%E7%AD%94%E9%97%AE%E9%A2%98p0">1. Uspace：让同一个流式 MLLM 同时重建空间与回答问题｜P0</a><a class="toc-level-2" href="#2-seasoned-place%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%86%9F%E6%82%89%E4%B8%80%E4%B8%AA%E5%9C%B0%E6%96%B9%E5%BA%94%E8%AF%A5%E5%AD%A6%E5%88%B0%E4%BB%80%E4%B9%88p0">2. Seasoned Place：机器人熟悉一个地方，应该学到什么｜P0</a><a class="toc-level-2" href="#3-worldshop%E7%BC%96%E8%BE%91%E4%B8%96%E7%95%8C%E6%97%B6%E5%85%88%E6%94%B9%E5%AE%83%E4%BC%9A%E7%BB%A7%E7%BB%AD%E8%AF%BB%E5%8F%96%E7%9A%84%E8%AE%B0%E5%BF%86p1">3. WorldShop：编辑世界时，先改它会继续读取的记忆｜P1</a><a class="toc-level-2" href="#4-from-parts-to-sim%E6%8A%8A%E7%B2%BE%E7%BB%86%E9%9B%B6%E4%BB%B6%E5%92%8C%E7%9C%9F%E6%AD%A3%E4%BC%9A%E4%B8%80%E8%B5%B7%E8%BF%90%E5%8A%A8%E7%9A%84%E5%88%9A%E4%BD%93%E5%88%86%E5%BC%80p0">4. From Parts to Sim：把精细零件和真正会一起运动的刚体分开｜P0</a><a class="toc-level-2" href="#5-mora-world-%E4%B8%8E-pixrenderer%E7%89%A9%E7%90%86%E7%8A%B6%E6%80%81%E5%92%8C%E7%94%9F%E6%88%90%E8%A7%82%E6%B5%8B%E6%80%8E%E6%A0%B7%E5%8D%8F%E4%BD%9Cp0">5. MoRA-World 与 PixRenderer：物理状态和生成观测怎样协作｜P0</a><a class="toc-level-2" href="#6-worldpace%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E9%9C%80%E8%A6%81%E5%AD%A6%E4%BC%9A%E7%9C%9F%E5%AE%9E%E7%9A%84%E5%A4%B1%E8%B4%A5%E5%90%8E%E6%9E%9Cp1">6. WorldPACE：世界模型需要学会真实的失败后果｜P1</a><a class="toc-level-2" href="#7-wam-beats-vla%E6%9C%80%E6%9C%89%E4%BB%B7%E5%80%BC%E7%9A%84%E6%98%AF%E6%8E%A7%E5%88%B6%E4%BD%8F%E4%BA%86%E4%BB%80%E4%B9%88%E4%BB%A5%E5%8F%8A%E8%BF%98%E6%B2%A1%E6%8E%A7%E5%88%B6%E4%BD%8F%E4%BB%80%E4%B9%88p0">7. WAM Beats VLA：最有价值的是控制住了什么，以及还没控制住什么｜P0</a><a class="toc-level-2" href="#8-origin-0%E4%BB%A5%E6%BD%9C%E5%9C%A8%E5%8A%A8%E4%BD%9C%E4%B8%8E%E7%8A%B6%E6%80%81%E9%A2%84%E6%B5%8B%E9%A2%84%E8%AE%AD%E7%BB%83%E7%89%A9%E7%90%86%E8%A1%A8%E5%BE%81p1">8. ORIGIN-0：以潜在动作与状态预测预训练物理表征｜P1</a><a class="toc-level-2" href="#9-rua-r1%E5%BC%82%E6%9E%84%E4%BB%BF%E7%9C%9F%E6%80%8E%E6%A0%B7%E5%8F%98%E6%88%90-robot-use-agent-%E7%9A%84%E8%AE%AD%E7%BB%83%E6%94%B6%E7%9B%8Ap0">9. RUA-R1：异构仿真怎样变成 Robot-Use Agent 的训练收益｜P0</a><a class="toc-level-2" href="#10-lightmanip-0%E6%8A%8A%E6%8E%A8%E7%90%86%E8%AE%A1%E5%88%92%E7%A6%BB%E6%95%A3%E5%8A%A8%E4%BD%9C%E4%B8%8E%E6%95%B0%E6%8D%AE%E9%85%8D%E6%AF%94%E6%8E%A5%E8%B5%B7%E6%9D%A5p0">10. LightManip-0：把推理计划、离散动作与数据配比接起来｜P0</a><a class="toc-level-2" href="#11-embodiedperf%E5%8D%95%E6%AC%A1%E6%8E%A8%E7%90%86%E6%9B%B4%E5%BF%AB%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%9C%AA%E5%BF%85%E6%9B%B4%E5%BF%ABp1">11. EmbodiedPerf：单次推理更快，为什么机器人未必更快｜P1</a><a class="toc-level-2" href="#12-multivac-rsi%E9%80%9A%E7%94%A8%E8%87%AA%E6%94%B9%E8%BF%9B%E5%B9%B3%E5%8F%B0%E7%9A%84%E4%BB%B7%E5%80%BC%E8%A6%81%E4%BB%8E%E6%8E%A5%E5%8F%A3%E4%B8%8E%E8%B4%9F%E7%BB%93%E6%9E%9C%E8%AF%BB%E8%B5%B7p1">12. Multivac-RSI：通用自改进平台的价值要从接口与负结果读起｜P1</a><a class="toc-level-2" href="#13-rsibench-%E4%B8%8E-titrate%E4%B8%80%E9%A1%B9%E6%A3%80%E9%AA%8C%E8%87%AA%E6%94%B9%E8%BF%9B%E4%B8%80%E9%A1%B9%E9%99%8D%E4%BD%8E%E6%A3%80%E9%AA%8C%E6%88%90%E6%9C%ACp0">13. RSIBench 与 Titrate：一项检验自改进，一项降低检验成本｜P0</a><a class="toc-level-2" href="#spatial-intelligence-frontier-%E6%89%AB%E6%8F%8F">Spatial Intelligence / Frontier 扫描</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E5%9C%B0%E5%9B%BE">今日研究地图</a><a class="toc-level-2" href="#%E4%BB%8A%E6%97%A5%E7%A0%94%E7%A9%B6%E6%9C%BA%E4%BC%9A%E4%B8%8E%E8%BD%BB%E9%87%8F%E9%AA%8C%E8%AF%81">今日研究机会与轻量验证</a><a class="toc-level-2" href="#%E8%AF%81%E6%8D%AE%E7%8A%B6%E6%80%81%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0%E6%80%A7">证据状态与可复现性</a></nav></details><div class="reader-actions"><button type="button" id="copy-link">复制本期链接 ↗</button><a href="../../raw/2026-12-26.md" download>下载 Markdown ↓</a></div></aside><div class="article-column"><div class="original-title">空间智能与通用 AI 科研晨报 <span>｜</span> 2026-12-26</div><article class="prose"><p>本期检索窗口为 <strong>2026-12-23 09:00—2026-12-26 09:00，Asia/Shanghai</strong>，主要新增来自 arXiv 25 日公告；文中的投稿日期保留 UTC，资源状态在成稿时再次核对。与上一期去重后，Memor、Litchi、DreamTamer、OneFlow、Touch-AoE、DIG、WorldRUA 等不再机械重复。MoRA-World 早有项目预览，本期依据窗口内的论文、适配器与代码发布收录；Uspace 的权重早于论文公开，不能记作今天首次开放。LightManip-0 的 24 日官方技术发布是上一期漏检回补。</p>
+<p><strong>今天最重要的判断是：世界模型的价值正在接受三个彼此独立的检验——它保留的空间状态是否正确、它学到的预测监督是否改善行动、它在完整系统中是否及时而可靠。</strong> Uspace、WAM/VLA 受控比较与可执行资产生成分别推进了这三条证据链的一部分。自进化方面，留出迁移、失败结果与搜索总费用比“迭代了多少轮”更值得关注。本期保留十三条重点主线，其中两条成对比较；没有把候选池全部扩写成推荐。</p>
+<h2 id="今日精读顺序">今日精读顺序</h2>
+<p>今天我建议的精读顺序是：</p>
+<p><strong>Uspace → WAM Beats VLA → From Parts to Sim → RUA-R1 → RSIBench</strong>。</p>
+<ul>
+<li><strong>Uspace</strong>：看同一组隐状态怎样同时输出几何、空间答案与回答时机，并检查流式缓存的代价。</li>
+<li><strong>WAM Beats VLA</strong>：优先读匹配动作头、数据与训练日程的设计，以及不支持“WAM 全面胜出”的负结果。</li>
+<li><strong>From Parts to Sim</strong>：理解几何部件、刚体 link 与关节动力学为什么需要分开表示。</li>
+<li><strong>RUA-R1</strong>：读异构仿真、多轮 RL 和执行工具怎样共同影响迁移，尤其是固定预算对照。</li>
+<li><strong>RSIBench</strong>：用留出任务与总搜索费用重新理解自进化；随后读 Titrate，寻找更便宜的验收方式。</li>
+</ul>
+<p>P0 表示优先精读，P1 表示重要的机制、系统或资源追踪；优先级不代表已被独立复现。</p>
+<h2 id="重点论文-模型-项目">重点论文 / 模型 / 项目</h2>
+<h2 id="1-uspace让同一个流式-mllm-同时重建空间与回答问题p0">1. Uspace：让同一个流式 MLLM 同时重建空间与回答问题｜P0</h2>
+<p><strong>One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction</strong>，Yiran Guan、Cheng Wang、Yuhan Liu 等，HUST 与 Xiaomi SeerRay-Lab；<strong>24 日 UTC 投稿、25 日公告，公开预印本</strong>。<a href="https://arxiv.org/abs/2612.41456" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://github.com/H-EmbodVis/Uspace" target="_blank" rel="noopener noreferrer">代码</a>针对一个直接的问题：空间问答模型如果声称理解场景，能否用自己的隐状态持续输出深度和相机位姿，而非另接一个几何模型？</p>
+<p>Uspace 在 Qwen3.5 上加入深度、位姿、尺度与回答状态预测头；StreamLink 在视觉 token 进入 LLM 前，连接锚帧、最近八帧及历史相机 token。训练联合几何损失和语言监督，几何来自 <strong>36 个数据集、190.8K 序列</strong>，另有约一百万条指令样本；训练过程中逐步提高语言数据比例。它延续 VGGT、CUT3R 的显式几何目标，同时把重建与空间推理放进同一个因果模型。</p>
+<p><strong>作者在统一评测代码下报告</strong>，Uspace-4B 的 VSI-Bench 为 <strong>74.2</strong>，基座为 54.4；KITTI 视频深度 δ1 为 <strong>0.944</strong>，CUT3R 为 0.883；Stream3D-Bench 回答时机准确率为 <strong>96.1%</strong>。它并未全面超过离线几何模型：大视角变化与 ETH3D 的稀疏视图仍困难，9B 也没有在所有指标上超过 4B。H100 上每帧约 <strong>31—40 ms</strong> 是指定模型执行配置的数字，不能包含任意长度答案的逐 token 解码、图像读取及 CPU 输出搬运；完整注意力缓存仍随历史增长。</p>
+<p><strong>值得深入读联合监督、几何消融和计时接口。</strong> 仓库有实际训练、推理与评测实现，4B／9B 权重分别约 <strong>10.57／20.64 GB</strong>，Apache-2.0；Hub 文件时间为 8 日，属于本期新论文对应的既有资源，训练数据仍需按来源准备。完整训练为 64 H100、41K 步。轻量验证可先用 4B，在十段含回访和大旋转的视频上同时测位姿、当前物体位置和空间问答；对照独立 CUT3R 加问答模型，记录显存增长及完整回答延迟，检查共享表征带来的收益是否跨过长历史边界。</p>
+<h2 id="2-seasoned-place机器人熟悉一个地方应该学到什么p0">2. Seasoned Place：机器人熟悉一个地方，应该学到什么｜P0</h2>
+<p><strong>Seasoned Place: Benchmarking Spatial Understanding for Seasoned Robots</strong>，Jonguk Cheon、Jeonghwa Heo、Seokjin Park 等，Seoul National University、KAIST；<strong>24 日 UTC 投稿、25 日公告，数据集与基准论文</strong>。<a href="https://arxiv.org/abs/2612.41439" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://seasoned-place.github.io/" target="_blank" rel="noopener noreferrer">项目</a>记录两个真实房间的 <strong>180 次有序访问、362 个物体实例</strong>，提供 RGB-D、LiDAR、IMU、持续实例身份、6DoF 位姿、网格与事件标签。</p>
+<p>五项任务分别检验单次建图、跨次变化、带历史建图、未观察物体的位置预测和事件反推。参考系统 Preseasoned-SLAM 负责构图与跨次关联，再比较历史、时间与事件输入的贡献；这不是一个新增的大模型训练目标。相对 ReMEmbR、长期 SLAM 与空间记忆研究，它把“保存了旧观察”和“知道活动如何改变房间”分成可测任务。</p>
+<p><strong>作者报告</strong>，熟悉日程内，LLM 的容器位置预测从 79.4% 随时间信息升到 <strong>89.0%</strong>，再加事件并无准确率提升。打乱时间与事件对应后，时间反而把结果从 47.7% 拉低至 <strong>39.5%</strong>，加入事件才回到 <strong>79.9%</strong>。这里的 OOD 是后期访问配上重新分配的时间，不代表换了新城市或新家庭；相关任务还使用已有地图、部分当前地图及标签，带历史建图分析使用真实轨迹，不能解释为端到端从视频发现了因果关系。</p>
+<p><strong>值得精读任务定义、时间重分配与信息可见性。</strong> <a href="https://github.com/JeonghwaHeo/seasoned-place" target="_blank" rel="noopener noreferrer">评测代码</a>和<a href="https://huggingface.co/datasets/Y-Jang/seasoned-place" target="_blank" rel="noopener noreferrer">数据</a>均有实际文件，数据约 <strong>854.39 GB</strong>、CC BY-NC-SA-4.0；按仓库说明排除 SEMI 后仍约 443 GB。轻量验证无需先下载全量：取地图和事件元数据，做“历史／历史加时间／历史加事件”的冻结对照，再逐步替换成估计位姿与自动事件识别。先检验事件收益能否抵抗标签噪声，之后再讨论机器人长期自主学习。</p>
+<h2 id="3-worldshop编辑世界时先改它会继续读取的记忆p1">3. WorldShop：编辑世界时，先改它会继续读取的记忆｜P1</h2>
+<p><strong>WorldShop: Training-Free Scene Editing for Interactive World Models</strong>，Kiymet Akdemir、Yusuf Dalva、Pinar Yanardag，Virginia Tech；<strong>24 日 UTC 投稿、25 日公告，免训练编辑方法</strong>。<a href="https://arxiv.org/abs/2612.41455" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://worldshop-edit.github.io/" target="_blank" rel="noopener noreferrer">项目</a>解决的是生成世界已经出现的内容如何修改，并在转头离开、再次返回后保留编辑。</p>
+<p>方法把重叠的历史视图投到统一全景图，调用图像编辑器修改，再将变化同步写回历史 latent 与首帧条件；之后继续使用原世界模型的检索机制。新增的是记忆修改接口，没有新权重训练目标。它与 WorldPlay、Matrix-Game 的生成记忆相接，也为此前“只改当前帧、旧记忆又把场景恢复”的失败提供了可解释的对照。</p>
+<p><strong>作者报告</strong>，在各一百个局部／全局编辑案例中，WorldPlay 1.5 上编辑后立即成功率为 <strong>97%／99%</strong>，返回时为 <strong>95%／97%</strong>；后者是独立窗口成功率，不是以前者为条件的留存率。评测结合 GPT-6.3 Astra 判分及作者组织的 51 人偏好实验，尚无外部复现。单 H100 生成 269 帧约需 <strong>205 秒</strong>，每次编辑额外约十秒，因此“交互式编辑”不能理解成实时响应。</p>
+<p><strong>值得读全历史／只改末帧、原位替换／丢弃重启的消融。</strong> 项目代码仍标注 coming soon；没有需要单独训练的 WorldShop 权重，但依赖世界模型、Qwen Image 2.1 与检测器的资源和许可。局部外观成功不证明实体碰撞、质量或接触规则已改变。轻量验证先在六个小场景中对比当前帧编辑、全记忆编辑和显式 3D 状态编辑，分别验收回访外观、遮挡后的存在状态，以及编辑后的路径碰撞，避免把三者合并成一个编辑成功率。</p>
+<h2 id="4-from-parts-to-sim把精细零件和真正会一起运动的刚体分开p0">4. From Parts to Sim：把精细零件和真正会一起运动的刚体分开｜P0</h2>
+<p><strong>From Parts to Sim: Bottom-Up Autoregressive Generation of Sim-Ready 3D Assets</strong>，Xinyu Lian、Jian Mao、Wanshui Gan 等，Fudan University、Shanghai AI Lab、Tongji University、USTC、HKU 等；<strong>23 日 UTC 投稿、25 日公告</strong>。<a href="https://arxiv.org/abs/2612.39800" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://yinoqifu00.github.io/parts-to-sim/" target="_blank" rel="noopener noreferrer">项目</a>面向可加载、可动、可供策略训练的关节资产。项目页标注 ICLR 2027，本轮未单独核验接受记录，按公开论文证据讨论。</p>
+<p>核心表示区分几何 component 与刚体 link：抽屉面板和把手可以分别保留精细网格，同时归为一个移动刚体。自回归序列联合生成几何、component-to-link 归属、关节、运动范围及阻尼／刚度；训练使用分 token 类型平衡的序列目标，并混合只有几何监督与完整仿真监督的数据。Mobility-PhyX 通过部件与运动树替换、VLM 辅助物性估计，形成约 <strong>430K 部件资产、30K 可仿真资产</strong>的联合语料。</p>
+<p><strong>作者报告</strong>，图像条件测试的关节类型准确率 <strong>0.92</strong>，Articraft 为 0.90；关节轴误差 <strong>3.4°</strong>，后者为 15.22°。加载成功率为 100%，但多种对照同样达到 100%，所以它不能单独证明动力学正确。三种操作任务各做二十次仿真与真机测试，生成资产上的仿真数据微调能迁移到新实物；原始 π0.5 在相同实物测试未完成任务，仍需避免把“基座无该技能”和“动力学更准确”的贡献混在一起。</p>
+<p><strong>值得读层级表示、导出契约与物性来源。</strong> 相对 PhysX-Anything、SINGAPO、Articraft、URDF-Anything，主要价值在几何复杂度与运动结构解耦，以及把关节动态纳入生成。VLM 估出的质量、阻尼和刚度是可编辑先验，并非特定实物的测量辨识；本轮未核实完整代码、权重与语料的可下载发布。轻量验证可先拿十个已有 URDF，比较“几何部件直接当 link”与合并刚体的表达，再用一种开合探测修订参数、另一种冻结探测验收；无需重训大生成器，就能验证表示和物性是否具有独立价值。</p>
+<h2 id="5-mora-world-与-pixrenderer物理状态和生成观测怎样协作p0">5. MoRA-World 与 PixRenderer：物理状态和生成观测怎样协作｜P0</h2>
+<p><strong>MoRA-World: A World Robots Can Practice In</strong>，Ye Fang、Shuai Yang、Xin Ma 等，Morphi World Model Team；<strong>24 日 UTC 论文，23 日已有适配器发布，25 日公告</strong>。<a href="https://arxiv.org/abs/2612.40964" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://github.com/morphi-ai/MoRA-World" target="_blank" rel="noopener noreferrer">代码</a>将 MiniMax H3 视频生成与不同强度的显式 3D 引导结合，联合生成头部与腕部视图；五千多小时、多机器人与人手视频预训练，随后因果化、视点记忆和四步蒸馏。OMP 将一条示范变成可重规划的任务程序，在新布局中用仿真验证轨迹，再生成配对观测供策略训练。</p>
+<p><strong>MoRA 作者报告</strong>，三种桌面与两种移动任务的真机平均成功率从 <strong>18% 到 66%</strong>，每个任务条件仅十次；跨十个条件的仿真／硬件成功率相关为 <strong>0.980</strong>、平均绝对误差 3.7 个百分点，尚未证明同一任务内的策略排序。闭环状态由 <strong>PhysX 更新</strong>，视频模型渲染观测。双 Blackwell 优化路径在直播 VR 测试中控制器到头显中位延迟约 <strong>663 ms</strong>，即使帧吞吐足够也存在响应延迟；旧视图还可能带回已经移动的物体。仓库有实际推理与训练代码，四种适配器合计约 23.06 GB，需申请访问并另取基座；代码 Apache-2.0，权重遵循 MiniMax H3 社区许可与相关限制。</p>
+<p><strong>PixRenderer: VAE-Free Streaming Generative Reference Rendering</strong>，Guian Fang、Dongyue Lu、Shengju Qian 等，NUS、LIGHTSPEED、CUHK-Shenzhen 等；<strong>24 日 UTC 投稿、25 日代码与权重，预印本</strong>。<a href="https://arxiv.org/abs/2612.41443" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://github.com/Enderfga/PixRenderer" target="_blank" rel="noopener noreferrer">代码</a>解决同一链路里的另一项成本：3D VAE 编码和解码。它以随机颜色扰动训练小型结构编码器，缓存结构特征；约 26.7M 的二维读出头从冻结视频骨干的中间特征直接生成像素，并进行时间融合。训练仍使用 VAE 提供初始化／目标，免 VAE 指推理阶段。</p>
+<p><strong>PixRenderer 作者报告</strong>，匹配质量下单 GPU 吞吐约 <strong>2.1 倍</strong>、峰值显存少 <strong>46%</strong>、新结构响应约快 2.3 倍；双工作站 GPU 的 <strong>25.65 FPS</strong> 使用量化与特定步数。仓库明确说明，这条双 GPU 实时引擎尚未随当前版本发布。Hub 实际有约 <strong>43.83 GB</strong> 的离线、流式及训练阶段权重，基础流式模型不需下载所有版本；代码与模型卡标注 Apache-2.0，上游与数据来源分别处理。它提供的是受结构引导的生成渲染，不能独自承担未观测接触动力学的正确性。</p>
+<p><strong>两项都值得读，但验收目标应分开。</strong> MoRA-World 相对纯视频世界模型增加显式物理与任务程序；PixRenderer 相对 FastFrames、EdenLive 进一步处理输入结构与输出解码。轻量验证固定同一条仿真轨迹和相机，先测渲染器的结构遵循、冷启动、响应、P95 延迟，再固定渲染器比较默认物性与校准物性的策略结果。这样才能识别收益来自观测变真、动力学变准，还是数据与恢复程序增加。</p>
+<h2 id="6-worldpace世界模型需要学会真实的失败后果p1">6. WorldPACE：世界模型需要学会真实的失败后果｜P1</h2>
+<p><strong>WorldPACE: Physically Aligned Post-Training for Reliable World Modeling</strong>，Yuquan Xue、Chuanrui Zhang、Zhiliang Zhu 等，NTU、Harbin Engineering University、Noetix Robotics；<strong>24 日 UTC 投稿、25 日公告，后训练方法</strong>。<a href="https://arxiv.org/abs/2612.40834" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://xxreinsno.github.io/worldpace/" target="_blank" rel="noopener noreferrer">项目</a>针对世界模型把偏离动作“脑补成成功”的问题。</p>
+<p>Value-Guided Experience Calibration 利用 critic 将冻结流策略引向较低价值的动作，再在目标环境中执行并记录真实后果；Physically Aligned Forcing 使用部分自生成历史训练因果预测，结合真实观察的 DINO 空间特征和时间变化对齐。训练仍以生成目标为基础，新增失败经验与特征约束；与 Self-Forcing、Q-Guided Flow 相接，也为上一期 DreamTamer 的预测可靠性问题提供了另一条机制路线。</p>
+<p><strong>作者报告</strong>，在以仿真真实成功率为参照的测试中，π0.5 的执行成功率为 <strong>48%</strong>，原世界模型估成 <strong>96%</strong>，WorldPACE 估成 <strong>52%</strong>；这比只看视觉质量更有决策意义。世界模型内训练后，作者真机结果包括叠块 <strong>80%→90%</strong>、摘苹果 <strong>50%→75%</strong>、汉诺塔 <strong>25%→45%</strong>。这些是作者各任务实验，不能并成一个普遍成功率；主文若干 All／OOD 汇总描述有口径交叉，本期不沿用摘要的单个相对增幅概括所有设置。</p>
+<p><strong>值得读低价值采样、随机扰动对照与评估器校准。</strong> DINO 对齐不是接触力或物理守恒证明；critic 错误、失败分布和环境覆盖仍会影响结果。项目链接的 GitHub 当前返回 404，未核实可用权重、完整训练数据与外部复现。轻量验证先在一个小仿真环境固定策略，等量采集随机偏差和价值引导偏差，比较真实失败召回、成功率估计偏差与外部执行结果，避免让生成模型或同一个判分器同时充当训练目标和最终真值。</p>
+<h2 id="7-wam-beats-vla最有价值的是控制住了什么以及还没控制住什么p0">7. WAM Beats VLA：最有价值的是控制住了什么，以及还没控制住什么｜P0</h2>
+<p><strong>WAM Beats VLA on Most Tasks in a Controlled Comparison</strong>，Ying Wu、Boxuan Dong、Heshuai Li 等，Peking University、SUSTech、NUS；<strong>24 日 UTC 投稿、25 日公告，受控比较研究</strong>。<a href="https://arxiv.org/abs/2612.41454" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://github.com/iPPLab/WAM-vs-VLA" target="_blank" rel="noopener noreferrer">代码</a>使用 Qwen3-VL-8B 与 Wan2.2-TI2V-5B 加冻结 5.7B 文本编码器，分别接同设计、独立训练的 <strong>638M flow-matching 动作头</strong>，匹配机器人示范、训练日程与观察 token 数。</p>
+<p>W-WAM 同时学习动作与未来视频，标准推理时只从当前观察生成动作，不在线解码未来视频。<strong>作者报告</strong>，三个标准基准合计 114 项任务中赢 <strong>62</strong>、平 20、输 32；LIBERO 为 <strong>97.30% 对 96.25%</strong>，Plus 为 <strong>71.05% 对 64.62%</strong>，Pro 为 <strong>43.55% 对 34.47%</strong>。去掉视频监督后，W-WAM 在六组基准／数据规模设置中均落后 Q-VLA，说明增益不只是换了视频骨干。</p>
+<p>结论有清楚边界：两个基座的预训练数据、计算量与架构仍不同；背景扰动中 W-WAM <strong>39.41%</strong>，低于 Q-VLA 的 <strong>79.37%</strong>；外部参考 π0.5 在 Plus／Pro 的整体结果也更高。真机四任务中标准条件为 <strong>78% 对 72%</strong>，干扰条件为 <strong>40% 对 26.67%</strong>，分别对应每策略一百／一百二十次试验。因此这是特定配方下预测监督的证据，尚非“所有 WAM 胜过所有 VLA”的定论。</p>
+<p><strong>建议作为今天第二篇精读。</strong> 它与 Fast-WAM、上一期 OneFlow 共享“训练时预测、推理时直接行动”的接口，也与同期 Motion World Models 的 RGB／运动／深度联合预测互补。代码为 MIT；<a href="https://huggingface.co/ipplab/WAM-vs-VLA" target="_blank" rel="noopener noreferrer">Hub</a>提供十套 Orbax checkpoint 与清单，全部文件约 <strong>112.9 GB</strong>，不是因缺少 safetensors 就没有权重，上游模型和数据另有许可。轻量验证先核对已公开逐任务结果，再用较小冻结骨干、相同动作头与少量任务，三随机种子比较动作监督／动作加未来监督；固定总更新量，单列背景、语言和物体位置变化。</p>
+<h2 id="8-origin-0以潜在动作与状态预测预训练物理表征p1">8. ORIGIN-0：以潜在动作与状态预测预训练物理表征｜P1</h2>
+<p><strong>ORIGIN-0: Embracing Action-Centric Physical AI Pretraining</strong>，Zikang Zhou、Chantong Wang、Hongxin Chen 等，ZYT AI Team；<strong>24 日 UTC 投稿、25 日公告，物理基础模型预印本</strong>。<a href="https://arxiv.org/abs/2612.40796" target="_blank" rel="noopener noreferrer">论文</a>研究是否能从统一的动作中心目标出发，连接驾驶、操作、导航与第一视角数据，而不先继承一个大型视觉语言或视频生成骨干。</p>
+<p>Representation-Action-World 以逆动力学推断潜在动作，以前向动力学预测下一潜在状态，再通过 flow matching 解码不同维度、不同长度的执行动作；World Transformer 使用 3D 射线与真实时间编码融合多传感器，避免像素生成目标。约 <strong>28,000 小时</strong>跨域数据支撑一阶段训练。视觉—动作骨干从头训练，但语言条件使用缓存的 <strong>umT5 embedding</strong>；论文模型为 <strong>1B 参数</strong>，该计数不含文本编码器，因此“从头训练”与“1B”都需要保留这项边界。</p>
+<p><strong>作者报告</strong>，WOD-E2E 经微调 RFS 为 8.22，AlpaSim 零样本场景分为 85.2；操作后训练后，LIBERO-Plus 为 <strong>78.1%</strong>，低于表中 π0.5 的 84.4%，其中语言扰动仅 <strong>26.4%</strong>；RoboTwin 平均 <strong>73.69%</strong>，RoboDojo 成功率 <strong>21.75%</strong>。这些使用各自数据配方，不能与上一项的受控比较直接拼成排行榜。“跨域统一”和“对开放语言泛化”在这里尚未同时解决。</p>
+<p><strong>值得读目标函数、相机几何消融与语言失败。</strong> 它与 JEPA、Dreamer、潜在动作模型的关系在于预测可用于行动的状态，创新更集中于跨域数据契约和物理时间／传感器接口；本轮未核实完整代码、权重和全量数据清单。轻量替代实验用小模型与两个来源的数据，对照动作重建、下一潜状态预测及联合目标，冻结总样本量，再交换相机位姿与动作采样率；同时测语义改写，防止几何鲁棒掩盖语言退化。</p>
+<h2 id="9-rua-r1异构仿真怎样变成-robot-use-agent-的训练收益p0">9. RUA-R1：异构仿真怎样变成 Robot-Use Agent 的训练收益｜P0</h2>
+<p><strong>RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents</strong>，Zhexuan Xu、Yuchen Yan、Zuojun Li 等，Tsinghua University 等、RLinf 团队；<strong>24 日 UTC 投稿、25 日公告，模型与 RL 系统发布</strong>。<a href="https://arxiv.org/abs/2612.41437" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://rua-r1.github.io/" target="_blank" rel="noopener noreferrer">项目</a>以 Qwen3.8-27B 为起点，通过在线 RL 而非额外教师示范进行机器人使用后训练；“没有示范”不代表没有基座预训练。</p>
+<p>训练覆盖 <strong>13,890 场景、七种仿真器、五类物理引擎和十种本体</strong>。RUA-Harness 将深度反投影、统一坐标和动作块暴露给模型；RUA-Infra 处理约二十倍 episode 时长差异；DAGPO 结合异步组策略优化、过期策略控制与逐步扩展的课程。与 PEAR、PRIME、此前 RUA 系统相比，贡献在跨仿真物理多样性与长时异步训练的协同，而非单纯换一个更强模型。</p>
+<p><strong>作者报告</strong>，LIBERO、LIBERO-PRO、RoboLab、RoboTwin 四项平均成功率为 <strong>80.0%</strong>，不是九项测试的平均；固定更新预算的消融支持多仿真器提高样本效率，但扩大场景、工具与总交互仍须分别计费。真机开抽屉为 <strong>8/10</strong>，GPT-6 Astra 为 9/10；套杯两者均为 <strong>10/10</strong>。三次全部成功的分拣计时中，RUA-R1 平均 <strong>67.5 秒</strong>、云端 Astra 为 207.3 秒；3.1 倍只适用于这组模型、部署位置与任务。</p>
+<p><strong>值得精读同预算实验与训练基础设施。</strong> <a href="https://github.com/RLinf/RLinf/tree/reproduce/rua-r1" target="_blank" rel="noopener noreferrer">复现分支</a>有实际多环境配置，25 日仍在对齐训练文档；<a href="https://huggingface.co/RLinf/RUA-R1" target="_blank" rel="noopener noreferrer">权重</a>十八分片约 <strong>54.71 GB</strong>、模型卡 Apache-2.0。论文报告约 <strong>11,000 H100 GPU 小时</strong> RL 训练，配套仿真、深度、SAM 3 与真机标定也有成本。轻量实验用小型 Agent、两种仿真器、固定总 rollout 与更新次数，留出第三种环境，比较多任务同引擎／多引擎同技能；记录工具调用和完整物理时钟，不以峰值 token 吞吐代替操作效率。</p>
+<h2 id="10-lightmanip-0把推理计划离散动作与数据配比接起来p0">10. LightManip-0：把推理计划、离散动作与数据配比接起来｜P0</h2>
+<p><strong>LightManip-0: The Shape of Physical Intelligence</strong>，Jiaming Zhou、Teli Ma、Qiming Zhang、Liang Pan 等，Light Origins；<strong>24 日官方技术报告与 API 早期评估发布</strong>。<a href="https://lightorigins.cn/en/blog/lightmanip-0" target="_blank" rel="noopener noreferrer">官方报告</a>不依赖 arXiv 身份入选，也没有已核实的同行评审或外部复现。它是上一期候选池的 <strong>Retrieval Failure 回补</strong>，不是 25 日媒体报道才首次发布。</p>
+<p>模型在同一自回归序列中交错视觉、场景化计划与离散动作 token，计划只在子目标或物理约束变化时更新。预训练混合 Teleop、UMI 与 LightSim；离散动作交叉熵用于拟合离线损失和闭环成功率的关系，再按 token／估计采集费用优化混合比例。Real2Sim2Real RL 在重建任务中改进行动，LightRL 通过微批次和异步调度提高训练利用率；它与 FAST 动作词表、推理型 VLA、π 系列的分层任务条件有联系。</p>
+<p><strong>官方报告</strong>，三个双臂数字孪生、相同六任务的平均成功率为 <strong>43.8% 对 19.9%</strong>；RoboDojo Open-8 为 <strong>28.5% 对 10.5%</strong>，这些不是跨真机机群可靠率。内部仿真 RL 从 <strong>50.9% 到 67.1%</strong>。完成时间中位数 <strong>15.0→9.5 秒</strong>只统计两策略均完成的试验，用仿真时间且排除模型推理。相同 checkpoint 在七个 RoboTwin 任务、七百 episode 中，把简短指令换成场景化计划，结果 <strong>57.4%→75.1%</strong>；这是最值得单独复验的接口消融。</p>
+<p><strong>值得读计划消融与数据费用假设。</strong> 验证损失和成功率的相关性不保证换分布后继续成立，估计货币成本也没有充分建模扩大采集时的边际变化。<a href="https://github.com/lightorigins/lightmanip-deploy" target="_blank" rel="noopener noreferrer">部署代码</a>有实际实现、Apache-2.0，API 可申请早期评估，完整模型权重、预训练语料和 RL 配方未公开核实；部署仓库同时声明当前代码仅做过离线测试，不能直接把发布视频当这份仓库的真机验收。轻量实验固定一个现有策略，比较短指令、详细正确计划和详细错误计划，保留同预算条件，先检验语义消歧收益与错误计划的放大风险。</p>
+<h2 id="11-embodiedperf单次推理更快为什么机器人未必更快p1">11. EmbodiedPerf：单次推理更快，为什么机器人未必更快｜P1</h2>
+<p><strong>From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf</strong>，Yichong Zhang、Jiayi Qian、Yanxiang Zhu 等，Columbia、Georgia Tech、Harvard；<strong>24 日 UTC 投稿、25 日公告，系统基准与运行时发布</strong>。<a href="https://arxiv.org/abs/2612.40954" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://github.com/wan-research-group/EmbodiedPerf" target="_blank" rel="noopener noreferrer">代码</a>统一测量策略请求、执行动作、低层控制、GPU 共用干扰及超出空闲基线的能耗。</p>
+<p>它覆盖操作、全身控制及两者共执行，给出测量契约与性能模型；Policy Backbone 协调共享 GPU 上的低频推理和周期控制。贡献是系统测量与调度，没有新的机器人权重训练目标。与 OneFlow、RTC 或模型量化的关系在于：这些优化改变推理片段，而任务耗时还受动作执行、请求次数和实时控制截止时间支配。</p>
+<p><strong>作者报告</strong>，给定实测调用和动作次数后，性能模型在四类优化上的任务延迟／能耗误差分别不超过 <strong>11.2%／3.1%</strong>；这不是任意新任务的无条件预测保证。同后端共执行对照下，控制 P99 响应最高改善 <strong>5.8 倍（Thor）、3.0 倍（H100）、2.8 倍（Orin）</strong>，仿真落地成功由 <strong>28/50 到 47/50</strong>。这些都是作者系统实验，未验证等比例真机收益。</p>
+<p><strong>值得读计时和能耗边界。</strong> MIT 代码含 profiling SDK、固定上游版本的评测补丁和运行时核心，基座策略及数据来自上游，并非新模型权重发布。仅优化平均推理延迟可能仍恶化控制尾延迟。轻量验证用已有策略与一个周期控制负载，比较独占、直接共用、协调执行三种配置；统一冷启动、观测帧龄、P99 截止违约、能耗及失败后的完整任务时间。一张常见 GPU 即可先验证干扰机制，不必先购置 Thor。</p>
+<h2 id="12-multivac-rsi通用自改进平台的价值要从接口与负结果读起p1">12. Multivac-RSI：通用自改进平台的价值要从接口与负结果读起｜P1</h2>
+<p><strong>Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate</strong>，Guanxu Chen、Qihao Lin、Jingyi Yang 等，Shanghai AI Lab、SJTU、Fudan；<strong>23 日 UTC 论文、25 日开源发布</strong>。<a href="https://arxiv.org/abs/2612.39353" target="_blank" rel="noopener noreferrer">论文</a>与<a href="https://github.com/biuboomc/Multivac-RSI" target="_blank" rel="noopener noreferrer">代码</a>将改进算法和环境分开：Unified Loop 包含 Observe、Change、Experiment 及可编程转换，Unified Gate 管理设备、角色通道、预算和评估快照，并支持递归嵌套。</p>
+<p>它可改代码、harness、权重或改进算法本身；目标函数由所接任务提供，权重更新是其中一种实验，不是整个平台自带统一训练损失。<strong>作者报告</strong>，四个化学开发案例上改 harness 将有效预测率 <strong>25%→100%</strong>，更新权重仍为 25%；三十个桌面开发任务中，harness 迭代二十八轮、约 171M token 后仍为 <strong>0%</strong>，另一组权重更新达到 <strong>10%</strong>。这些负结果说明改进对象确实影响结果。</p>
+<p>论文另一组独立 Gemini-4-Neon 驱动运行达到 <strong>OSWorld 开发子集 20%</strong>；RoboCasa365 保留测试子集为 <strong>8.3% 对 0%</strong>。两者不能合并成前述 Qwen 对照的后续统一提升，更不能当作完整官方基准成绩。平台支持多层递归，不代表已实验证明递归深度持续带来净收益，设备接通也不等于评估隔离已获得普遍保证。</p>
+<p><strong>值得读配置、冻结评估与失败记录，优先级低于留出验收。</strong> 仓库有约 1,428 个 Python 文件、MIT 许可，含设备与扩展实现；这只确认公开资源规模，不是完整跨设备复现。相对 DGM、GEPA、RSI-Galaxy，它更强调可组合实验基础设施。轻量验证先接一个 CPU 可判分的小任务，固定执行模型、三轮搜索与两随机种子，对照冻结提议器／继承提议器；将隐藏评估、晋升与回滚交给独立程序，并把失败调用和所有搜索费用计入。</p>
+<h2 id="13-rsibench-与-titrate一项检验自改进一项降低检验成本p0">13. RSIBench 与 Titrate：一项检验自改进，一项降低检验成本｜P0</h2>
+<p><strong>RSIBench: Can AI Agents Improve Their Own Harnesses?</strong>，Yuxuan Zhang、Haoxiang Cao、Weicheng Gu 等，UBC、Vector Institute、University of Waterloo 等；<strong>24 日 UTC 投稿、25 日公告，基准预印本</strong>。<a href="https://arxiv.org/abs/2612.41450" target="_blank" rel="noopener noreferrer">论文</a>固定模型权重，让 Agent 在五轮中修改 Pi 的十八个模块，按训练任务决定是否接受，最后仅在留出任务上验收。共一百任务、五十训练／五十留出，覆盖 Terminal、环境学习、软件工程与科学。</p>
+<p><strong>RSIBench 作者报告</strong>，七个模型的总体留出增益均为正，Opus 5 从 <strong>36.42 到 44.75（+8.33 个百分点）</strong>，每留出任务分摊搜索与评估费用约 <strong>294.30 美元</strong>；GPT-5.5 总增益仅 0.55，科学留出下降 <strong>8.33 个百分点</strong>。每个模型—领域只有一条搜索轨迹；缺少固定初始提议器对照与中间 checkpoint 留出验收，不能把全部收益归因于递归。方法值得深入读，但本轮未核实完整作者运行仓库与轨迹包；上游 Pi 不等于该基准已完整开放。轻量复验应从两个种子、冻结提议器对照和严格留出开始。</p>
+<p><strong>Titrate: Evaluating LLM Agents with Fewer Executions</strong>，Junda He、Zhensu Sun、Yuling Shi、Zhou Yang、David Lo，SMU、SJTU、University of Alberta；<strong>24 日 UTC 投稿、25 日公告，评估方法预印本</strong>。<a href="https://arxiv.org/abs/2612.40453" target="_blank" rel="noopener noreferrer">论文</a>让评估者先规定可接受的分数误差，再用正则化题目模型、历史 Agent 校准和自适应选题决定何时停止；重复尝试场景先完整跑一遍，再分配重试。另有不依赖历史矩阵的随机方案及单独的 conformal 版本，没有更新被测 Agent 权重。</p>
+<p><strong>Titrate 作者报告</strong>，六个基准上，以四个百分点容差、95% 目标覆盖，随机拆分实测覆盖为 <strong>91%—97%</strong>；等预算最大误差改善约 30%，重试分配在接近误差下少用约 <strong>20%</strong> 运行。默认经验校准不能自动获得正式保证；conformal 版本的风险界要求校准 Agent 与新 Agent 可交换，且没有进入题目拟合。新模型家族或新型 harness 恰可能破坏这一条件。<a href="https://github.com/JundaHe/titrate-replication" target="_blank" rel="noopener noreferrer">复现仓库</a>有 CPU 方法、响应矩阵、结果与表格生成器；根目录许可本轮未见，不推断任意再分发权。</p>
+<p><strong>两项一起读的价值，是把改进幅度、评估分辨率和总费用连接起来。</strong> 相对 R³、RSI-Galaxy 的搜索／蒸馏结果，RSIBench 更直接验收留出迁移；Titrate 则提醒我们“少跑一些”必须同时报告超出容差的概率。最便宜的验证是先用公开响应矩阵做 CPU 留一模型家族测试，比较随机抽样、固定子集与 Titrate；随后将一个小型 harness 搜索冻结，再用全量留出验收，检查节省评估是否改变了晋升决定。</p>
+<h2 id="spatial-intelligence-frontier-扫描">Spatial Intelligence / Frontier 扫描</h2>
+<p><strong>固定 frontier 清单：本轮已扫描主要官方发布入口，未发现足以进入 Top Papers 的重大新增；这句话限于相对上一期的新证据，并不表示本周没有重要发布。</strong> 扩展入口的 LightManip-0 已作为 24 日重大官方技术发布补入主报。窗口内论文、资源开放与官方产品发布使用不同时间字段，不以媒体转载、页面抓取时间或 Hub 建库时间替代首次可用证据。</p>
+<ul>
+<li><strong>空间世界与机器人公司</strong>：扫描 <a href="https://www.worldlabs.ai/blog" target="_blank" rel="noopener noreferrer">World Labs</a>、Generalist AI、Physical Intelligence、Google DeepMind／Robotics、NVIDIA Robotics／Cosmos／GR00T、Figure、Skild AI、Field AI、1X、Meta FAIR、Toyota Research Institute。World Labs 的 Martel 为 21 日、Generalist GEN-1.6 为 8 日、Figure The Loop 为 22 日，均没有被 25 日报道重新定日；此前已覆盖的 π1、Hy World 3、HappyOyster 不无证据重发。</li>
+<li><strong>Agent 与大模型官方入口</strong>：检查 <a href="https://www.anthropic.com/research" target="_blank" rel="noopener noreferrer">Anthropic research</a>及 news、<a href="https://openai.com/news/research/" target="_blank" rel="noopener noreferrer">OpenAI research</a>、Qwen、Tencent、Baidu、ByteDance Seed 与 Alibaba。23 日 Animating worlds 属应用演示、此前已扫描；Anthropic 23 日经济数据发布进入广义池，相关性不足以替代本期行动／空间研究。</li>
+<li><strong>高校与中国团队</strong>：Stanford、BAIR、MIT、CMU、Princeton，以及 Tsinghua AIR、Shanghai AI Lab、BAAI、BIGAI、Xiaomi、AgiBot、Galbot、Galaxea、UBTECH／北京人形等。主报的新论文另外覆盖 HUST、PKU、SNU、KAIST、NUS 等团队。</li>
+<li><strong>访问边界</strong>：42 个官方／聚合入口中 38 个返回 HTTP 200，但部分只是动态空壳。PI 限流、CMU 证书校验失败、Princeton 403、UBTECH 旧 news 地址 404；相应使用官方项目、论文、仓库与索引交叉核对，不将受限入口写成“确认无更新”。Qwen 旧博客存在跳转，另检查当前入口。</li>
+</ul>
+<p><strong>重大遗漏兜底已执行。</strong> 四类 arXiv 页共得到 4,885 条分类记录、3,849 个去重 ID；扩展题名筛查后有 1,512 条广义候选，其中 25 日公告匹配 223 条。这些是覆盖记录，绝非 223 个窗口内重要发布。再以 Spatial Intelligence、3D／4D world generation、persistent world、Real2Sim、Physical AI、Robot Foundation Model、Human-to-Robot、Agent／Self-Evolution 和机构名做 broader web 交叉检查，并核对 GitHub／Hugging Face 实际文件。</p>
+<p><strong>Retrieval Failure 与 Selection 分开记录。</strong> 初始题名筛查漏掉 PixRenderer、Multivac-RSI，四类页面外的 cs.CL 工作 RSIBench 也经 broader web 回补；筛查词已在本轮扩充。LightManip-0 属上一期独立候选漏检。WorldGPT、World2Code、SplatWorlds、Motion World Models、HOI-World、Hi-H2H、ETA0、ProDigi、When Should Robot-Use Agents Forget?、RSI-Galaxy、Ramulus 等已入池，本期不逐项展开，属于 Selection，保留后续资源与验证追踪。MotionBrain 1.0 找到窗口内发布报道及公司入口，但未取得足以独立核对技术与基准口径的一手报告，暂不升级为 Top 项。<a href="https://arxiv.org/abs/2611.37957" target="_blank" rel="noopener noreferrer">MultiVerse</a>原始论文为十一月，25 日媒体报道不构成本轮新发布。</p>
+<h2 id="今日研究地图">今日研究地图</h2>
+<p>持续地图保留 Dreamer／JEPA、VGGT／CUT3R、NeRF／3DGS、RialTo／Digital Cousins、UMI、Code as Policies、VLA／WAM、DGM／GEPA 等参照。今天的联系是可检验的问题分解，不预设一种架构必然胜出。</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题分类</th>
+<th>今日工作与近期趋势</th>
+<th>尚未解决的 gap</th>
+<th>可形成论文的机会</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>几何与推理能否共用状态</td>
+<td>Uspace；显式几何成为 MLLM 原生输出</td>
+<td>大视角、长缓存、动态实体与置信度</td>
+<td>同资源的共享／分离几何推理对照</td>
+</tr>
+<tr>
+<td>熟悉环境怎样随活动改变</td>
+<td>Seasoned Place；历史从帧变成物体与事件</td>
+<td>日程捷径、标签依赖、当前状态过期</td>
+<td>时间扰动与事件噪声下的状态预测</td>
+</tr>
+<tr>
+<td>世界如何持续接受编辑</td>
+<td>WorldShop；修改生成记忆</td>
+<td>外观留存与物理干预尚未接通</td>
+<td>编辑后回访、存在性、碰撞三重验收</td>
+</tr>
+<tr>
+<td>资产怎样成为可执行物理</td>
+<td>From Parts to Sim；几何与 link 分层</td>
+<td>可加载不等于物性准确，语义先验未测量</td>
+<td>留出探测验证关节动态与跨对象迁移</td>
+</tr>
+<tr>
+<td>神经渲染怎样服务仿真</td>
+<td>MoRA-World、PixRenderer</td>
+<td>几何校准、旧记忆、响应延迟及真实排序</td>
+<td>固定动力学和渲染的交叉交换实验</td>
+</tr>
+<tr>
+<td>预测监督为什么有助行动</td>
+<td>WAM/VLA 比较、ORIGIN-0；候选 MWMs</td>
+<td>预训练混杂、语义退化、背景捷径</td>
+<td>等预算目标消融与扰动维度分解</td>
+</tr>
+<tr>
+<td>世界模型能否可信判结果</td>
+<td>WorldPACE；失败数据与自生成上下文</td>
+<td>critic 偏差、评估器共偏差和 OOD</td>
+<td>独立真实后果下的校准与失败召回</td>
+</tr>
+<tr>
+<td>异构经验怎样跨本体迁移</td>
+<td>RUA-R1、LightManip-0</td>
+<td>数据配比、工具先验、仿真与总费用混杂</td>
+<td>同技能多引擎与同数据多计划对照</td>
+</tr>
+<tr>
+<td>能力怎样服从物理时钟</td>
+<td>EmbodiedPerf；控制与推理共同计时</td>
+<td>平均速度、P99、能耗和成功分布不一致</td>
+<td>共执行干扰下的任务级效率验收</td>
+</tr>
+<tr>
+<td>自改进怎样接受可信验收</td>
+<td>Multivac-RSI、RSIBench、Titrate</td>
+<td>递归归因、负迁移、重复种子与分布移位</td>
+<td>冻结提议器、留出迁移及自适应验收</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="今日研究机会与轻量验证">今日研究机会与轻量验证</h2>
+<ul>
+<li><strong>空间状态联合验收。</strong> 六个小场景安排原样回访、物体移动、旧记忆和现场编辑；在相同字节／读取预算下比较帧检索、显式几何和共享 MLLM。分别报告画面留存、当前位置、问答和碰撞，找出“记得旧世界，却答错现在”的边界。</li>
+<li><strong>把预测目标和基座先验拆开。</strong> 六个短任务、三随机种子，固定数据、动作头、更新次数和观察 token；比较动作、RGB 预测、运动／深度预测、潜状态预测。若只在某种背景或措辞有效，应按维度报告，不用总体平均掩盖。</li>
+<li><strong>先验证十个资产的行为，再谈大规模生成。</strong> 分开几何、运动结构、物性参数三个误差源；一个探测动作校准、另一个留出验收。使用默认物性、语义估计和测量修订三组对照，记录自动收集失败及真机转移。</li>
+<li><strong>渲染与控制使用同一个时钟。</strong> 固定物理轨迹比较渲染器，再固定渲染器比较策略；记录冷启动、新动作到新观测延迟、P95／P99、帧龄、完整任务耗时和失败。将成功共同子集的计时与全部 episode 的费用同时给出。</li>
+<li><strong>给自进化增加一个便宜但独立的验收器。</strong> 先用公开响应矩阵做留一模型家族的 CPU 检查，再做三轮小搜索；冻结模型和提议器对照，最终运行全量留出。所有失败、校准与搜索调用计入费用，检查减少评估是否误接收了退化版本。</li>
+</ul>
+<h2 id="证据状态与可复现性">证据状态与可复现性</h2>
+<p><strong>结果来源：本期数值均来自作者论文、官方报告或其公开仓库；未找到足以升级为本轮独立完整复现的第三方结果。</strong> 作者组织的人类偏好实验、作者重跑别人的 checkpoint、作者真机试验，都与外部研究者复现分开。公开预印本、项目页会议标记、可用权重和实际任务成功也是不同证据层级。</p>
+<p>资源核验读取了仓库目录、README、许可、Hub 文件大小和提交信息，未下载整套权重或视频；文件存在不等于已经成功运行。重点资源边界为：Uspace 与 RUA-R1 有实际权重；WAM 比较使用 Orbax；MoRA 适配器需基座与访问许可；PixRenderer 的双 GPU 实时引擎尚待发布；WorldShop 代码待发、WorldPACE 链接 404；From Parts to Sim、ORIGIN-0 与 RSIBench 的完整运行包尚未核实。Seasoned Place 的大规模实测数据、Titrate 的公开响应矩阵，以及 EmbodiedPerf／Multivac-RSI 的实现各自提供不同复验入口。</p>
+<p><strong>本轮没有开展 GPU 训练／模型推理、付费 API、仿真或真机实验。</strong> 上述轻量实验均为建议方案，不作为已经验证的结果。下一期优先追踪 WorldShop／WorldPACE／资产生成的真实资源开放、PixRenderer 实时引擎、RUA-R1 复现配置稳定性，以及自进化工作多种子、跨家族和独立留出的结果。</p>
+<p>今天先读 <strong>Uspace 与 WAM/VLA 受控比较</strong>，把几何输出和预测监督各自能支持的结论划清。若只做一个低成本动作，先用 <strong>Titrate 的公开响应矩阵检查跨模型家族的评估覆盖</strong>，或搭建六场景的当前状态与回访联合检查，再决定是否投入大规模训练。</p></article><nav class="issue-pagination" aria-label="相邻日报"><a class="older" href="../2026-12-25/"><span>← 上一期 · 2026-12-25</span><strong>Memor：一份几何记忆，供多种空间任务读取 · WorldVerse：用相机位置组织视图，而非绑定视频帧序 · Litchi：让 Agent 扩展仿真，把真实测量留在闭环里</strong></a><span></span></nav><p class="article-end">读到这里，留一个问题给明天。<a href="../../map/">查看持续研究地图 ↗</a></p></div></div></main>
+<footer class="site-footer wrap"><div><strong>Yunhe / 科研日报</strong><p>把每天的发现，留给下一次思考。</p></div><div class="footer-right"><span>以原始来源为依据 · 证据状态见各期正文</span><a href="../../feed.xml">RSS 订阅 ↗</a></div></footer><button class="back-top" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
+</body></html>
